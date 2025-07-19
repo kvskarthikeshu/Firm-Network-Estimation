@@ -1,6 +1,6 @@
 # %%
 import torch
-
+from firm_sim.steps import solve_all_Q
 # %%
 class MonteCarloSimulations:
     def __init__(self, params_dict, seed, logger=None):
@@ -52,4 +52,70 @@ class MonteCarloSimulations:
 
     def endogenous_data(self):
 
+        T = self.params['T']
+        J = self.params["J"]
+        eta = self.params['eta']
+        alpha_K = self.params['alpha_K']
+        alpha_M = self.params['alpha_M']
+        alpha_L = self.params['alpha_L']
+        gamma = self.params['sigma']
+
         omega, I, K, P_L, P_M = self.exogenous_data()
+
+        assert omega.shape == (J, T), f"omega shape {omega.shape}, expected ({J}, {T})"
+        assert I.shape == (J, T), f"I shape {I.shape}, expected ({J}, {T})"
+        assert K.shape == (J, T), f"K shape {K.shape}, expected ({J}, {T})"
+        assert P_L.shape == (J, T), f"P_L shape {P_L.shape}, expected ({J}, {T})"
+        assert P_M.shape == (J, T), f"P_M shape {P_M.shape}, expected ({J}, {T})"
+        #print(K[0,:])
+
+        P_t = torch.ones((T))
+        Q_t = torch.ones((T))
+
+        P_t_np = P_t.numpy()
+        Q_t_np = Q_t.numpy()
+        P_M_np = P_M.numpy()
+        P_L_np = P_L.numpy()
+        omega_np = omega.numpy()
+        K_np = K.numpy()
+
+        Q_np = solve_all_Q(P_t_np, P_M_np, P_L_np, omega_np, K_np,
+                           eta, alpha_K, alpha_M, alpha_L, gamma, Q_t_np)
+
+        Q = torch.from_numpy(Q_np).float()
+
+        assert Q.shape == (J, T), f"Q shape {Q.shape}, expected ({J}, {T})"
+
+        ratio = (alpha_M * P_L) / (alpha_L * P_M)
+
+        # CES denominator
+        denom = alpha_M + alpha_L * ratio ** (gamma / (1 - gamma))
+        denom = denom ** (1 / gamma)
+
+        # Materials M
+        inner = (torch.exp(-omega) * Q) ** gamma - alpha_K * K ** gamma
+        inner = torch.clamp(inner, min=1e-8)  # Avoid negative roots
+        M = (inner ** (1 / gamma)) / denom
+
+        # Labor L
+        L = (ratio ** (1 / (1 - gamma))) * M
+
+        # Prices P
+        P = (Q / Q_t) ** (1 / eta) * P_t  # shape (J, T)
+
+        # Revenue R
+        R = P * Q * torch.exp(
+            torch.normal(mean=0.0, std=self.params["std_u"], size=(J, T))
+        )
+
+        assert M.shape == (J, T), f"M shape {M.shape}, expected ({J}, {T})"
+        assert L.shape == (J, T), f"L shape {L.shape}, expected ({J}, {T})"
+        assert P.shape == (J, T), f"P shape {P.shape}, expected ({J}, {T})"
+        assert R.shape == (J, T), f"R shape {R.shape}, expected ({J}, {T})"
+
+        return R, Q, M, L, P, omega, I, K, P_L, P_M
+
+    def run(self):
+      R, Q, M, L, P, omega, I, K, P_L, P_M =  self.endogenous_data()
+      return R, Q, M, L, P, omega, I, K, P_L, P_M
+# %%
