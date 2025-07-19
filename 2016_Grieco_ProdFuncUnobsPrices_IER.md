@@ -1,4 +1,4 @@
-If input prices differ then firms will respond to price differences by both substituting across inputs and adjusting their total ouput. 
+If input prices differ then firms will respond to price differences by both substituting across inputs and adjusting their total ouput.
 
 The ces production function of a firm is given by
 $$
@@ -22,7 +22,7 @@ $$
     \alpha_L \left( \frac{L_{jt}}{\bar{L}} \right)^{\gamma}
   + \alpha_M \left( \frac{M_{jt}}{\bar{M}} \right)^{\gamma}
   + \alpha_K \left( \frac{K_{jt}}{\bar{K}} \right)^{\gamma}
-\right]^{1/\gamma} 
+\right]^{1/\gamma}
 \end{align*}
 $$
 where $P_{t}(Q_{jt}; \eta) = P_t \left( \frac{Q_{jt}}{Q_t}  \right)^{1/\eta}$
