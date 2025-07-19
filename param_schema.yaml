@@ -1,0 +1,59 @@
+Single_Material:
+  eta:
+    description: Demand Elasticity
+    default: 4
+    unit: ""
+  sigma:
+    description: Elasticity of substitution
+    default: 0.8
+  alpha_L:
+    description: Share parameter for labor input in CES production function
+    default: 0.4
+  alpha_M:
+    description: Share parameter for material input
+    default: 0.4
+  alpha_K:
+    description: Share parameter for capital input
+    default: 0.2
+  g_0:
+    description: Constant of the productivity evolution
+    default: 0.2
+  g_1:
+    description: AR1 coefficient of the productivity evolution
+    default: 0.2
+  zeta:
+    description: Parameter in the investment rule
+    default: 0.2
+  std_K0:
+    description: Standard deviation of initial capital stock (in logarithm)
+    default: 0.05
+  std_w0:
+    description: Standard deviation of initial productivity
+    default: 0.05
+  std_ew:
+    description: Standard deviation of productivity innovation (εω)
+    default: 0.01
+  Pbar_L:
+    description: Mean labor input price
+    default: 0.1
+  Pbar_M:
+    description: Mean material input price
+    default: 0.1
+  std_PL:
+    description: Std deviation of labor input price
+    default: 0.02
+  std_PM:
+    description: Std deviation of material input price
+    default: 0.02
+  std_u:
+    description: Standard deviation of revenue measurement error (u)
+    default: 0.01
+  T:
+    description: Number of time periods
+    default: 10
+  J:
+    description: Number of firms
+    default: 100
+  N:
+    description: Number of simulations (Monte Carlo draws)
+    default: 1000
