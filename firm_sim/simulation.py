@@ -58,7 +58,7 @@ class MonteCarloSimulations:
         alpha_K = self.params['alpha_K']
         alpha_M = self.params['alpha_M']
         alpha_L = self.params['alpha_L']
-        gamma = self.params['sigma']
+        gamma = (self.params['sigma'] - 1) /  self.params['sigma']
 
         omega, I, K, P_L, P_M = self.exogenous_data()
 

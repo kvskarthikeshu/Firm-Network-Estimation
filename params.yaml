@@ -1,6 +1,6 @@
 Single_Material:
   - eta: -4
-  - sigma: 0.8
+  - sigma: 1.5
   - alpha_L: 0.4
   - alpha_M: 0.4
   - alpha_K: 0.2
