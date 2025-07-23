@@ -26,22 +26,19 @@ def solve_Q(P_t, P_Mjt, P_Ljt, omega_jt, K,
     f_low = equation(low_Q)
 
     while iter_count < max_iter:
-
         f_high = equation(high_Q)
-        #print(f_low, f_high, low_Q, high_Q, iter_count)
+
         if np.isnan(f_low) or np.isnan(f_high):
             print(f"[solve_Q] NaN detected at low_Q={low_Q:.4f}, high_Q={high_Q:.4f}")
             return np.nan
 
         if f_low * f_high < 0:
             break  # sign change found
-        #f_low = equation(high_Q)
         high_Q *= 2
         iter_count += 1
 
     if iter_count == max_iter:
         print(f"[solve_Q] Max bracket expansions reached with no sign change")
-        print(iter_count)
         return np.nan
 
     result = root_scalar(equation, bracket=[low_Q, high_Q], method='brentq')

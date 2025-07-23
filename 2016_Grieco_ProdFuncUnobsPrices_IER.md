@@ -63,3 +63,57 @@ e^{-\omega_{jt}}
 }
 \left( 1 - \alpha_K K^{\gamma} (e^{-\omega_{jt}} Q_{jt})^{-\gamma} \right)^{\frac{1}{\gamma} - 1}
 $$
+
+Where are these three equations coming from? 
+
+* First one is coming from static first order conditions
+* Second is coming from production functions were we use first equation in place of L
+* Third is coming from rewrting the first order condition for $M$ taking into account that now $L$ is a function of $M$.
+
+## Multiple Inputs
+
+**Problem to Solve**
+
+$$
+\max_{L, \{m_j\}} \sum_j P_j Q_j - P_L L - \sum_j P_{mj} m_j
+$$
+
+subject to:
+
+$$
+P_j = P_t \left( \frac{Q_j^{\frac{1}{n}}}{Q_t^{\frac{1}{n}}} \right)
+$$
+
+---
+
+**First-Order Conditions**
+
+**With respect to** \( L \):
+
+$$
+\frac{1+n}{n} \cdot \frac{P_t}{Q_t} \cdot Q_j^{\frac{1}{n}} \cdot \frac{\partial Q_j}{\partial L} = P_L \tag{1}
+$$
+
+**With respect to** \( m_j \):
+
+$$
+\frac{1+n}{n} \cdot \frac{P_t}{Q_t} \cdot Q_j^{\frac{1}{n}} \cdot \frac{\partial Q_j}{\partial m_j} = P_{mj} \tag{2}
+$$
+
+---
+
+**Production Function**
+
+$$
+Q_j = e^{\omega} \left[ \alpha_L L^{\sigma} + \alpha_K K^{\sigma} + \alpha_m \left( \sum_j m_j^{\delta} \right)^{\frac{\sigma}{\delta}} \right]^{\frac{1}{\sigma}}
+$$
+
+---
+
+**Composite Input**
+
+$$
+M = \left( \sum_j m_j^{\delta} \right)^{\frac{1}{\delta}}
+$$
+
+
