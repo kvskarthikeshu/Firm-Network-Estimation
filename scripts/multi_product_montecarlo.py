@@ -2,10 +2,10 @@
 import yaml
 import pickle
 import os
-from firm_sim.simulation import MonteCarloSimulations
+from firm_sim.simulation import MultiProductSimulations
 
 # %%
-def load_params(path="params.yaml", config_name="Single_Material"):
+def load_params(path="params.yaml", config_name="Multi_Material"):
     with open(path, "r") as f:
         full_config = yaml.safe_load(f)
 
@@ -20,8 +20,8 @@ N = params_dict['N']
 all_outputs = []
 
 for i in range(N):
-    sim = MonteCarloSimulations(params_dict=params_dict, seed=42 + i)
-    R, Q, M, L, P, omega, I, K, P_L, P_M = sim.run()
+    sim = MultiProductSimulations(params_dict=params_dict, seed=42 + i)
+    R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M = sim.run()
 
     output = {
         "R": R,
@@ -29,7 +29,8 @@ for i in range(N):
         "M": M,
         "L": L,
         "P": P,
-        "omega": omega,
+        "omega_B": omega_B,
+        "omega_S": omega_S,
         "I": I,
         "K": K,
         "P_L": P_L,
@@ -39,5 +40,5 @@ for i in range(N):
 
 # Save the list of outputs into a single .pkl file
 os.makedirs("outputs", exist_ok=True)
-with open("outputs/sim_outputs_all.pkl", "wb") as f:
+with open("outputs/bargaining_outputs_all.pkl", "wb") as f:
     pickle.dump(all_outputs, f)
