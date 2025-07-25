@@ -38,6 +38,6 @@ Multi_Material:
   - std_u: 0.01
   - T: 10
   - J: 100
-  - N: 1000
-  - P: 1
+  - N: 10
+  - NP: 10
   - delta: 0.5

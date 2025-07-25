@@ -131,11 +131,11 @@ class MultiProductSimulations:
 
 
         J = self.params["J"]
-        P = self.params["P"]
+        NP = self.params["NP"]
         torch.manual_seed(self.seed)
 
         omega_0B = torch.normal(mean=0.0, std=self.params["std_w0"], size=(J,))
-        omega_0S = torch.normal(mean=0.0, std=self.params["std_w0"], size=(P,))
+        omega_0S = torch.normal(mean=0.0, std=self.params["std_w0"], size=(NP,))
         K_0 = torch.normal(mean=1.0, std=self.params["std_K0"], size=(J,))
 
         return omega_0B, omega_0S, K_0
@@ -145,11 +145,11 @@ class MultiProductSimulations:
         T = self.params["T"]
         burnin = 10 * T
         J = self.params["J"]
-        P = self.params["P"]
+        NP = self.params["NP"]
         omega_0B, omega_0S, K_0 = self.initialize()
 
         omega_B = torch.zeros((J, burnin + T))
-        omega_S = torch.zeros((P, burnin + T))
+        omega_S = torch.zeros((NP, burnin + T))
         K = torch.zeros((J, burnin+T))
         I = torch.zeros((J,burnin+T))
         beta = 0.3 + 0.4*torch.rand((J,))
@@ -164,7 +164,7 @@ class MultiProductSimulations:
                 productivity_shock_B = torch.normal(mean=0.0, std=self.params["std_ew"], size=(J,))
                 omega_B[:, t] = self.params["g_0"] + self.params["g_1"] * omega_B[:, t - 1] + productivity_shock_B
 
-                productivity_shock_S = torch.normal(mean=0.0, std=self.params["std_ew"], size=(P,))
+                productivity_shock_S = torch.normal(mean=0.0, std=self.params["std_ew"], size=(NP,))
                 omega_S[:, t] = self.params["g_0"] + self.params["g_1"] * omega_S[:, t - 1] + productivity_shock_S
 
                 I[:,t] = torch.exp( self.params['zeta']*omega_B[:,t]+(1-self.params['zeta'])*torch.log(K[:,t])  )
@@ -181,7 +181,7 @@ class MultiProductSimulations:
         T = self.params['T']
         J = self.params["J"]
         eta = self.params['eta']
-
+        NP = self.params['NP']
         gamma = (self.params['sigma'] - 1) /  self.params['sigma']
         delta = self.params['delta']
         omega_B, I, K, P_L, P_M, omega_S, beta = self.exogenous_data()
@@ -204,7 +204,7 @@ class MultiProductSimulations:
         omega_S_np = omega_S.numpy()
         K_np = K.numpy()
 
-
+        print(omega_S_np.shape)
         P_M_np, M_np, Q_np, L_np = solve_all_bargaining(P_t_np, P_L_np, omega_B_np, K_np,omega_S_np,
                            eta, gamma, Q_t_np, beta_np, delta)
 
@@ -223,7 +223,7 @@ class MultiProductSimulations:
             torch.normal(mean=0.0, std=self.params["std_u"], size=(J, T))
         )
 
-        assert M.shape == (J, T), f"M shape {M.shape}, expected ({J}, {T})"
+        assert M.shape == (J, T,NP), f"M shape {M.shape}, expected ({J}, {T}, {NP})"
         assert L.shape == (J, T), f"L shape {L.shape}, expected ({J}, {T})"
         assert P.shape == (J, T), f"P shape {P.shape}, expected ({J}, {T})"
         assert R.shape == (J, T), f"R shape {R.shape}, expected ({J}, {T})"
