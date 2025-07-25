@@ -74,9 +74,9 @@ def single_product_q(P_t_series, P_M, P_L, omega, K,
     return Q
 
 
-
+#@profile
 def solve_all_bargaining(P_t, P_L, omega_b, K, omega_s, eta,
-                         gamma, Q_t, beta, delta, max_iter=50, tol=1e-5):
+                         gamma, Q_t, beta, delta, max_iter=1000, tol=1e-12):
     """
     P_t:     (T,)         -- aggregate price index over time
     P_L:     (J, T)       -- labor price per firm and time
@@ -118,46 +118,74 @@ def solve_all_bargaining(P_t, P_L, omega_b, K, omega_s, eta,
                 coeff = (eta / (eta + 1)) ** eta
                 scale_term = Qt / (Pt ** eta)
                 prod_term = np.exp(-omega_bjt) ** eta
-                return coeff * scale_term * prod_term * nested_sum ** (eta / outer_exp)
+                return coeff * scale_term * prod_term * nested_sum ** (eta / outer_exp), pm_power_sum,nested_sum
 
-            def compute_mk(P_m):
-                Q = compute_Qj(P_m)
-                pm_exp = delta / (delta - 1)
-                pm_power_sum = np.sum(P_m ** pm_exp)
+            def compute_mk(P_m, Q, pm_power_sum, nested_sum):
+
                 term_j = np.array([
                     (P_m[i] ** ((gamma - 1) / (delta - 1))) /
                     ((pm_power_sum ** ((gamma / delta) - 1)) * P_Ljt)
                     for i in range(M)
                 ]) ** (1 / (gamma - 1))
-
-                outer_exp = gamma / (gamma - 1)
-                nested_sum = P_Ljt ** outer_exp + pm_power_sum ** (outer_exp / pm_exp)
                 denom = nested_sum ** (1 / gamma)
                 L = Q * np.exp(-omega_bjt) * P_Ljt ** (1 / (gamma - 1)) / denom
                 return term_j * L, L
+            def buyer_profit(P_m, Q, nested_sum):
+                outer_exp = gamma / (gamma - 1)
+                P_input = nested_sum ** (1/outer_exp)
 
+                return np.exp(-omega_bjt)* P_input * Q *(-1.0/(eta+1))
             # Gauss-Seidel loop
-            P_m = np.ones(M)
+            #beta[j] = 0.0
+            P_m =  P_Ljt / omega_sjt + 1e-12
             for it in range(max_iter):
                 P_old = P_m.copy()
+                P_temp = P_m.copy()
+                P_outside = P_m.copy()
                 for i in range(M):
                     def obj(p_i):
-                        P_temp = P_m.copy()
                         P_temp[i] = p_i
-                        mk, _ = compute_mk(P_temp)
-                        return -(p_i - P_Ljt / omega_sjt[i]) * mk[i]
+                        P_outside[i] = p_i+0.01
+                        Q, pm_power_sum, nested_sum = compute_Qj(P_temp)
+                        Q_outside, pm_power_sum_outside, nested_sum_outside = compute_Qj(P_outside)
+                        mk, _ = compute_mk(P_temp, Q, pm_power_sum, nested_sum)
+                        Pib =  buyer_profit(P_temp, Q, nested_sum)
+                        Pib_outside = buyer_profit(P_outside, Q_outside, nested_sum_outside)
 
-                    result = minimize_scalar(obj, bounds=(1e-12, 10), method='bounded')
+                        val1 = (p_i - P_Ljt / omega_sjt[i]) * mk[i]
+                        val2 = Pib - Pib_outside
+
+                        if val1 <= 0 or val2 <= 0 or np.isnan(val1) or np.isnan(val2):
+                            print(f"\n--- Numerical Warning (firm {j}, time {t}, input {i}) ---")
+                            print(f"p_i = {p_i}")
+                            print(f"min bound = {P_Ljt / omega_sjt[i]}")
+                            print(f"mk[i] = {mk[i]}")
+                            print(f"val1 = (p_i - P_L/omega_s) * mk = {val1}")
+                            print(f"val2 = Pib - Pib_outside = {val2}")
+                            print(f"Q = {Q}")
+                            print(f"Pib = {Pib}, Pib_outside = {Pib_outside}")
+                            print("Returning np.inf to avoid log issues.")
+                            return np.inf
+
+                        return  -(((p_i - P_Ljt / omega_sjt[i]) * mk[i]) ** (1-beta[j])) * ((Pib-Pib_outside) **beta[j])
+                        #return -(1-beta[j])*np.log((p_i - P_Ljt / omega_sjt[i]) * mk[i]) - beta[j]*np.log(Pib-Pib_outside)
+                    min = P_Ljt / omega_sjt[i]
+                    result = minimize_scalar(obj, bounds=(min, 10*min), method='bounded')
                     if not result.success:
-                        raise RuntimeError(f"GS inner failed at firm {j}, time {t}, input {i}")
-                    P_m[i] = result.x
-
+                       raise RuntimeError(f"GS inner failed at firm {j}, time {t}, input {i}")
+                    P_m[i] =  result.x
+                    #grid = np.linspace(min+1e-8 , 2 * min, 10000)
+                    #vals = [obj(x) for x in grid]
+                    #P_m[i] = grid[np.argmin(vals)]
+                    print(P_m[i], min, P_m[i]/min, beta[j], i, t, np.linalg.norm(P_m - P_old), it)
                 if np.linalg.norm(P_m - P_old) < tol:
                     break
 
             # Store final results
+
             Pm_star[j, t, :] = P_m
-            mk_star[j, t, :], L_star[j, t] = compute_mk(P_m)
-            Q_star[j, t] = compute_Qj(P_m)
+            Q_star[j, t], pm_power_sum, nested_sum = compute_Qj(P_m)
+            mk_star[j, t, :], L_star[j, t] = compute_mk(P_m,Q_star[j,t], pm_power_sum, nested_sum)
+
 
     return Pm_star, mk_star, Q_star, L_star
