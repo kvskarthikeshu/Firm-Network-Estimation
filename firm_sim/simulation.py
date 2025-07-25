@@ -216,7 +216,7 @@ class MultiProductSimulations:
 
 
         # Prices P
-        P = (Q / Q_t) ** (1 / eta) * P_t  # shape (J, T)
+        P = ((Q / Q_t) ** (1 / eta)) * P_t  # shape (J, T)
 
         # Revenue R
         R = P * Q * torch.exp(

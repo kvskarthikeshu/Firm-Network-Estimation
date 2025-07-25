@@ -1,7 +1,7 @@
 Single_Material:
   eta:
     description: Demand Elasticity
-    default: 4
+    default: - 4
     unit: ""
   sigma:
     description: Elasticity of substitution

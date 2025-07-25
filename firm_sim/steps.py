@@ -187,7 +187,7 @@ def solve_all_bargaining(P_t, P_L, omega_b, K, omega_s, eta,
             return -(P_m - P_Ljt / omega_sjt) * mk
 
         return compute_Qj, compute_mk, objective
-    coeff = (eta / (eta + 1)) ** eta
+
 
 
     for j in range(J):
@@ -197,7 +197,7 @@ def solve_all_bargaining(P_t, P_L, omega_b, K, omega_s, eta,
             omega_sjt = omega_s[0, t] #! TODO fix for multiple P
             Pt = P_t[t]
             Qt = Q_t[t]
-            scale_term = Qt / Pt ** eta
+
 
             compute_Qj, compute_mk, objective = make_functions(
                 P_Ljt, omega_bjt, omega_sjt, Pt, Qt
@@ -212,17 +212,5 @@ def solve_all_bargaining(P_t, P_L, omega_b, K, omega_s, eta,
             mk_star[j, t], L_star[j,t] = compute_mk(Pm_opt)
             Q_star[j, t] = compute_Qj(Pm_opt)
 
-            productivity_term = np.exp(-omega_bjt) ** (1+eta)
-            pm_exponent = delta / (delta - 1)
 
-            pm_power_sum = Pm_opt ** pm_exponent
-            outer_exponent = gamma / (gamma - 1)
-            nested_sum = P_Ljt ** outer_exponent + pm_power_sum ** (outer_exponent / pm_exponent)
-            mk = (nested_sum)**((eta-1/(gamma-1))/outer_exponent)
-            mk = mk* coeff * scale_term* productivity_term
-            mk = mk/Pm_opt
-
-            Q = ((L_star[j,t] ** gamma + mk_star[j,t]**gamma)**(1/gamma))*np.exp(omega_bjt)
-            Q_o = ((L_star[j,t] ** gamma + mk**gamma)**(1/gamma))*np.exp(omega_bjt)
-            print(mk, mk_star[j,t], Q, Q_star[j,t], Q_o)
     return Pm_star, mk_star, Q_star, L_star
