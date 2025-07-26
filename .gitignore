@@ -2,3 +2,4 @@ __pycache__/
 **/*.pkl
 **/*.png
 **/*.lprof
+**/*.DS_Store
