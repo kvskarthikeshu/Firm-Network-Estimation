@@ -233,3 +233,249 @@ L_{js} \, p_{jk}^{1/(\delta-1)}
 }
 $$
 
+So that the input demand expression becomes:
+$$
+m_{jk} = \phi_{jk} \, L_{js}
+$$
+
+where
+
+$$
+\phi_{jk} \equiv
+\frac{
+p_{jk}^{1/(\delta-1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{1/(\gamma-1)}
+}
+$$
+
+---
+
+With this, we can write:
+
+$$
+\sum_{k \in I_{js}} m_{jk}^{\delta} = \sum_{k \in I_{js}} \phi_{jk}^{\delta} L_{js}^{\delta}
+$$
+
+Now,
+
+$$
+\sum_{k \in I_{js}} \phi_{jk}^{\delta}
+= \sum_{k \in I_{js}} \left(
+\frac{
+p_{jk}^{1/(\delta-1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{1/(\gamma-1)} 
+}
+\right)^{\delta}
+= \frac{
+\sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{\delta/(\gamma-1)}
+}
+$$
+
+After further algebraic simplification,
+
+$$
+\sum_{k \in I_{js}} \phi_{jk}^{\delta} =
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\delta-1}{\gamma-1}}
+}{
+P_L^{\delta/(\gamma-1)}
+}
+$$
+
+So,
+
+$$
+\sum_{k \in I_{js}} m_{jk}^{\delta} = \sum_{k \in I_{js}} \phi_{jk}^{\delta} L_{js}^{\delta}
+= L_{js}^{\delta} \frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\delta-1}{\gamma-1}}
+}{
+P_L^{\delta/(\gamma-1)}
+}
+$$
+
+---
+
+Now, returning to the output equation for firm $j$:
+
+$$
+Q_{js} = e^{\omega_{js}} \left( L_{js}^{\gamma} + M_{js}^{\gamma} \right)^{1/\gamma}
+$$
+
+We can substitute the value of $\sum_{k \in I_{js}} m_{jk}^{\delta}$ to express $L_{js}$ as a function of $Q_{js}$ and input prices:
+
+$$
+Q_{js} = e^{\omega_{js}} \left( L_{js}^{\gamma} + \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta} \right)^{1/\gamma}
+$$
+
+Substituting for $\sum_{k \in I_{js}} m_{jk}^{\delta}$:
+
+$$
+Q_{js} = e^{\omega_{js}} \left[ L_{js}^{\gamma} +
+\left(
+L_{js}^{\delta} \frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\delta-1}{\gamma-1}}
+}{
+P_L^{\delta/(\gamma-1)}
+}
+\right)^{\gamma/\delta}
+\right]^{1/\gamma}
+$$
+
+After some algebraic manipulation, we have:
+
+$$
+Q_{js} = e^{\omega_{js}}
+\left[
+L_{js}^{\gamma}
++ L_{js}^{\gamma} \frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+}{
+P_L^{\frac{\gamma}{\gamma-1}}
+}
+\right]^{1/\gamma}
+$$
+
+Factoring out $L_{js}^{\gamma}$:
+
+$$
+Q_{js} = e^{\omega_{js}} L_{js}
+\left[
+1 +
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+}{
+P_L^{\frac{\gamma}{\gamma-1}}
+}
+\right]^{1/\gamma}
+$$
+
+Thus, solving for $L_{js}$:
+
+$$
+L_{js} = \frac{
+Q_{js} \, e^{-\omega_{js}}
+}{
+\left[
+1 +
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+}{
+P_L^{\frac{\gamma}{\gamma-1}}
+}
+\right]^{1/\gamma}
+}
+$$
+
+Further simplification gives:
+
+$$
+L_{js} = \frac{
+Q_{js} \, e^{-\omega_{js}} \, P_L^{\frac{1}{\gamma-1}}
+}{
+\left[
+P_L^{\frac{\gamma}{\gamma-1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+\right]^{1/\gamma}
+}
+$$
+
+---
+
+Let
+
+$$
+P_{jinput} = \left[
+P_L^{\frac{\gamma}{\gamma-1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+\right]^{\frac{\gamma-1}{\gamma}}
+$$
+
+Then,
+
+$$
+L_{js} = \frac{
+Q_{js} \, e^{-\omega_{js}} \, P_L^{\frac{1}{\gamma-1}}
+}{
+P_{jinput}^{\frac{1}{\gamma-1}}
+}
+$$
+
+
+---
+
+Now, substituting $L_{js}$ into the expression for $m_{jk}$, we have:
+
+$$
+m_{jk} = \frac{
+L_{js} \, p_{jk}^{1/(\delta-1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{1/(\gamma-1)}
+}
+$$
+
+Substituting the expression for $L_{js}$:
+
+$$
+m_{jk} = \frac{
+Q_{js} \, e^{-\omega_{js}} \, p_{jk}^{1/(\delta-1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\gamma/\delta - 1}
+\right]^{1/(\gamma-1)}
+}
+$$
+
+Let us define:
+
+$$
+\bar{\phi}_{jk} =
+\frac{
+p_{jk}^{1/(\delta-1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\gamma/\delta - 1}
+\right]^{1/(\gamma-1)}
+}
+$$
+
+Then,
+
+$$
+m_{jk} =
+Q_{js} \, e^{-\omega_{js}} \, \bar{\phi}_{jk}
+$$
+
+---
+
+**Note:**  
+$\bar{\phi}_{jk}$ differs from $\phi_{jk}$ by the exclusion of the $P_L$ term. That is, $\phi_{jk}$ contains a $P_L$ denominator, while $\bar{\phi}_{jk}$ does not.
+
+---
+
+With this we can write the total cost as 
+
+$$
+C_{js} = P_L L_{js} + \sum_{k \in I_{js}} p_{jk} m_{jk}
+$$
+
+$$
+C_{js} = Q_{js} \, e^{-\omega_{js}} \, P_L^{\gamma/(gamma-1)} + Q_{js} \, e^{-\omega_{js}} \,
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+\right]^{\frac{\gamma-1}{\gamma}}
+$$
+
+$$
+C_{js} = Q_{js} \, e^{-\omega_{js}} \, 
+$$
