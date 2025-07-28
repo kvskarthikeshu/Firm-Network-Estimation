@@ -464,18 +464,80 @@ $\bar{\phi}_{jk}$ differs from $\phi_{jk}$ by the exclusion of the $P_L$ term. T
 
 ---
 
-With this we can write the total cost as 
+With these results, the total cost can be written as
 
 $$
 C_{js} = P_L L_{js} + \sum_{k \in I_{js}} p_{jk} m_{jk}
 $$
 
-$$
-C_{js} = Q_{js} \, e^{-\omega_{js}} \, P_L^{\gamma/(gamma-1)} + Q_{js} \, e^{-\omega_{js}} \,
-\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
-\right]^{\frac{\gamma-1}{\gamma}}
-$$
+Substituting for $L_{js}$ and $m_{jk}$, we have
 
 $$
-C_{js} = Q_{js} \, e^{-\omega_{js}} \, 
+C_{js} = Q_{js} \, e^{-\omega_{js}} \, \frac{P_L^{\gamma/(\gamma-1)}}{P_{jinput}^{1/(\gamma-1)}}
++ Q_{js} \, e^{-\omega_{js}} \,
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+}{P_{jinput}^{1/(\gamma-1)}}
+$$
+
+Collecting terms and simplifying, the total cost reduces to
+
+$$
+C_{js} = Q_{js} \, e^{-\omega_{js}} \, P_{jinput}
+$$
+
+---
+
+Marginal cost is then given by
+
+$$
+MC_{js} = e^{-\omega_{js}} \, P_{jinput}
+$$
+
+---
+
+Equating marginal revenue to marginal cost, we obtain
+
+$$
+MR_{js} = \frac{\partial R_{js}}{\partial Q_{js}} = \frac{\eta+1}{\eta} \frac{P_s}{Q_s^{1/\eta}} Q_{js}^{1/\eta} = MC_{js} = e^{-\omega_{js}} \, P_{jinput}
+$$
+
+Solving for $Q_{js}$:
+
+$$
+Q_{js} = \left( 
+\frac{
+e^{-\omega_{js}} \, P_{jinput}
+}{
+\frac{\eta+1}{\eta} \frac{P_s}{Q_s^{1/\eta}}
+}
+\right)^{\eta}
+$$
+
+We can simplify the expression as follows:
+
+$$
+Q_{js} = Q_s \, e^{-\eta\omega_{js}}
+\left( \frac{\eta}{\eta+1} \right)^{\eta}
+\left( \frac{
+P_{jinput}
+}{
+P_s
+} \right)^{\eta}
+$$
+
+---
+
+With this, we can also write the price of output as
+
+$$
+P_{js} = P_s \left( \frac{Q_{js}}{Q_s} \right)^{1/\eta}
+$$
+
+Substituting the equilibrium expression for $Q_{js}$, we obtain
+
+$$
+P_{js} = e^{-\omega_{js}}
+\left( \frac{\eta}{\eta+1} \right)
+P_{jinput}
 $$
