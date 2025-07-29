@@ -269,7 +269,7 @@ p_{jk}^{1/(\delta-1)}
 }{
 \left[
 \left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\gamma/\delta - 1} P_L
-\right]^{1/(\gamma-1)} 
+\right]^{1/(\gamma-1)}
 }
 \right)^{\delta}
 = \frac{
@@ -459,7 +459,7 @@ $$
 
 ---
 
-**Note:**  
+**Note:**
 $\bar{\phi}_{jk}$ differs from $\phi_{jk}$ by the exclusion of the $P_L$ term. That is, $\phi_{jk}$ contains a $P_L$ denominator, while $\bar{\phi}_{jk}$ does not.
 
 ---
@@ -505,7 +505,7 @@ $$
 Solving for $Q_{js}$:
 
 $$
-Q_{js} = \left( 
+Q_{js} = \left(
 \frac{
 e^{-\omega_{js}} \, P_{jinput}
 }{
@@ -541,3 +541,133 @@ P_{js} = e^{-\omega_{js}}
 \left( \frac{\eta}{\eta+1} \right)
 P_{jinput}
 $$
+
+---
+
+## Supplier Problem
+
+Suppose that each supplier has constant marginal costs. If the supplier of input $k$ has productivity $e^{\omega_{k}}$ and uses only labor for production, the marginal cost of the supplier is
+
+$$
+MC_k = \frac{P_L}{e^{\omega_{k}}}
+$$
+
+With this, the profits for the supplier of input $k$ can be written as
+
+$$
+\Pi_k = \sum_j p_{jk} m_{jk} - \sum_j MC_k \, m_{jk}
+$$
+
+---
+
+### Gains from Trade for the Supplier
+
+If the bargaining between the supplier of input $k$ and firm $j$ fails, we assume the supplier finds no alternative buyer. This implies the supplier's outside option is zero (i.e., no outside option). If $\tilde{\Pi}_{kj}$ denotes profits under failed bargianing with $j$. Then we can write
+
+$$
+GFT_{jk} =
+\underbrace{\sum_j p_{jk} m_{jk} - \sum_j MC_k m_{jk}}_{\Pi_k} -
+\underbrace{\left( \sum_{o \neq j} p_{ok} m_{ok} - \sum_{o \neq j} MC_k m_{ok} \right)}_{\tilde{\Pi}_{kj}}
+$$
+
+If we simplify the above expression, the gains from trade are simply the profits from the sale to firm $j$:
+
+$$
+GFT_{jk} = (p_{jk} - MC_k) m_{jk}
+$$
+
+---
+In the bargaining problem, we differentiate $GFT_{jk}$ with respect to $p_{jk}$:
+
+$$
+\frac{\partial GFT_{jk}}{\partial p_{jk}} = m_{jk} + p_{jk} \frac{\partial m_{jk}}{\partial p_{jk}} - MC_k \frac{\partial m_{jk}}{\partial p_{jk}}
+$$
+
+Define the elasticity of substitution as
+
+$$
+\epsilon_{jk} = - \frac{p_{jk}}{m_{jk}} \frac{\partial m_{jk}}{\partial p_{jk}}
+$$
+
+This implies
+
+$$
+p_{jk} \frac{\partial m_{jk}}{\partial p_{jk}}   = - \epsilon_{jk} m_{jk} $$
+$$
+\frac{\partial m_{jk}}{\partial p_{jk}}  = - \epsilon_{jk} \frac{m_{jk}}{p_{jk}}
+$$
+
+Substituting these into the derivative, we get
+
+$$
+\frac{\partial GFT_{jk}}{\partial p_{jk}} = m_{jk} - \epsilon_{jk} m_{jk} + \epsilon_{jk} \frac{MC_k}{p_{jk}} m_{jk}
+$$
+
+Further simplification gives
+
+$$
+\frac{\partial GFT_{jk}}{\partial p_{jk}} = m_{jk} \left[ 1 - \epsilon_{jk} \left( 1 - \frac{MC_k}{p_{jk}} \right) \right]
+$$
+
+---
+
+The goal is now to calculate $\frac{\partial m_{jk}}{\partial p_{jk}}$.
+
+Recall that
+$$
+m_{jk} = \frac{
+Q_{js} \, e^{-\omega_{js}} \, p_{jk}^{1/(\delta-1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\gamma/\delta - 1}
+\right]^{1/(\gamma-1)}
+}
+$$
+
+where $
+Q_{js} = Q_s \, e^{-\eta\omega_{js}}
+\left( \frac{\eta}{\eta+1} \right)^{\eta}
+\left( \frac{
+P_{jinput}
+}{
+P_s
+} \right)^{\eta}
+$ and $
+P_{jinput} = \left[
+P_L^{\frac{\gamma}{\gamma-1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+\right]^{\frac{\gamma-1}{\gamma}}
+$
+
+With this we can write
+
+
+$$
+m_{jk} =
+\underbrace{
+\frac{
+Q_s \, e^{-(\eta+1)\omega_{js}} \left( \frac{\eta}{\eta+1} \right)^{\eta}
+}{
+P_s^{\eta}
+}
+}_{\text{Aggregate/market-level factors}}
+\;
+\underbrace{
+\left(
+P_L^{\frac{\gamma}{\gamma-1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+\right)^{\frac{(\gamma-1)\eta}{\gamma}}
+}_{\text{Composite input cost index}}
+\;
+\underbrace{
+\frac{
+p_{jk}^{1/(\delta-1)}
+}{
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\frac{\gamma/\delta - 1}{\gamma-1}}
+}
+}_{\text{Own and relative input price effects}}
+$$
+
+**I can now differentiate $m_{jk}$ with respect to $p_{jk}$ using the product and chain rules**
+
+---
