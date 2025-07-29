@@ -751,3 +751,51 @@ P_L^{\frac{\gamma}{\gamma-1}} +
 }_{\text{Input share in intermediates}}
 \frac{1}{p_{jk}}
 $$
+
+---
+
+Final term the input share
+
+$$
+\frac{\partial \frac{
+p_{jk}^{1/(\delta-1)}
+}{
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\frac{\gamma/\delta - 1}{\gamma-1}}
+}}{\partial p_{jk}} = \frac{
+p_{jk}^{1/(\delta-1)}
+}{
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta-1)} \right)^{\frac{\gamma/\delta - 1}{\gamma-1}}
+} \cdot
+\left( \frac{1}{\delta-1} - \frac{\gamma- \delta}{(\gamma-1)(\delta-1)}\underbrace{
+\frac{p_{jk}^{\delta/(\delta-1)}}{\sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)}}
+}_{\text{Input share in intermediates}} \right) \frac{1}{p_{jk}}
+$$
+
+---
+
+Now, combining all three components and applying the chain rule, we have
+
+$$
+\frac{\partial m_{jk}}{\partial p_{jk}} = \frac{m_{jk}}{p_{jk}}
+\left[
+\eta \;
+\underbrace{
+\frac{
+\left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+}{
+P_L^{\frac{\gamma}{\gamma-1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta-1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)}}
+}_{\text{Input share in intermediates}}
++ \left(
+\frac{1}{\delta-1} -
+\frac{\gamma-\delta}{(\gamma-1)(\delta-1)}
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta-1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)}}
+}_{\text{Input share in intermediates}}
+\right)
+\right]
+$$
