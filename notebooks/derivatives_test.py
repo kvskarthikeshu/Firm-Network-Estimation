@@ -12,7 +12,7 @@ p_jk = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)  # Example values for p
 # Step-by-step construction of the expression
 for j in range(len(p_jk)):
 
-
+    scale = 1.0
     term1 = P_L ** (gamma / (gamma - 1))
 
     power_inner = delta / (delta - 1)
@@ -34,10 +34,10 @@ for j in range(len(p_jk)):
 
     # Final expression: product of both
 
-    expr_final = expr_2 * expr
-
+    expr_final = expr_2 * expr * scale
+    GFT_j = expr_final*(p_jk[j] - 0.9)
     # Compute gradient
-    expr_final.backward()
+    GFT_j.backward()
 
     # Print gradients
     print("d(expr_final)/dP_L:", P_L.grad.item())
@@ -61,6 +61,6 @@ for j in range(len(p_jk)):
     derivative = derivative * expr_final / p_jk[j]  # Chain rule with respect to p_jk[j]
 
     derivative_L = eta* (term1/combined) * expr_final/ P_L
-
-    print(f"analytical d(expr_final)/dp_jk[{j}]:", derivative.item())
+    GFT_derivative = expr_final + (p_jk[j]-0.9)*derivative
+    print(f"analytical d(expr_final)/dp_jk[{j}]:", GFT_derivative.item())
     print(f"analytical d(expr_final)/dP_L]:", derivative_L.item())
