@@ -671,3 +671,83 @@ $$
 **I can now differentiate $m_{jk}$ with respect to $p_{jk}$ using the product and chain rules**
 
 ---
+
+The derivative with respect to the market-level factors is zero:
+
+$$
+\frac{\partial
+\frac{
+Q_s \, e^{-(\eta+1)\omega_{js}} \left( \frac{\eta}{\eta+1} \right)^{\eta}
+}{
+P_s^{\eta}
+}
+}{\partial p_{jk}} = 0
+$$
+
+--- 
+
+The derivative with respect to the cost index term is
+
+$$
+\frac{\partial
+\left(
+P_L^{\frac{\gamma}{\gamma-1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+\right)^{\frac{(\gamma-1)\eta}{\gamma}}
+}{\partial p_{jk}}
+= \frac{(\gamma-1)\eta}{\gamma}
+\cdot
+\left(
+P_L^{\frac{\gamma}{\gamma-1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+\right)^{\frac{(\gamma-1)\eta}{\gamma} - 1}
+\cdot
+\frac{\gamma(\delta-1)}{\delta(\gamma-1)}
+\cdot
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)} - 1}
+\cdot
+\frac{\delta}{(\delta-1)}
+\cdot
+\frac{p_{jk}^{\delta/(\delta-1)}}{p_{jk}}
+$$
+
+Or, grouping the interpretation:
+
+- The term
+  $$
+  \frac{
+    \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}} 
+  }{
+    P_L^{\frac{\gamma}{\gamma-1}} + \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+  }
+  $$
+  represents the **intermediate share**.
+
+- The term
+  $$
+  \frac{p_{jk}^{\delta/(\delta-1)}}{\sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)}}
+  $$
+  represents the **input share in intermediates**.
+
+So, together:
+
+$$
+= \eta
+\left(
+P_L^{\frac{\gamma}{\gamma-1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+\right)^{\frac{(\gamma-1)\eta}{\gamma}}
+\cdot
+\underbrace{
+\frac{
+  \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+}{
+  P_L^{\frac{\gamma}{\gamma-1}} + \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta-1)}}{\sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)}}
+}_{\text{Input share in intermediates}}
+\frac{1}{p_{jk}}
+$$
