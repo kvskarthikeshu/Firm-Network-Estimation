@@ -1,0 +1,827 @@
+\documentclass[9pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\setstretch{1.25}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{Bargaining Model}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{1. Sector Output Aggregation}
+
+Consider a sector $s$, consisting of a set of firms indexed by $j$. Let $Q_{js}$ denote the output of firm $j$ in sector $s$. The total sector output, $Q_s$, is defined as a CES (Constant Elasticity of Substitution) aggregate:
+
+\begin{equation}
+Q_s = \left( \sum_{j \in J_s} Q_{js}^{\frac{\eta+1}{\eta}} \right)^{\frac{\eta}{\eta+1}}
+\end{equation}
+
+\subsection*{Where:}
+\begin{itemize}[leftmargin=1.5em]
+    \item $Q_{js}$: Output of firm $j$ in sector $s$
+    \item $Q_s$: Aggregate output of sector $s$
+    \item $\eta$: Elasticity of substitution across firms ($\eta > 0$)
+    \item $J_s$: Set of all firms in sector $s$
+\end{itemize}
+
+This functional form reflects the idea that sector output is a composite of differentiated firm outputs. The parameter $\eta$ controls how easily output can be shifted across firms:
+\begin{itemize}[leftmargin=1.5em]
+    \item When $\eta$ is high, firms' outputs are close substitutes.
+    \item When $\eta$ is low, outputs are more differentiated and less substitutable.
+\end{itemize}
+
+\section*{2. Pricing within the Sector}
+
+If $P_s$ denotes the sectoral price index, then the price of output for firm $j$ in sector $s$ is given by
+
+\begin{equation}
+P_{js} = P_s \left( \frac{Q_{js}}{Q_s} \right)^{1/\eta}
+\end{equation}
+
+\subsection*{Where:}
+\begin{itemize}[leftmargin=1.5em]
+    \item $P_{js}$: Price of firm $j$'s output in sector $s$
+    \item $P_s$: Sectoral price index
+    \item $Q_{js}$: Output of firm $j$ in sector $s$
+    \item $Q_s$: Aggregate output of sector $s$
+    \item $\eta$: Elasticity of substitution across firms
+\end{itemize}
+
+This pricing equation arises from the CES aggregator and captures how a firm's relative output determines its relative price within the sector.
+
+
+\section*{3. Firm-Level Production Technology}
+
+Firm $j$ uses labor and a composite input to produce its output. The production function takes a CES (Constant Elasticity of Substitution) form, with elasticity of substitution $\sigma$. Let $\omega_{js}$ denote the log productivity of firm $j$ in sector $s$. The production function is:
+
+\begin{equation}
+Q_{js} = e^{\omega_{js}} \left( L_{js}^{\gamma} + M_{js}^{\gamma} \right)^{1/\gamma}
+\end{equation}
+
+\subsection*{Where:}
+\begin{itemize}[leftmargin=1.5em]
+    \item $Q_{js}$: Output of firm $j$ in sector $s$
+    \item $L_{js}$: Labor input
+    \item $M_{js}$: Composite input (e.g., materials or intermediates)
+    \item $\omega_{js}$: Log productivity of firm $j$ in sector $s$
+    \item $\gamma = \frac{\sigma-1}{\sigma}$: CES parameter, where $\sigma > 0$ is the elasticity of substitution
+\end{itemize}
+
+This CES form allows for a flexible degree of substitution between labor and the composite input. When $\sigma$ is high, inputs are close substitutes; when $\sigma$ is low, inputs are more complementary.
+
+\section*{4. Composite Input Formation}
+
+Each firm $j$ combines a set $I_{js}$ of input goods in a CES fashion with elasticity of substitution $\alpha$ to form a composite input:
+
+\begin{equation}
+M_{js} = \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{1/\delta}
+\end{equation}
+
+\subsection*{Where:}
+\begin{itemize}[leftmargin=1.5em]
+    \item $M_{js}$: Composite input for firm $j$ in sector $s$
+    \item $m_{jk}$: Quantity of input $k$ used by firm $j$
+    \item $I_{js}$: Set of all inputs for firm $j$ in sector $s$
+    \item $\delta = \frac{\alpha-1}{\alpha}$: CES parameter, where $\alpha > 0$ is the elasticity of substitution across inputs
+\end{itemize}
+
+This structure allows for flexible substitution among inputs. When $\alpha$ is large, inputs are highly substitutable; when $\alpha$ is small, they are more complementary.
+
+\section*{5. Firm Revenue and Marginal Revenue}
+
+With this structure, we can write the revenue of firm $j$ in sector $s$ as:
+
+\begin{equation}
+R_{js} = P_{js} Q_{js} = \frac{P_s}{Q_s^{1/\eta}} Q_{js}^{1 + 1/\eta}
+\end{equation}
+
+\subsection*{Where:}
+\begin{itemize}[leftmargin=1.5em]
+    \item $R_{js}$: Revenue of firm $j$ in sector $s$
+\end{itemize}
+
+The marginal revenue for firm $j$ is:
+
+\begin{equation}
+MR_{js} = \frac{\partial R_{js}}{\partial Q_{js}} = \frac{\eta+1}{\eta} \frac{P_s}{Q_s^{1/\eta}} Q_{js}^{1/\eta}
+\end{equation}
+
+\subsection*{Where:}
+\begin{itemize}[leftmargin=1.5em]
+    \item $MR_{js}$: Marginal revenue of firm $j$ in sector $s$
+\end{itemize}
+
+These expressions link firm output to its total and marginal revenue within the sector, incorporating both market size and substitutability.
+
+\section*{6. Firm Total Cost}
+
+We can also write the total cost incurred by firm $j$ in sector $s$. Let $P_L$ denote the price of labor, and $p_{jk}$ the price of input $k$ used by firm $j$. Then the total cost function is:
+
+\begin{equation}
+C_{js} = P_L L_{js} + \sum_{k \in I_{js}} p_{jk} m_{jk}
+\end{equation}
+
+\subsection*{Where:}
+\begin{itemize}[leftmargin=1.5em]
+    \item $C_{js}$: Total cost of firm $j$ in sector $s$
+    \item $P_L$: Wage rate (price of labor)
+    \item $L_{js}$: Labor input
+    \item $p_{jk}$: Price of input $k$ for firm $j$
+    \item $m_{jk}$: Quantity of input $k$ used by firm $j$
+    \item $I_{js}$: Set of all inputs for firm $j$ in sector $s$
+\end{itemize}
+
+This cost function accounts for expenditures on both labor and the various input goods required for production.
+
+\section*{7. Cost Minimization Problem}
+
+To solve the firm's problem, we start with the cost minimization problem:
+
+\begin{equation}
+\min_{L_{js}, \{m_{jk}\}} \; P_L L_{js} + \sum_{k \in I_{js}} p_{jk} m_{jk}
+\end{equation}
+
+subject to
+
+\begin{equation}
+Q_{js} = e^{\omega_{js}} \left( L_{js}^{\gamma} + \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta} \right)^{1/\gamma}
+\end{equation}
+
+\subsection*{Lagrangian}
+
+The Lagrangian for this problem is:
+
+\begin{equation}
+\mathcal{L} = P_L L_{js} + \sum_{k \in I_{js}} p_{jk} m_{jk} + \lambda \left[ Q_{js} - e^{\omega_{js}} \left( L_{js}^{\gamma} + \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta} \right)^{1/\gamma} \right]
+\end{equation}
+
+\subsection*{First Order Conditions}
+
+The first order condition with respect to $L_{js}$ is:
+
+\begin{equation}
+P_L = \lambda e^{\omega_{js}} \left( L_{js}^{\gamma} + \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta} \right)^{1/\gamma - 1} L_{js}^{\gamma - 1}
+\end{equation}
+
+The first order conditions with respect to $m_{jk}$ (for any input $k \in I_{js}$) are:
+
+\begin{equation}
+p_{jk} = \lambda \, e^{\omega_{js}} \left( L_{js}^{\gamma} + \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta} \right)^{1/\gamma - 1}
+\left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta - 1} m_{jk}^{\delta - 1}
+\end{equation}
+
+Similarly, for any other input $m \in I_{js}$, we have:
+
+\begin{equation}
+p_{jo} = \lambda \, e^{\omega_{js}} \left( L_{js}^{\gamma} + \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta} \right)^{1/\gamma - 1}
+\left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta - 1} m_{jo}^{\delta - 1}
+\end{equation}
+
+These conditions characterize the optimal allocation of each input in the cost-minimizing bundle for firm $j$.
+
+From these conditions, we can write:
+
+\begin{equation}
+\frac{p_{jk}}{p_{jo}} = \left( \frac{m_{jk}}{m_{jo}} \right)^{\delta - 1}
+\end{equation}
+
+which implies
+
+\begin{equation}
+m_{jo} = \left( \frac{p_{jo}}{p_{jk}} \right)^{1/(\delta - 1)} m_{jk}
+\end{equation}
+
+Therefore, we can express the sum of input demands as
+
+\begin{equation}
+\sum_{o \in I_{js}} m_{jo}^{\delta} = m_{jk}^{\delta} \left( \sum_{o \in I_{js}} \left( \frac{p_{jo}}{p_{jk}} \right)^{\delta/(\delta - 1)} \right)
+\end{equation}
+
+From the first order conditions, we can also write:
+
+\begin{equation}
+\frac{P_L}{p_{jk}} = \frac{L_{js}^{\gamma - 1}}{\left( \sum_{o \in I_{js}} m_{jo}^{\delta} \right)^{\gamma/\delta - 1} m_{jk}^{\delta - 1}}
+\end{equation}
+
+Substituting the value of $\sum_{o \in I_{js}} m_{jo}^{\delta}$, we have:
+
+\begin{equation}
+\frac{P_L}{p_{jk}} = \frac{L_{js}^{\gamma - 1}}{
+\left[
+m_{jk}^{\delta} \left( \sum_{o \in I_{js}} \left( \frac{p_{jo}}{p_{jk}} \right)^{\delta/(\delta - 1)} \right)
+\right]^{\gamma/\delta - 1} m_{jk}^{\delta - 1}
+}
+\end{equation}
+
+This can be simplified to:
+
+\begin{equation}
+\frac{P_L}{p_{jk}} = \frac{L_{js}^{\gamma - 1}}{
+\left( \sum_{o \in I_{js}} \left( \frac{p_{jo}}{p_{jk}} \right)^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1}
+m_{jk}^{\gamma - 1}
+}
+\end{equation}
+
+Further simplification yields:
+
+\begin{equation}
+\frac{P_L}{p_{jk}} = \frac{
+L_{js}^{\gamma - 1} \, p_{jk}^{\frac{\gamma - \delta}{\delta - 1}}
+}{
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1}
+\, m_{jk}^{\gamma - 1}
+}
+\end{equation}
+
+Solving for $m_{jk}$, we obtain:
+
+\begin{equation}
+m_{jk} = \frac{
+L_{js} \, p_{jk}^{1/(\delta - 1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{1/(\gamma - 1)}
+}
+\end{equation}
+
+So that the input demand expression becomes:
+\begin{equation}
+m_{jk} = \phi_{jk} \, L_{js}
+\end{equation}
+
+where
+
+\begin{equation}
+\phi_{jk} \equiv
+\frac{
+p_{jk}^{1/(\delta - 1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{1/(\gamma - 1)}
+}
+\end{equation}
+
+With this, we can write:
+
+\begin{equation}
+\sum_{k \in I_{js}} m_{jk}^{\delta} = \sum_{k \in I_{js}} \phi_{jk}^{\delta} L_{js}^{\delta}
+\end{equation}
+
+Now,
+
+\begin{equation}
+\sum_{k \in I_{js}} \phi_{jk}^{\delta}
+= \sum_{k \in I_{js}} \left(
+\frac{
+p_{jk}^{1/(\delta - 1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{1/(\gamma - 1)}
+}
+\right)^{\delta}
+= \frac{
+\sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{\delta/(\gamma - 1)}
+}
+\end{equation}
+
+After further algebraic simplification,
+
+\begin{equation}
+\sum_{k \in I_{js}} \phi_{jk}^{\delta} =
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\delta - 1}{\gamma - 1}}
+}{
+P_L^{\delta/(\gamma - 1)}
+}
+\end{equation}
+
+So,
+
+\begin{equation}
+\sum_{k \in I_{js}} m_{jk}^{\delta} = \sum_{k \in I_{js}} \phi_{jk}^{\delta} L_{js}^{\delta}
+= L_{js}^{\delta} \cdot \frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\delta - 1}{\gamma - 1}}
+}{
+P_L^{\delta/(\gamma - 1)}
+}
+\end{equation}
+
+
+Now, returning to the output equation for firm $j$:
+
+\begin{equation}
+Q_{js} = e^{\omega_{js}} \left( L_{js}^{\gamma} + M_{js}^{\gamma} \right)^{1/\gamma}
+\end{equation}
+
+We can substitute the value of $\sum_{k \in I_{js}} m_{jk}^{\delta}$ to express $L_{js}$ as a function of $Q_{js}$ and input prices:
+
+\begin{equation}
+Q_{js} = e^{\omega_{js}} \left( L_{js}^{\gamma} + \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta} \right)^{1/\gamma}
+\end{equation}
+
+Substituting for $\sum_{k \in I_{js}} m_{jk}^{\delta}$:
+
+\begin{equation}
+Q_{js} = e^{\omega_{js}} \left[ L_{js}^{\gamma} +
+\left(
+L_{js}^{\delta} \cdot \frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\delta - 1}{\gamma - 1}}
+}{
+P_L^{\delta/(\gamma - 1)}
+}
+\right)^{\gamma/\delta}
+\right]^{1/\gamma}
+\end{equation}
+
+After some algebraic manipulation, we have:
+
+\begin{equation}
+Q_{js} = e^{\omega_{js}}
+\left[
+L_{js}^{\gamma}
++ L_{js}^{\gamma} \cdot \frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}}
+}
+\right]^{1/\gamma}
+\end{equation}
+
+Factoring out $L_{js}^{\gamma}$:
+
+\begin{equation}
+Q_{js} = e^{\omega_{js}} L_{js}
+\left[
+1 +
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}}
+}
+\right]^{1/\gamma}
+\end{equation}
+
+Thus, solving for $L_{js}$:
+
+\begin{equation}
+L_{js} = \frac{
+Q_{js} \, e^{-\omega_{js}}
+}{
+\left[
+1 +
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}}
+}
+\right]^{1/\gamma}
+}
+\end{equation}
+
+Further simplification gives:
+
+\begin{equation}
+L_{js} = \frac{
+Q_{js} \, e^{-\omega_{js}} \, P_L^{\frac{1}{\gamma - 1}}
+}{
+\left[
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right]^{1/\gamma}
+}
+\end{equation}
+
+Let
+
+\begin{equation}
+P_{jinput} = \left[
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right]^{\frac{\gamma - 1}{\gamma}}
+\end{equation}
+
+Then,
+
+\begin{equation}
+L_{js} = \frac{
+Q_{js} \, e^{-\omega_{js}} \, P_L^{\frac{1}{\gamma - 1}}
+}{
+P_{jinput}^{\frac{1}{\gamma - 1}}
+}
+\end{equation}
+
+\bigskip
+
+Now, substituting $L_{js}$ into the expression for $m_{jk}$, we have:
+
+\begin{equation}
+m_{jk} = \frac{
+L_{js} \, p_{jk}^{1/(\delta - 1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1} P_L
+\right]^{1/(\gamma - 1)}
+}
+\end{equation}
+
+Substituting the expression for $L_{js}$:
+
+\begin{equation}
+m_{jk} = \frac{
+Q_{js} \, e^{-\omega_{js}} \, p_{jk}^{1/(\delta - 1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1}
+\right]^{1/(\gamma - 1)}
+}
+\end{equation}
+
+Let us define:
+
+\begin{equation}
+\bar{\phi}_{jk} =
+\frac{
+p_{jk}^{1/(\delta - 1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1}
+\right]^{1/(\gamma - 1)}
+}
+\end{equation}
+
+Then,
+
+\begin{equation}
+m_{jk} =
+Q_{js} \, e^{-\omega_{js}} \, \bar{\phi}_{jk}
+\end{equation}
+
+\bigskip
+
+\textbf{Note:} \quad $\bar{\phi}_{jk}$ differs from $\phi_{jk}$ by the exclusion of the $P_L$ term. That is, $\phi_{jk}$ contains a $P_L$ denominator, while $\bar{\phi}_{jk}$ does not.
+
+With these results, the total cost can be written as
+
+\begin{equation}
+C_{js} = P_L L_{js} + \sum_{k \in I_{js}} p_{jk} m_{jk}
+\end{equation}
+
+Substituting for $L_{js}$ and $m_{jk}$, we have
+
+\begin{equation}
+C_{js} = Q_{js} \, e^{-\omega_{js}} \, \frac{P_L^{\gamma/(\gamma - 1)}}{P_{jinput}^{1/(\gamma - 1)}}
++ Q_{js} \, e^{-\omega_{js}} \,
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{P_{jinput}^{1/(\gamma - 1)}}
+\end{equation}
+
+Collecting terms and simplifying, the total cost reduces to
+
+\begin{equation}
+C_{js} = Q_{js} \, e^{-\omega_{js}} \, P_{jinput}
+\end{equation}
+
+\bigskip
+
+Marginal cost is then given by
+
+\begin{equation}
+MC_{js} = e^{-\omega_{js}} \, P_{jinput}
+\end{equation}
+
+\bigskip
+
+Equating marginal revenue to marginal cost, we obtain
+
+\begin{equation}
+MR_{js} = \frac{\partial R_{js}}{\partial Q_{js}} = \frac{\eta + 1}{\eta} \cdot \frac{P_s}{Q_s^{1/\eta}} Q_{js}^{1/\eta}
+= MC_{js} = e^{-\omega_{js}} \, P_{jinput}
+\end{equation}
+
+Solving for $Q_{js}$:
+
+\begin{equation}
+Q_{js} = \left(
+\frac{
+e^{-\omega_{js}} \, P_{jinput}
+}{
+\frac{\eta + 1}{\eta} \cdot \frac{P_s}{Q_s^{1/\eta}}
+}
+\right)^{\eta}
+\end{equation}
+
+We can simplify the expression as follows:
+
+\begin{equation}
+Q_{js} = Q_s \, e^{-\eta \omega_{js}}
+\left( \frac{\eta}{\eta + 1} \right)^{\eta}
+\left( \frac{
+P_{jinput}
+}{
+P_s
+} \right)^{\eta}
+\end{equation}
+
+With this, we can also write the price of output as
+
+\begin{equation}
+P_{js} = P_s \left( \frac{Q_{js}}{Q_s} \right)^{1/\eta}
+\end{equation}
+
+Substituting the equilibrium expression for $Q_{js}$, we obtain
+
+\begin{equation}
+P_{js} = e^{-\omega_{js}}
+\left( \frac{\eta}{\eta + 1} \right)
+P_{jinput}
+\end{equation}
+
+\bigskip
+
+\section*{Supplier Problem}
+
+Suppose that each supplier has constant marginal costs. If the supplier of input $k$ has productivity $e^{\omega_k}$ and uses only labor for production, the marginal cost of the supplier is
+
+\begin{equation}
+MC_k = \frac{P_L}{e^{\omega_k}}
+\end{equation}
+
+With this, the profits for the supplier of input $k$ can be written as
+
+\begin{equation}
+\Pi_k = \sum_j p_{jk} m_{jk} - \sum_j MC_k \, m_{jk}
+\end{equation}
+
+\bigskip
+
+\subsection*{Gains from Trade for the Supplier}
+
+If the bargaining between the supplier of input $k$ and firm $j$ fails, we assume the supplier finds no alternative buyer. This implies the supplier's outside option is zero (i.e., no outside option). If $\tilde{\Pi}_{kj}$ denotes profits under failed bargaining with $j$, then we can write
+
+\begin{equation}
+GFT_{jk} =
+\underbrace{\sum_j p_{jk} m_{jk} - \sum_j MC_k m_{jk}}_{\Pi_k} -
+\underbrace{\left( \sum_{o \neq j} p_{ok} m_{ok} - \sum_{o \neq j} MC_k m_{ok} \right)}_{\tilde{\Pi}_{kj}}
+\end{equation}
+
+If we simplify the above expression, the gains from trade are simply the profits from the sale to firm $j$:
+
+\begin{equation}
+GFT_{jk} = (p_{jk} - MC_k) m_{jk}
+\end{equation}
+
+\bigskip
+
+In the bargaining problem, we differentiate $GFT_{jk}$ with respect to $p_{jk}$:
+
+\begin{equation}
+\frac{\partial GFT_{jk}}{\partial p_{jk}} = m_{jk} + p_{jk} \frac{\partial m_{jk}}{\partial p_{jk}} - MC_k \frac{\partial m_{jk}}{\partial p_{jk}}
+\end{equation}
+
+Define the elasticity of substitution as
+
+\begin{equation}
+\epsilon_{jk} = - \frac{p_{jk}}{m_{jk}} \frac{\partial m_{jk}}{\partial p_{jk}}
+\end{equation}
+
+This implies
+
+\begin{align}
+p_{jk} \frac{\partial m_{jk}}{\partial p_{jk}} &= - \epsilon_{jk} m_{jk} \\
+\frac{\partial m_{jk}}{\partial p_{jk}} &= - \epsilon_{jk} \frac{m_{jk}}{p_{jk}}
+\end{align}
+
+Substituting these into the derivative, we get
+
+\begin{equation}
+\frac{\partial GFT_{jk}}{\partial p_{jk}} = m_{jk} - \epsilon_{jk} m_{jk} + \epsilon_{jk} \frac{MC_k}{p_{jk}} m_{jk}
+\end{equation}
+
+Further simplification gives
+
+\begin{equation}
+\frac{\partial GFT_{jk}}{\partial p_{jk}} = m_{jk} \left[ 1 - \epsilon_{jk} \left( 1 - \frac{MC_k}{p_{jk}} \right) \right]
+\end{equation}
+
+The goal is now to calculate $\frac{\partial m_{jk}}{\partial p_{jk}}$.
+
+Recall that
+
+\begin{equation}
+m_{jk} = \frac{
+Q_{js} \, e^{-\omega_{js}} \, p_{jk}^{1/(\delta - 1)}
+}{
+\left[
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1}
+\right]^{1/(\gamma - 1)}
+}
+\end{equation}
+
+where
+
+\begin{equation}
+Q_{js} = Q_s \, e^{-\eta\omega_{js}}
+\left( \frac{\eta}{\eta + 1} \right)^{\eta}
+\left( \frac{P_{jinput}}{P_s} \right)^{\eta}
+\end{equation}
+
+and
+
+\begin{equation}
+P_{jinput} = \left[
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right]^{\frac{\gamma - 1}{\gamma}}
+\end{equation}
+
+With this we can write
+
+\begin{equation}
+m_{jk} =
+\underbrace{
+\frac{
+Q_s \, e^{-(\eta + 1)\omega_{js}} \left( \frac{\eta}{\eta + 1} \right)^{\eta}
+}{
+P_s^{\eta}
+}
+}_{\text{Aggregate/market-level factors}}
+\;
+\underbrace{
+\left(
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right)^{\frac{(\gamma - 1)\eta}{\gamma}}
+}_{\text{Composite input cost index}}
+\;
+\underbrace{
+\frac{
+p_{jk}^{1/(\delta - 1)}
+}{
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\frac{\gamma/\delta - 1}{\gamma - 1}}
+}
+}_{\text{Own and relative input price effects}}
+\end{equation}
+
+\bigskip
+
+\textbf{I can now differentiate $m_{jk}$ with respect to $p_{jk}$ using the product and chain rules.}
+
+The derivative with respect to the market-level factors is zero:
+
+\begin{equation}
+\frac{\partial
+\left(
+\frac{
+Q_s \, e^{-(\eta + 1)\omega_{js}} \left( \frac{\eta}{\eta + 1} \right)^{\eta}
+}{
+P_s^{\eta}
+}
+\right)}{\partial p_{jk}} = 0
+\end{equation}
+
+\bigskip
+
+The derivative with respect to the cost index term is
+
+\begin{align}
+\frac{\partial}{\partial p_{jk}} &\left(
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right)^{\frac{(\gamma - 1)\eta}{\gamma}} \nonumber \\
+&= \frac{(\gamma - 1)\eta}{\gamma}
+\left(
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right)^{\frac{(\gamma - 1)\eta}{\gamma} - 1} \nonumber \\
+&\quad \cdot \frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)} - 1}
+\cdot \frac{\delta}{\delta - 1}
+\cdot \frac{p_{jk}^{\delta/(\delta - 1)}}{p_{jk}}
+\end{align}
+
+\bigskip
+
+Or, grouping the interpretation:
+
+- The term
+\begin{equation}
+\frac{
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}
+\end{equation}
+represents the \textbf{intermediate share}.
+
+\medskip
+
+- The term
+\begin{equation}
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+\end{equation}
+represents the \textbf{input share in intermediates}.
+
+
+So, together:
+
+\begin{equation}
+= \eta
+\left(
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right)^{\frac{(\gamma - 1)\eta}{\gamma}}
+\cdot
+\underbrace{
+\frac{
+  \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+  P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+\cdot
+\frac{1}{p_{jk}}
+\end{equation}
+
+\bigskip
+
+Final term: the input share
+
+\begin{align}
+\frac{\partial}{\partial p_{jk}} \left(
+\frac{
+p_{jk}^{1/(\delta - 1)}
+}{
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\frac{\gamma/\delta - 1}{\gamma - 1}}
+}
+\right)
+&= \frac{
+p_{jk}^{1/(\delta - 1)}
+}{
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\frac{\gamma/\delta - 1}{\gamma - 1}}
+}
+\cdot \left[
+\frac{1}{\delta - 1}
+- \frac{\gamma - \delta}{(\gamma - 1)(\delta - 1)}
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+\right]
+\cdot \frac{1}{p_{jk}}
+\end{align}
+
+
+Now, combining all three components and applying the chain rule, we have:
+
+{\small \begin{align}
+\frac{\partial m_{jk}}{\partial p_{jk}} =  \frac{m_{jk}}{p_{jk}}
+\left[
+\eta \cdot
+\underbrace{
+\frac{
+\left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+ +  \left(
+\frac{1}{\delta - 1}
+-
+\frac{\gamma - \delta}{(\gamma - 1)(\delta - 1)}
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+\right) \right]
+\end{align}}
+\end{document}

@@ -4,3 +4,10 @@ __pycache__/
 **/*.lprof
 **/*.DS_Store
 .zed/
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.log
+*.gz
+**/*.pdf
