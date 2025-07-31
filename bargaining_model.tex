@@ -454,7 +454,7 @@ m_{jk} = \frac{
 Q_{js} \, e^{-\omega_{js}} \, p_{jk}^{1/(\delta - 1)}
 }{
 \left[
-\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1}
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1} P_{jinput}
 \right]^{1/(\gamma - 1)}
 }
 \end{equation}
@@ -467,7 +467,7 @@ Let us define:
 p_{jk}^{1/(\delta - 1)}
 }{
 \left[
-\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1}
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1} P_{jinput}
 \right]^{1/(\gamma - 1)}
 }
 \end{equation}
@@ -636,7 +636,7 @@ m_{jk} = \frac{
 Q_{js} \, e^{-\omega_{js}} \, p_{jk}^{1/(\delta - 1)}
 }{
 \left[
-\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1}
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\gamma/\delta - 1} P_{jinput}
 \right]^{1/(\gamma - 1)}
 }
 \end{equation}
@@ -674,7 +674,7 @@ P_s^{\eta}
 \left(
 P_L^{\frac{\gamma}{\gamma - 1}} +
 \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
-\right)^{\frac{(\gamma - 1)\eta}{\gamma}}
+\right)^{\frac{(\gamma - 1)(\eta - \frac{1}{\gamma-1})}{\gamma}}
 }_{\text{Composite input cost index}}
 \;
 \underbrace{
@@ -711,12 +711,12 @@ The derivative with respect to the cost index term is
 \frac{\partial}{\partial p_{jk}} &\left(
 P_L^{\frac{\gamma}{\gamma - 1}} +
 \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
-\right)^{\frac{(\gamma - 1)\eta}{\gamma}} \nonumber \\
-&= \frac{(\gamma - 1)\eta}{\gamma}
+\right)^{\frac{(\gamma - 1)(\eta - \frac{1}{\gamma-1})}{\gamma}} \nonumber \\
+&= {\frac{(\gamma - 1)(\eta - \frac{1}{\gamma-1})}{\gamma}}
 \left(
 P_L^{\frac{\gamma}{\gamma - 1}} +
 \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
-\right)^{\frac{(\gamma - 1)\eta}{\gamma} - 1} \nonumber \\
+\right)^{{\frac{(\gamma - 1)(\eta - \frac{1}{\gamma-1})}{\gamma}} - 1} \nonumber \\
 &\quad \cdot \frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}
 \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)} - 1}
 \cdot \frac{\delta}{\delta - 1}
@@ -749,11 +749,11 @@ represents the \textbf{input share in intermediates}.
 So, together:
 
 \begin{equation}
-= \eta
+= (\eta - \frac{1}{\gamma-1})
 \left(
 P_L^{\frac{\gamma}{\gamma - 1}} +
 \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
-\right)^{\frac{(\gamma - 1)\eta}{\gamma}}
+\right)^{{\frac{(\gamma - 1)(\eta - \frac{1}{\gamma-1})}{\gamma}}}
 \cdot
 \underbrace{
 \frac{
@@ -800,10 +800,10 @@ p_{jk}^{1/(\delta - 1)}
 
 Now, combining all three components and applying the chain rule, we have:
 
-{\small \begin{align}
+{\tiny \begin{align}
 \frac{\partial m_{jk}}{\partial p_{jk}} =  \frac{m_{jk}}{p_{jk}}
 \left[
-\eta \cdot
+(\eta - \frac{1}{\gamma-1}) \cdot
 \underbrace{
 \frac{
 \left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
