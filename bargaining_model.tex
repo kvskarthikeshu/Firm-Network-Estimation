@@ -824,4 +824,85 @@ P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\del
 }_{\text{Input share in intermediates}}
 \right) \right]
 \end{align}}
+
+\section*{Buyer Problem}
+The profits of the buyer can we written as
+
+\begin{equation}
+	\Pi_{js} = P_{js}Q_{js} - C_{js}
+\end{equation}
+Observe that
+
+\begin{align*}
+P_{js} &= e^{-\omega_{js}}
+\left( \frac{\eta}{\eta + 1} \right)
+P_{jinput} \\
+Q_{js} &= Q_s \, e^{-\eta\omega_{js}}
+\left( \frac{\eta}{\eta + 1} \right)^{\eta}
+\left( \frac{P_{jinput}}{P_s} \right)^{\eta} \\
+C_{js} &= Q_{js} \, e^{-\omega_{js}} \, P_{jinput}
+\end{align*}
+
+This imples
+
+\begin{equation}
+	\Pi_{js} = \frac{Q_s}{P_s^{\eta}} e^{-(\eta+1)\omega_{js}} \left( \frac{\eta}{\eta + 1} \right)^{\eta}
+	\left(\frac{-1}{\eta+1} \right) (P_{jinput})^{\eta+1}
+\end{equation}
+
+Now with this we can write
+\begin{equation}
+	\frac{\partial \Pi_{js}}{\partial p_{jk}} = \frac{\Pi_{js}}{p_{jk}} \left[
+(1+\eta) \cdot
+\underbrace{
+\frac{
+\left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+\right]
+\end{equation}
+
+\subsection*{Gains from trade for the Buyer}
+If the bargaining between the supplier of input kand firm j fails, we assume the buyer finds the product in the foreign market.
+This implies the buyer’s outside option is non zero. If
+$\tilde{\Pi}_{js}$ denotes profits under
+failed bargaining with $k$, then we can write
+
+\begin{equation}
+	GFT_{js} =  \frac{Q_s}{P_s^{\eta}} e^{-(\eta+1)\omega_{js}} \left( \frac{\eta}{\eta + 1} \right)^{\eta}
+	\left(\frac{-1}{\eta+1} \right) (P_{jinput})^{\eta+1} - \tilde{\Pi}_{js}
+\end{equation}
+
+This implies
+
+\begin{equation*}
+	\frac{\partial GFT_{js}}{\partial p_{jk}} = \frac{\partial \Pi_{js}}{\partial p_{jk}} = \frac{\Pi_{js}}{p_{jk}} \left[
+(1+\eta) \cdot
+\underbrace{
+\frac{
+\left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+\right]
+\end{equation*}
+
+\section*{Bargaining between Supplier and Buyer}
+
+\begin{equation}
+	\max_{p_{jk}} GFT_{js}^{\beta_{js}} GFT_{jk}^{1-\beta_{js}}
+\end{equation}
+
+
 \end{document}

@@ -684,7 +684,7 @@ P_s^{\eta}
 }{\partial p_{jk}} = 0
 $$
 
---- 
+---
 
 The derivative with respect to the cost index term is
 
@@ -716,7 +716,7 @@ Or, grouping the interpretation:
 - The term
   $$
   \frac{
-    \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}} 
+    \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
   }{
     P_L^{\frac{\gamma}{\gamma-1}} + \left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta-1)} \right)^{\frac{\gamma(\delta-1)}{\delta(\gamma-1)}}
   }
