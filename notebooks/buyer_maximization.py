@@ -2,6 +2,7 @@ import torch
 from torch.autograd import grad
 from scipy.optimize import minimize, Bounds
 import numpy as np
+from scipy.optimize import root
 
 # I want to solve profit maximization and compare it with the actual solution
 # Lets start with Q
@@ -107,6 +108,18 @@ class Model:
     def bargaining(self, P_js, j, mc_k):
         return (self.supplier_gft(mc_k,P_js,j)**(1-self.beta))*((self.buyer_gft(j,P_js, mc_k))**self.beta)
 
+    def epsilon(self, P_js, j):
+        expo = self.gamma/(self.gamma-1)
+        share_inter = (self.P_M(P_js)/self.pjinput(P_js))**expo
+        inner_expo = self.delta/(self.delta-1)
+        share_input = (P_js[j]**inner_expo)/torch.sum(P_js**inner_expo)
+
+        return ( - (self.eta - 1/(self.gamma-1))*share_inter*share_input
+                - 1/(self.delta-1)
+                + (self.gamma-self.delta)/((self.gamma-1)*(self.delta-1))*share_input
+        )
+
+
 # Example setup
 gamma = 0.8
 delta = 0.4
@@ -156,6 +169,7 @@ print("Maximum Profit:", final_profit)
 print("Profit =", model.profit(L_s, M_s, P_js).item())
 print("Bagaining", model.bargaining(P_js, 0, mc_k[0]))
 
+P_js = torch.tensor([2.0, 1.2, 0.9, 1.1])
 def optimize_price_j(model, P_js_tensor, j, mc_k):
     # Clone input tensor
     P_js = P_js_tensor.clone().detach()
@@ -180,21 +194,114 @@ def optimize_price_j(model, P_js_tensor, j, mc_k):
     result = minimize(objective, x0=x0, bounds=bounds, method='Powell')
 
     if result.success:
-        print(result)
         optimal_price = result.x[0]
         max_value = -result.fun
         return optimal_price, max_value
     else:
         raise RuntimeError("Optimization failed: " + result.message)
 
-j = 1
 
-optimal_Pj, max_bargaining_val = optimize_price_j(model, P_js, j, mc_k[j])
+for j in range(n_inputs):
+    optimal_Pj, max_bargaining_val = optimize_price_j(model, P_js, j, mc_k[j])
 
-print(f"Optimal P[{j}] = {optimal_Pj:.4f}")
-print(f"Maximized bargaining value = {max_bargaining_val:.4f}")
+    print(f"Optimal P[{j}] = {optimal_Pj:.4f}")
+    print(f"Maximized bargaining value = {max_bargaining_val:.4f}")
 
-for test_p in torch.linspace(mc_k[j] + 0.01, 5.0, steps=20):
-    P_test = P_js.clone()
-    P_test[j] = test_p
-    print(f"P = {test_p:.2f} → Bargaining = {model.bargaining(P_test, j, mc_k[j]).item():.4f}")
+#for test_p in torch.linspace(mc_k[j] + 0.01, 5.0, steps=20):
+#    P_test = P_js.clone()
+#    P_test[j] = test_p
+#    print(f"P = {test_p:.2f} → Bargaining = {model.bargaining(P_test, j, mc_k[j]).item():.4f}")
+P_js = torch.tensor([2.0, 1.2, 0.9, 1.1])
+def optimize_all_prices_gauss_seidel(model, P_js_init, mc_ks, tol=1e-5, max_iter=100):
+    P_js = P_js_init.clone().detach()
+    n = len(P_js)
+
+    for iteration in range(max_iter):
+        P_old = P_js.clone()
+
+        for j in range(n):
+            mc_k = mc_ks[j]  # marginal cost for supplier j
+            P_j_opt, _ = optimize_price_j(model, P_js, j, mc_k)  # single-variable opt
+            P_js[j] = 0.5*torch.tensor(P_j_opt, dtype=torch.float32)+0.5*P_js[j]
+
+        # Check for convergence
+        if torch.norm(P_js - P_old) < tol:
+            print(iteration)
+            print(f"Converged in {iteration+1} iterations.")
+            break
+        #print(torch.norm(P_js - P_old))
+
+    return P_js
+
+print(optimize_all_prices_gauss_seidel(model, P_js, mc_k))
+P_js = torch.tensor([2.0, 1.2, 0.9, 1.1])
+def solve_prices_via_root(model, mc_k_tensor, P_init_tensor):
+    # Convert inputs to numpy
+    mc_k = mc_k_tensor.detach().numpy()
+    P0 = P_init_tensor.detach().numpy()
+    n = len(P0)
+
+    def F(P_np):
+        P = torch.tensor(P_np, dtype=torch.float32)
+        F_vals =[]
+
+        for j in range(n):
+            try:
+                eps_j = model.epsilon(P, j).item()
+                if abs(eps_j - 1) < 1e-4:
+                    return np.ones_like(P_np) * 1e6  # avoid divide by 0 or blow-up
+                price_rhs = (eps_j / (eps_j - 1)) * mc_k[j]
+                F_vals.append(price_rhs - P[j].item())
+            except Exception:
+                return np.ones_like(P_np) * 1e6  # return huge residuals on failure
+
+        return np.array(F_vals)
+
+    result = root(F, P0, method='hybr')
+
+    if result.success:
+        return torch.tensor(result.x, dtype=torch.float32)
+    else:
+        print("Residuals at failure:", result.fun)
+        raise RuntimeError(f"Root-finding failed: {result.message}")
+
+print(solve_prices_via_root(model, mc_k, P_js))
+j = 2
+P_js = torch.tensor([2.0, 1.2, 0.9, 1.1], dtype=torch.float32)
+m1 = model.solution_m(P_js)
+pp = P_js.clone()
+pp[j] = pp[j] + 0.0001
+m2 = model.solution_m(pp)
+
+approx_grad = (m2 - m1) / 0.0001
+print(f"Numerical gradient ≈ ∂m/∂P_{j}:", approx_grad)
+
+print(model.epsilon(P_js,j), model.epsilon(P_js,j)*m1[j]/P_js[j])
+
+from scipy.optimize import root_scalar
+
+def solve_price_0(model, mc_k_tensor, P_init_tensor, j):
+    mc_0 = mc_k_tensor[j].item()
+    P_fixed = P_init_tensor.clone().detach()  # full P_js vector
+
+    def f(p0_val):
+        P_trial = P_fixed.clone()
+        P_trial[j] = p0_val  # only update P_0
+        try:
+            eps = model.epsilon(P_trial, 0).item()
+            if abs(eps - 1) < 1e-4:
+                return 1e6  # avoid division blow-up
+            rhs = (eps / (eps - 1)) * mc_0
+            return rhs - p0_val
+        except Exception:
+            return 1e6
+
+    result = root_scalar(f, bracket=[mc_0 * 1.01, 10.0], method='brentq')
+
+    if result.converged:
+        return result.root
+    else:
+        raise RuntimeError("Failed to solve for P_0")
+
+for j in range(n_inputs):
+    print(solve_price_0(model, mc_k, P_js, j))
