@@ -173,7 +173,7 @@ def actaul_max(p_star,j, P_L_val, gamma, delta, eta, beta, mc=0.9):
 
     return pp*mc
 # Example values (your choice of signs kept)
-gamma, delta, eta, beta = 3.0, 2.0, -1.5, 0.7
+gamma, delta, eta, beta = 0.8, 0.4, -1.5, 0.7
 P_L_val = 2.0
 p0 = torch.tensor([1.0], dtype=DTYPE)
 

@@ -180,8 +180,8 @@ def plot_bargaining_and_grad(j=0, base_p_jk_vals=[2.0],
 
 
 if __name__ == "__main__":
-    gamma = 3.0
-    delta = 2.0
+    gamma = 0.8
+    delta = 0.4
     eta = -1.5
     P_L_val = 2.0
     p_jk_vals = [5.4]
