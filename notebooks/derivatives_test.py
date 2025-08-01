@@ -3,6 +3,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from torch.autograd import gradcheck
 
+# TODO fix bargaining
+
 def seller_gains_from_trade_autograd(p_jk_vals, P_L_val, gamma, delta, eta):
     results = []
     for j in range(len(p_jk_vals)):
