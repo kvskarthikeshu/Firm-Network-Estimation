@@ -1,8 +1,8 @@
 # In steps.py
 
-from scipy.optimize import root_scalar, minimize_scalar, root
+from scipy.optimize import root_scalar, root
 import numpy as np
-
+from joblib import Parallel, delayed
 def solve_Q(P_t, P_Mjt, P_Ljt, omega_jt, K,
             eta, alpha_K, alpha_M, alpha_L, gamma, Q_t):
     def equation(Q):
@@ -102,35 +102,55 @@ def solve_all_bargaining(P_t, P_L, omega_b, K, omega_s, eta,
     Q_star = np.zeros((J, T))
     L_star = np.zeros((J, T))
 
-    for j in range(J):
+    def compute_firm_timepath(j, P_L, omega_b, omega_s, P_t, Q_t, beta,
+                              eta, gamma, delta, max_retries=10):
+
+        T = P_L.shape[1]
+        M = omega_s.shape[0]
+        Pm_j = np.ones((T, M))
+        mk_j = np.zeros((T, M))
+        Q_j = np.zeros(T)
+        L_j = np.zeros(T)
+
         for t in range(T):
             P_Ljt = P_L[j, t]
             omega_bjt = omega_b[j, t]
             omega_sjt = omega_s[:, t]  # shape (M,)
             Pt = P_t[t]
             Qt = Q_t[t]
-            model = Model(delta, gamma, beta[j], eta, Qt,Pt, omega_bjt, P_Ljt)
-            mc_k = P_Ljt/omega_sjt
-            P_js = mc_k*1.01
-            max_retries = 10
+            model = Model(delta, gamma, beta[j], eta, Qt, Pt, omega_bjt, P_Ljt)
+            mc_k = P_Ljt / omega_sjt
+            P_js = mc_k * 1.01
             attempt = 0
 
             while attempt < max_retries:
                 try:
                     P_m = model.solve_prices(mc_k, P_js)
                     break
-
                 except RuntimeError as e:
                     print(f"[Attempt {j}-{t}-{attempt+1}] Solver failed: {e}")
-                    P_js = mc_k * 1.1*(attempt+1)
+                    P_js = mc_k * 1.1 * (attempt + 1)
                     attempt += 1
+            else:
+                raise RuntimeError(f"Failed to solve firm {j}, time {t} after {max_retries} retries.")
 
-            # Store final results
+            Pm_j[t, :] = P_m
+            Q_j[t] = model.solution_Q(P_m)
+            L_j[t] = model.solution_l(P_m)
+            mk_j[t, :] = model.solution_m(P_m)
 
-            Pm_star[j, t, :] = P_m
-            Q_star[j, t] = model.solution_Q(P_m)
-            L_star[j,t] = model.solution_l(P_m)
-            mk_star[j, t, :] = model.solution_m(P_m)
+        return j, Pm_j, mk_j, Q_j, L_j
+
+    results = Parallel(n_jobs=-1)(
+        delayed(compute_firm_timepath)(
+            j, P_L, omega_b, omega_s, P_t, Q_t, beta, eta, gamma, delta
+        ) for j in range(P_L.shape[0])
+    )
+    for j, Pm_j, mk_j, Q_j, L_j in results:
+        Pm_star[j] = Pm_j
+        mk_star[j] = mk_j
+        Q_star[j] = Q_j
+        L_star[j] = L_j
 
     return Pm_star, mk_star, Q_star, L_star
 
