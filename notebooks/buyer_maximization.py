@@ -1,13 +1,7 @@
-import torch
-from torch.autograd import grad
-from scipy.optimize import minimize, Bounds
+from scipy.optimize import minimize
 import numpy as np
 from scipy.optimize import root
 
-# I want to solve profit maximization and compare it with the actual solution
-# Lets start with Q
-# Lets do P
-# Lets do composite input
 
 
 class Model:
@@ -33,12 +27,12 @@ class Model:
         assert P_L > 0, f"P_L must be greater than 0, got {P_L}"
 
     def composite_input(self, M_js):
-        return torch.sum(M_js ** self.delta) ** (1 / self.delta)
+        return np.sum(M_js ** self.delta) ** (1 / self.delta)
 
     def output(self, L, M_js):
         M = self.composite_input(M_js)
         CES = (L ** self.gamma + M ** self.gamma) ** (1 / self.gamma)
-        return torch.exp(self.omega) * CES
+        return np.exp(self.omega) * CES
 
     def price(self, L, M_js):
         q = self.output(L, M_js)
@@ -47,7 +41,7 @@ class Model:
     def profit(self, L, M_js, P_js):
         q = self.output(L, M_js)
         p = self.price(L, M_js)
-        cost = self.P_L * L + torch.sum(P_js * M_js)
+        cost = self.P_L * L + np.sum(P_js * M_js)
         return p * q - cost
 
     def objective(self, L, M_js, P_js):
@@ -56,7 +50,7 @@ class Model:
 
     def P_M(self, P_js):
         exp = self.delta / (self.delta - 1)
-        return torch.sum(P_js ** exp) ** (1 / exp)
+        return np.sum(P_js ** exp) ** (1 / exp)
 
     def pjinput(self, P_js):
         exp = self.gamma / (self.gamma - 1)
@@ -64,7 +58,7 @@ class Model:
 
     def solution_Q(self, P_js):
         scale = (
-            self.Q_s * torch.exp(-self.eta * self.omega)
+            self.Q_s * np.exp(-self.eta * self.omega)
             * (self.eta / (self.eta + 1)) ** self.eta
             / self.P_s ** self.eta
         )
@@ -73,7 +67,7 @@ class Model:
     def solution_l(self, P_js):
         return (
             self.solution_Q(P_js)
-            * torch.exp(-self.omega)
+            * np.exp(-self.omega)
             * (self.P_L / self.pjinput(P_js)) ** (1 / (self.gamma - 1))
         )
 
@@ -81,7 +75,7 @@ class Model:
         l = self.solution_l(P_js)
         num = P_js ** (1 / (self.delta - 1))
         denom_exp = self.delta / (self.delta - 1)
-        denom = torch.sum(P_js ** denom_exp)
+        denom = np.sum(P_js ** denom_exp)
         denom = denom ** ((self.gamma / self.delta - 1) / (self.gamma - 1))
         denom *= self.P_L ** (1 / (self.gamma - 1))
         return l * num / denom
@@ -91,17 +85,17 @@ class Model:
 
     def buyer_gft(self,j, P_js, mc_k):
         scale = (
-            self.Q_s * torch.exp(-self.eta * self.omega)
+            self.Q_s * np.exp(-self.eta * self.omega)
             * (self.eta / (self.eta + 1)) ** self.eta
             / self.P_s ** self.eta
         )
 
-        profit = (-1/(1+self.eta))*scale*(torch.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
+        profit = (-1/(1+self.eta))*scale*(np.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
 
-        outside_P_js = P_js.clone()
+        outside_P_js = P_js.copy()
         outside_P_js[j] = mc_k*12.0
 
-        outside_profit = (-1/(1+self.eta))*scale*(torch.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
+        outside_profit = (-1/(1+self.eta))*scale*(np.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
 
         return profit-outside_profit
 
@@ -112,7 +106,7 @@ class Model:
         expo = self.gamma/(self.gamma-1)
         share_inter = (self.P_M(P_js)/self.pjinput(P_js))**expo
         inner_expo = self.delta/(self.delta-1)
-        share_input = (P_js[j]**inner_expo)/torch.sum(P_js**inner_expo)
+        share_input = (P_js[j]**inner_expo)/np.sum(P_js**inner_expo)
 
         return ( - (self.eta - 1/(self.gamma-1))*share_inter*share_input
                 - 1/(self.delta-1)
@@ -123,21 +117,20 @@ class Model:
         expo = self.gamma/(self.gamma-1)
         share_inter = (self.P_M(P_js)/self.pjinput(P_js))**expo
         inner_expo = self.delta/(self.delta-1)
-        share_input = (P_js[j]**inner_expo)/torch.sum(P_js**inner_expo)
+        share_input = (P_js[j]**inner_expo)/np.sum(P_js**inner_expo)
 
         scale = (
-            self.Q_s * torch.exp(-self.eta * self.omega)
+            self.Q_s * np.exp(-self.eta * self.omega)
             * (self.eta / (self.eta + 1)) ** self.eta
             / self.P_s ** self.eta
         )
 
-        profit = (-1/(1+self.eta))*scale*(torch.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
+        profit = (-1/(1+self.eta))*scale*(np.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
 
-        outside_P_js = P_js.clone()
-        mc_k = torch.tensor(mc_k)
+        outside_P_js = P_js.copy()
         outside_P_js[j] = mc_k*12.0
 
-        outside_profit = (-1/(1+self.eta))*scale*(torch.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
+        outside_profit = (-1/(1+self.eta))*scale*(np.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
         if self.beta>=1.0:
             self.beta = self.beta-1e-6
 
@@ -148,30 +141,30 @@ class Model:
 gamma = 0.8
 delta = 0.4
 eta =  -1.5
-beta = 0.5
+beta = 0.1
 
-Q_s = torch.tensor(10.0)
-P_s = torch.tensor(5.0)
-omega = torch.tensor(0.1)
-P_L = torch.tensor(1.0)
+Q_s = np.array([10.0])
+P_s = np.array([5.0])
+omega = np.array([0.1])
+P_L = np.array([1.0])
 
 model = Model(delta, gamma, beta, eta, Q_s, P_s, omega, P_L)
 
 # Initialize variables
 
-L = torch.tensor(3.0, requires_grad=True)
+L = np.array([3.0])
 
-P_js = torch.tensor([2.0, 1.2, 0.9, 1.1])
+P_js = np.array([2.0, 1.2, 0.9, 1.1])
 mc_k = 0.9*P_js
 n_inputs = len(P_js)
-M_js = torch.ones(n_inputs, requires_grad=True)
+M_js = np.ones(n_inputs)
 def scipy_objective(x_np):
-    x = torch.tensor(x_np, dtype=torch.double, requires_grad=True)
-    x = torch.exp(x)
+
+    x = np.exp(x_np)
     L = x[0]
     M_js = x[1:]
     profit = model.objective(L, M_js, P_js)
-    return -profit.item()
+    return -profit
 
 x0 = np.ones(n_inputs + 1, dtype=np.float64)
 
@@ -193,25 +186,25 @@ print("Maximum Profit:", final_profit)
 print("Profit =", model.profit(L_s, M_s, P_js).item())
 print("Bagaining", model.bargaining(P_js, 0, mc_k[0]))
 
-P_js = torch.tensor([2.0, 1.2, 0.9, 1.1])
+P_js = np.array([2.0, 1.2, 0.9, 1.1])
 def optimize_price_j(model, P_js_tensor, j, mc_k):
     # Clone input tensor
-    P_js = P_js_tensor.clone().detach()
+    P_js = P_js_tensor.copy()
 
     # Define bounds for scalar optimization (wrapped in list)
-    bounds = [(mc_k.item(), 10.0)]
+    bounds = [(mc_k, 10.0)]
 
     # Initial guess: current value of P_js[j]
-    x0 = [mc_k.item()+0.01]
+    x0 = [mc_k+0.01]
 
     # Objective function for minimize (input is a 1D array)
     def objective(p_j_array):
         p_j_value = p_j_array[0]
-        P_js_local = P_js.clone()
-        P_js_local[j] = torch.tensor(p_j_value, dtype=torch.float32)
+        P_js_local = P_js.copy()
+        P_js_local[j] = p_j_value
 
         value = model.bargaining(P_js_local, j, mc_k)
-        return -value.item()  # negate for maximization
+        return -value  # negate for maximization
 
 
     # Run the optimizer
@@ -231,42 +224,42 @@ for j in range(n_inputs):
     print(f"Optimal P[{j}] = {optimal_Pj:.4f}")
     print(f"Maximized bargaining value = {max_bargaining_val:.4f}")
 
-#for test_p in torch.linspace(mc_k[j] + 0.01, 5.0, steps=20):
+
 #    P_test = P_js.clone()
 #    P_test[j] = test_p
 #    print(f"P = {test_p:.2f} → Bargaining = {model.bargaining(P_test, j, mc_k[j]).item():.4f}")
-P_js = torch.tensor([2.0, 1.2, 0.9, 1.1])
+P_js = np.array([2.0, 1.2, 0.9, 1.1])
 def optimize_all_prices_gauss_seidel(model, P_js_init, mc_ks, tol=1e-5, max_iter=100):
-    P_js = P_js_init.clone().detach()
+    P_js = P_js_init
     n = len(P_js)
 
     for iteration in range(max_iter):
-        P_old = P_js.clone()
+        P_old = P_js.copy()
 
         for j in range(n):
             mc_k = mc_ks[j]  # marginal cost for supplier j
             P_j_opt, _ = optimize_price_j(model, P_js, j, mc_k)  # single-variable opt
-            P_js[j] = 0.5*torch.tensor(P_j_opt, dtype=torch.float32)+0.5*P_js[j]
+            P_js[j] = 0.5*P_j_opt+0.5*P_js[j]
 
         # Check for convergence
-        if torch.norm(P_js - P_old) < tol:
+        if np.linalg.norm(P_js - P_old) < tol:
 
             print(f"Converged in {iteration+1} iterations.")
             break
-        #print(torch.norm(P_js - P_old))
+
 
     return P_js
 
 print(optimize_all_prices_gauss_seidel(model, P_js, mc_k))
-P_js = torch.tensor([2.0, 1.2, 0.9, 1.1])
+P_js = np.array([2.0, 1.2, 0.9, 1.1])
 def solve_prices_via_root(model, mc_k_tensor, P_init_tensor):
     # Convert inputs to numpy
-    mc_k = mc_k_tensor.detach().numpy()
-    P0 = P_init_tensor.detach().numpy()
+    mc_k = mc_k_tensor
+    P0 = P_init_tensor
     n = len(P0)
 
     def F(P_np):
-        P = torch.tensor(P_np, dtype=torch.float32)
+        P = P_np
         F_vals =[]
 
         for j in range(n):
@@ -289,20 +282,20 @@ def solve_prices_via_root(model, mc_k_tensor, P_init_tensor):
     result = root(F, P0, method='hybr')
 
     if result.success:
-        return torch.tensor(result.x, dtype=torch.float32)
+        return result.x
     else:
         print("Residuals at failure:", result.fun)
         raise RuntimeError(f"Root-finding failed: {result.message}")
 
 print(solve_prices_via_root(model, mc_k, P_js))
 j = 2
-P_js = torch.tensor([2.0, 1.2, 0.9, 1.1], dtype=torch.float32)
+P_js = np.array([2.0, 1.2, 0.9, 1.1])
 m1 = model.solution_m(P_js)
-pp = P_js.clone()
-pp[j] = pp[j] + 0.0001
+pp = P_js.copy()
+pp[j] = pp[j] + 1e-12
 m2 = model.solution_m(pp)
 
-approx_grad = (m2 - m1) / 0.0001
+approx_grad = (m2 - m1) / 1e-12
 print(f"Numerical gradient ≈ ∂m/∂P_{j}:", approx_grad)
 
 print(model.epsilon(P_js,j), model.epsilon(P_js,j)*m1[j]/P_js[j])
@@ -311,10 +304,10 @@ from scipy.optimize import root_scalar
 
 def solve_price_0(model, mc_k_tensor, P_init_tensor, j):
     mc_0 = mc_k_tensor[j].item()
-    P_fixed = P_init_tensor.clone().detach()  # full P_js vector
+    P_fixed = P_init_tensor.copy()# full P_js vector
 
     def f(p0_val):
-        P_trial = P_fixed.clone()
+        P_trial = P_fixed.copy()
         P_trial[j] = p0_val  # only update P_0
         try:
             eps = model.epsilon(P_trial, j).item()
