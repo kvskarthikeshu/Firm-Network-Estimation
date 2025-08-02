@@ -74,7 +74,7 @@ def single_product_q(P_t_series, P_M, P_L, omega, K,
     return Q
 
 
-#@profile
+
 def solve_all_bargaining(P_t, P_L, omega_b, K, omega_s, eta,
                          gamma, Q_t, beta, delta, max_iter=1000, tol=1e-12):
     """
@@ -188,9 +188,10 @@ class Model:
     def P_M(self, P_js):
         return np.sum(P_js ** self.inner_expo) ** (1 / self.inner_expo)
 
-    def pjinput(self, P_js):
-
-        return (self.P_L ** self.outer_expo + self.P_M(P_js) ** self.outer_expo) ** (1 / self.outer_expo)
+    def pjinput(self, P_js, P_M=None):
+        if P_M is None:
+                P_M = self.P_M(P_js)
+        return (self.P_L ** self.outer_expo + P_M ** self.outer_expo) ** (1 / self.outer_expo)
 
     def solution_Q(self, P_js):
 
@@ -230,35 +231,33 @@ class Model:
     def bargaining(self, P_js, j, mc_k):
         return (self.supplier_gft(mc_k,P_js,j)**(1-self.beta))*((self.buyer_gft(j,P_js, mc_k))**self.beta)
 
-    def epsilon(self, P_js, j):
+    def share_inter(self, P_M, pjinput):
+        return (P_M/pjinput)**self.outer_expo
 
-        share_inter = (self.P_M(P_js)/self.pjinput(P_js))**self.outer_expo
+    def share_input(self, P_js, j):
+        return (P_js[j]**self.inner_expo)/np.sum(P_js**self.inner_expo)
 
-        share_input = (P_js[j]**self.inner_expo)/np.sum(P_js**self.inner_expo)
+    def epsilon(self, share_inter, share_input):
+
 
         return ( - (self.eta - 1/(self.gamma-1))*share_inter*share_input
                 - 1/(self.delta-1)
                 + (self.gamma-self.delta)/((self.gamma-1)*(self.delta-1))*share_input
         )
 
-    def theta_js(self, P_js, j, mc_k):
+    def theta_js(self, P_js, j, mc_k, share_inter, share_input, Pjinput=None):
+        #term = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))
+        if Pjinput is None:
+                Pjinput = self.pjinput(P_js)
 
-        share_inter = (self.P_M(P_js)/self.pjinput(P_js))**self.outer_expo
-
-        share_input = (P_js[j]**self.inner_expo)/np.sum(P_js**self.inner_expo)
-
-
-        profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
+        profit = (Pjinput ** (self.eta+1) )
 
         outside_P_js = P_js.copy()
         outside_P_js[j] = mc_k*10.0
 
-        outside_profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
+        outside_profit = (self.pjinput(outside_P_js) ** (self.eta+1) )
         if self.beta>=1.0:
             self.beta = self.beta-1e-6
-
-
-
         return ( (self.beta/(self.beta-1)) * (1+ self.eta) * profit*
                 share_inter*share_input/(profit-outside_profit)
         )
@@ -270,11 +269,14 @@ class Model:
         def F(P):
 
             F_vals =[]
-
+            P_M = self.P_M(P)
+            Pjinput = self.pjinput(P, P_M)
+            Share_inter = self.share_inter(P_M, Pjinput)
             for j in range(n):
                 try:
-                    eps_j = self.epsilon(P, j).item()
-                    theta_j = self.theta_js(P,j, mc_k[j]).item()
+                    Share_input = self.share_input(P,j)
+                    eps_j = self.epsilon(Share_inter,Share_input)
+                    theta_j = self.theta_js(P,j, mc_k[j], Share_inter, Share_input, Pjinput)
                     if abs(eps_j - 1) < 1e-4:
                         return np.ones_like(P) * 1e6
                     num = theta_j+eps_j
