@@ -119,12 +119,36 @@ class Model:
                 + (self.gamma-self.delta)/((self.gamma-1)*(self.delta-1))*share_input
         )
 
+    def theta_js(self, P_js, j, mc_k):
+        expo = self.gamma/(self.gamma-1)
+        share_inter = (self.P_M(P_js)/self.pjinput(P_js))**expo
+        inner_expo = self.delta/(self.delta-1)
+        share_input = (P_js[j]**inner_expo)/torch.sum(P_js**inner_expo)
 
+        scale = (
+            self.Q_s * torch.exp(-self.eta * self.omega)
+            * (self.eta / (self.eta + 1)) ** self.eta
+            / self.P_s ** self.eta
+        )
+
+        profit = (-1/(1+self.eta))*scale*(torch.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
+
+        outside_P_js = P_js.clone()
+        mc_k = torch.tensor(mc_k)
+        outside_P_js[j] = mc_k*12.0
+
+        outside_profit = (-1/(1+self.eta))*scale*(torch.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
+        if self.beta>=1.0:
+            self.beta = self.beta-1e-6
+
+        return ( (self.beta/(self.beta-1)) * (1+ self.eta) * profit*
+                share_inter*share_input/(profit-outside_profit)
+        )
 # Example setup
 gamma = 0.8
 delta = 0.4
 eta =  -1.5
-beta = 0.0
+beta = 0.5
 
 Q_s = torch.tensor(10.0)
 P_s = torch.tensor(5.0)
@@ -226,7 +250,7 @@ def optimize_all_prices_gauss_seidel(model, P_js_init, mc_ks, tol=1e-5, max_iter
 
         # Check for convergence
         if torch.norm(P_js - P_old) < tol:
-            print(iteration)
+
             print(f"Converged in {iteration+1} iterations.")
             break
         #print(torch.norm(P_js - P_old))
@@ -246,11 +270,16 @@ def solve_prices_via_root(model, mc_k_tensor, P_init_tensor):
         F_vals =[]
 
         for j in range(n):
+            #theta_j = model.theta_js(P,j, mc_k[j]).item()
+            #print(theta_j)
             try:
                 eps_j = model.epsilon(P, j).item()
+                theta_j = model.theta_js(P,j, mc_k[j]).item()
                 if abs(eps_j - 1) < 1e-4:
                     return np.ones_like(P_np) * 1e6  # avoid divide by 0 or blow-up
-                price_rhs = (eps_j / (eps_j - 1)) * mc_k[j]
+                num = theta_j+eps_j
+                denom = num-1
+                price_rhs = (num/denom) * mc_k[j]
                 F_vals.append(price_rhs - P[j].item())
             except Exception:
                 return np.ones_like(P_np) * 1e6  # return huge residuals on failure
@@ -288,7 +317,7 @@ def solve_price_0(model, mc_k_tensor, P_init_tensor, j):
         P_trial = P_fixed.clone()
         P_trial[j] = p0_val  # only update P_0
         try:
-            eps = model.epsilon(P_trial, 0).item()
+            eps = model.epsilon(P_trial, j).item()
             if abs(eps - 1) < 1e-4:
                 return 1e6  # avoid division blow-up
             rhs = (eps / (eps - 1)) * mc_0
