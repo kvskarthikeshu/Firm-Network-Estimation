@@ -123,7 +123,7 @@ class Model:
         profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
 
         outside_P_js = P_js.copy()
-        outside_P_js[j] = mc_k*1.0
+        outside_P_js[j] = mc_k*1.1
 
         outside_profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
         if self.beta>=1.0:
@@ -183,10 +183,11 @@ model = Model(delta, gamma, beta, eta, Q_s, P_s, omega, P_L)
 
 L = np.array([3.0])
 
-P_js = np.array([2.0, 1.2, 0.9, 1.1])
+P_js = np.array([2.0, 1.2, 0.9, 1.1, 7.0])
 mc_k = 0.9*P_js
 n_inputs = len(P_js)
 M_js = np.ones(n_inputs)
+P_js = model.solve_prices(mc_k, P_js)
 def scipy_objective(x_np):
 
     x = np.exp(x_np)
@@ -215,7 +216,6 @@ print("Maximum Profit:", final_profit)
 print("Profit =", model.profit(L_s, M_s, P_js))
 print("Bagaining", model.bargaining(P_js, 0, mc_k[0]))
 print("Prices", model.solve_prices(mc_k, P_js))
-P_js = np.array([2.0, 1.2, 0.9, 1.1])
 
 from scipy.optimize import root_scalar
 
@@ -235,7 +235,7 @@ def solve_price_0(model, mc_k, P_init, j):
         except Exception:
             return 1e6
 
-    result = root_scalar(f, bracket=[mc_0 , 10.0], method='brentq')
+    result = root_scalar(f, bracket=[mc_0 , 100.0], method='brentq')
 
     if result.converged:
         return result.root

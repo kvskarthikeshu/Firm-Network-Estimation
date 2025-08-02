@@ -1,6 +1,6 @@
 # In steps.py
 
-from scipy.optimize import root_scalar, minimize_scalar
+from scipy.optimize import root_scalar, minimize_scalar, root
 import numpy as np
 
 def solve_Q(P_t, P_Mjt, P_Ljt, omega_jt, K,
@@ -109,83 +109,187 @@ def solve_all_bargaining(P_t, P_L, omega_b, K, omega_s, eta,
             omega_sjt = omega_s[:, t]  # shape (M,)
             Pt = P_t[t]
             Qt = Q_t[t]
+            model = Model(delta, gamma, beta[j], eta, Qt,Pt, omega_bjt, P_Ljt)
+            mc_k = P_Ljt/omega_sjt
+            P_js = mc_k*1.01
+            max_retries = 10
+            attempt = 0
 
-            def compute_Qj(P_m):
-                pm_exp = delta / (delta - 1)
-                pm_power_sum = np.sum(P_m ** pm_exp)
-                outer_exp = gamma / (gamma - 1)
-                nested_sum = P_Ljt ** outer_exp + pm_power_sum ** (outer_exp / pm_exp)
-                coeff = (eta / (eta + 1)) ** eta
-                scale_term = Qt / (Pt ** eta)
-                prod_term = np.exp(-omega_bjt) ** eta
-                return coeff * scale_term * prod_term * nested_sum ** (eta / outer_exp), pm_power_sum,nested_sum
-
-            def compute_mk(P_m, Q, pm_power_sum, nested_sum):
-
-                term_j = np.array([
-                    (P_m[i] ** ((gamma - 1) / (delta - 1))) /
-                    ((pm_power_sum ** ((gamma / delta) - 1)) * P_Ljt)
-                    for i in range(M)
-                ]) ** (1 / (gamma - 1))
-                denom = nested_sum ** (1 / gamma)
-                L = Q * np.exp(-omega_bjt) * P_Ljt ** (1 / (gamma - 1)) / denom
-                return term_j * L, L
-            def buyer_profit(P_m, Q, nested_sum):
-                outer_exp = gamma / (gamma - 1)
-                P_input = nested_sum ** (1/outer_exp)
-
-                return np.exp(-omega_bjt)* P_input * Q *(-1.0/(eta+1))
-            # Gauss-Seidel loop
-            #beta[j] = 0.0
-            P_m =  P_Ljt / omega_sjt + 1e-12
-            for it in range(max_iter):
-                P_old = P_m.copy()
-                P_temp = P_m.copy()
-                P_outside = P_m.copy()
-                for i in range(M):
-                    def obj(p_i):
-                        P_temp[i] = p_i
-                        P_outside[i] = p_i+0.01
-                        Q, pm_power_sum, nested_sum = compute_Qj(P_temp)
-                        Q_outside, pm_power_sum_outside, nested_sum_outside = compute_Qj(P_outside)
-                        mk, _ = compute_mk(P_temp, Q, pm_power_sum, nested_sum)
-                        Pib =  buyer_profit(P_temp, Q, nested_sum)
-                        Pib_outside = buyer_profit(P_outside, Q_outside, nested_sum_outside)
-
-                        val1 = (p_i - P_Ljt / omega_sjt[i]) * mk[i]
-                        val2 = Pib - Pib_outside
-
-                        if val1 <= 0 or val2 <= 0 or np.isnan(val1) or np.isnan(val2):
-                            print(f"\n--- Numerical Warning (firm {j}, time {t}, input {i}) ---")
-                            print(f"p_i = {p_i}")
-                            print(f"min bound = {P_Ljt / omega_sjt[i]}")
-                            print(f"mk[i] = {mk[i]}")
-                            print(f"val1 = (p_i - P_L/omega_s) * mk = {val1}")
-                            print(f"val2 = Pib - Pib_outside = {val2}")
-                            print(f"Q = {Q}")
-                            print(f"Pib = {Pib}, Pib_outside = {Pib_outside}")
-                            print("Returning np.inf to avoid log issues.")
-                            return np.inf
-
-                        return  -(((p_i - P_Ljt / omega_sjt[i]) * mk[i]) ** (1-beta[j])) * ((Pib-Pib_outside) **beta[j])
-                        #return -(1-beta[j])*np.log((p_i - P_Ljt / omega_sjt[i]) * mk[i]) - beta[j]*np.log(Pib-Pib_outside)
-                    min = P_Ljt / omega_sjt[i]
-                    result = minimize_scalar(obj, bounds=(min, 10*min), method='bounded')
-                    if not result.success:
-                       raise RuntimeError(f"GS inner failed at firm {j}, time {t}, input {i}")
-                    P_m[i] =  result.x
-                    #grid = np.linspace(min+1e-8 , 2 * min, 10000)
-                    #vals = [obj(x) for x in grid]
-                    #P_m[i] = grid[np.argmin(vals)]
-                    print(P_m[i], min, P_m[i]/min, beta[j], i, t, np.linalg.norm(P_m - P_old), it)
-                if np.linalg.norm(P_m - P_old) < tol:
+            while attempt < max_retries:
+                try:
+                    P_m = model.solve_prices(mc_k, P_js)
                     break
+
+                except RuntimeError as e:
+                    print(f"[Attempt {j}-{t}-{attempt+1}] Solver failed: {e}")
+                    P_js = mc_k * 1.1*(attempt+1)
+                    attempt += 1
 
             # Store final results
 
             Pm_star[j, t, :] = P_m
-            Q_star[j, t], pm_power_sum, nested_sum = compute_Qj(P_m)
-            mk_star[j, t, :], L_star[j, t] = compute_mk(P_m,Q_star[j,t], pm_power_sum, nested_sum)
-
+            Q_star[j, t] = model.solution_Q(P_m)
+            L_star[j,t] = model.solution_l(P_m)
+            mk_star[j, t, :] = model.solution_m(P_m)
 
     return Pm_star, mk_star, Q_star, L_star
+
+class Model:
+    def __init__(self, delta, gamma, beta, eta, Q_s, P_s, omega, P_L):
+        # Parameter validation
+        self._validate_parameters(delta, gamma, beta, eta, P_L)
+
+        # Assign parameters
+        self.delta = delta
+        self.gamma = gamma
+        self.beta = beta
+        self.eta = eta
+        self.Q_s = Q_s
+        self.P_s = P_s
+        self.omega = omega
+        self.P_L = P_L
+        self.outer_expo = gamma/(gamma-1)
+        self.inner_expo = delta/(delta-1)
+        self.scale = self._scale()
+    def _scale(self):
+        return (self.Q_s * np.exp(-self.eta * self.omega)
+        * (self.eta / (self.eta + 1)) ** self.eta
+        / self.P_s ** self.eta)
+
+    def _validate_parameters(self, delta, gamma, beta, eta, P_L):
+        assert 0 < delta < 1, f"delta must be in (0, 1), got {delta}"
+        assert 0 < gamma < 1, f"gamma must be in (0, 1), got {gamma}"
+        assert 0 <= beta <= 1, f"beta must be in (0, 1), got {beta}"
+        assert eta < -1, f"eta must be less than -1, got {eta}"
+        assert P_L > 0, f"P_L must be greater than 0, got {P_L}"
+
+    def composite_input(self, M_js):
+        return np.sum(M_js ** self.delta) ** (1 / self.delta)
+
+    def output(self, L, M_js):
+        M = self.composite_input(M_js)
+        CES = (L ** self.gamma + M ** self.gamma) ** (1 / self.gamma)
+        return np.exp(self.omega) * CES
+
+    def price(self, L, M_js):
+        q = self.output(L, M_js)
+        return self.P_s * (q / self.Q_s) ** (1 / self.eta)
+
+    def profit(self, L, M_js, P_js):
+        q = self.output(L, M_js)
+        p = self.price(L, M_js)
+        cost = self.P_L * L + np.sum(P_js * M_js)
+        return p * q - cost
+
+    def objective(self, L, M_js, P_js):
+
+        return self.profit(L, M_js, P_js)
+
+    def P_M(self, P_js):
+        return np.sum(P_js ** self.inner_expo) ** (1 / self.inner_expo)
+
+    def pjinput(self, P_js):
+
+        return (self.P_L ** self.outer_expo + self.P_M(P_js) ** self.outer_expo) ** (1 / self.outer_expo)
+
+    def solution_Q(self, P_js):
+
+        return self.scale * self.pjinput(P_js) ** self.eta
+
+    def solution_l(self, P_js):
+        return (
+            self.solution_Q(P_js)
+            * np.exp(-self.omega)
+            * (self.P_L / self.pjinput(P_js)) ** (1 / (self.gamma - 1))
+        )
+
+    def solution_m(self, P_js):
+        l = self.solution_l(P_js)
+
+        num = P_js ** (1 / (self.delta - 1))
+
+        denom = np.sum(P_js ** self.inner_expo)
+        denom = denom ** ((self.gamma / self.delta - 1) / (self.gamma - 1))
+        denom *= self.P_L ** (1 / (self.gamma - 1))
+        return l * num / denom
+
+    def supplier_gft(self, mc_k, P_js, j):
+        return self.solution_m(P_js)[j]*(P_js[j]-mc_k)
+
+    def buyer_gft(self,j, P_js, mc_k):
+
+        profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
+
+        outside_P_js = P_js.copy()
+        outside_P_js[j] = mc_k*10.2
+
+        outside_profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
+
+        return profit-outside_profit
+
+    def bargaining(self, P_js, j, mc_k):
+        return (self.supplier_gft(mc_k,P_js,j)**(1-self.beta))*((self.buyer_gft(j,P_js, mc_k))**self.beta)
+
+    def epsilon(self, P_js, j):
+
+        share_inter = (self.P_M(P_js)/self.pjinput(P_js))**self.outer_expo
+
+        share_input = (P_js[j]**self.inner_expo)/np.sum(P_js**self.inner_expo)
+
+        return ( - (self.eta - 1/(self.gamma-1))*share_inter*share_input
+                - 1/(self.delta-1)
+                + (self.gamma-self.delta)/((self.gamma-1)*(self.delta-1))*share_input
+        )
+
+    def theta_js(self, P_js, j, mc_k):
+
+        share_inter = (self.P_M(P_js)/self.pjinput(P_js))**self.outer_expo
+
+        share_input = (P_js[j]**self.inner_expo)/np.sum(P_js**self.inner_expo)
+
+
+        profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
+
+        outside_P_js = P_js.copy()
+        outside_P_js[j] = mc_k*10.0
+
+        outside_profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
+        if self.beta>=1.0:
+            self.beta = self.beta-1e-6
+
+
+
+        return ( (self.beta/(self.beta-1)) * (1+ self.eta) * profit*
+                share_inter*share_input/(profit-outside_profit)
+        )
+
+    def solve_prices(self, mc_k, P_js):
+
+        n = len(P_js)
+
+        def F(P):
+
+            F_vals =[]
+
+            for j in range(n):
+                try:
+                    eps_j = self.epsilon(P, j).item()
+                    theta_j = self.theta_js(P,j, mc_k[j]).item()
+                    if abs(eps_j - 1) < 1e-4:
+                        return np.ones_like(P) * 1e6
+                    num = theta_j+eps_j
+                    denom = num-1
+                    price_rhs = (num/denom) * mc_k[j]
+                    F_vals.append(price_rhs - P[j].item())
+                except Exception:
+                    return np.ones_like(P) * 1e6
+
+            return np.array(F_vals)
+
+        result = root(F, P_js, method='hybr')
+        residual_norm = np.linalg.norm(result.fun)
+        if result.success or residual_norm < 1e-6:
+            return result.x
+        else:
+            print("Residuals at failure:", result.fun)
+            raise RuntimeError(f"Root-finding failed: {result.message}")
