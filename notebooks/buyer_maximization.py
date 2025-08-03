@@ -3,7 +3,6 @@ import numpy as np
 from scipy.optimize import root
 
 # TODO Plot the prices as a function of baragining power and the price of outsiide option
-# TODO Take this mode to proper place sa in poper simulation
 
 
 class Model:

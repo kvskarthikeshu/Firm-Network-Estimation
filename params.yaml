@@ -38,6 +38,30 @@ Multi_Material:
   - std_u: 0.01
   - T: 10
   - J: 100
+  - N: 1
+  - NP: 10
+  - delta: 0.5
+
+Multi_Material_Network:
+  - eta: -4
+  - sigma: 1.5
+  - alpha_L: 0.4
+  - alpha_M: 0.4
+  - alpha_K: 0.0
+  - g_0: 0.2
+  - g_1: 0.2
+  - zeta: 0.2
+  - std_K0: 0.05
+  - std_w0: 0.05
+  - std_ew: 0.01
+  - Pbar_L: 0.1
+  - Pbar_M: 0.1
+  - std_PL: 0.02
+  - std_PM: 0.02
+  - std_u: 0.01
+  - T: 10
+  - J: 100
   - N: 100
   - NP: 10
   - delta: 0.5
+  - S: 10
