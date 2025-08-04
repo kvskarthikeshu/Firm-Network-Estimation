@@ -78,12 +78,12 @@ class BuyerSellerNet(nn.Module):
             nn.Tanh(),
             nn.Linear(32, 32, bias=False),
             nn.Tanh(),
-            #nn.Linear(64, 32, bias=False),
+            #nn.Linear(32, 32, bias=False),
             #nn.Tanh(),
             #nn.Linear(32, 32, bias=False),
             #nn.Tanh(),
             nn.Linear(32, n_sellers * n_buyers, bias=False),
-            HardSigmoid()
+            nn.Sigmoid()#HardSigmoid()
         )
 
         for m in self.modules():
@@ -107,14 +107,14 @@ class BuyerSellerNet(nn.Module):
 # Training configuration
 lr = 0.002
 epochs = 1000
-batch_size = 5
+batch_size = 1
 log_every = 5000
-
+weight_decay = 0.0
 W_all = []
 metrics_all = []
 l1_lambda = 0.01
 l2_lambda = 0.1
-threshold = (1/n_buyers)*2
+threshold = (1/n_buyers)*3
 tt =100
 logging.info("===== Simulation Configuration =====")
 logging.info(f"Number of simulations      : {N}")
@@ -122,6 +122,21 @@ logging.info(f"Number of buyers (n_buyers): {n_buyers}")
 logging.info(f"Number of sellers (n_sellers): {n_sellers}")
 logging.info(f"Time periods (T)           : {T}")
 logging.info(f"Total Links                : {tt}          ")
+logging.info(f"Batch size                 : {batch_size}")
+logging.info(f"Learning rate              : {lr}")
+logging.info(f"Epochs                     : {epochs}")
+logging.info(f"Weight decay (L2)          : {weight_decay}")
+logging.info(f"L1 regularization lambda   : {l1_lambda}")
+logging.info(f"L2 regularization lambda   : {l2_lambda}")
+logging.info(f"Dropout                    : included in model (p=0.0)")  # Update if you change p
+logging.info(f"HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)")
+logging.info(f"Prediction threshold       : > {threshold:.3f}")
+logging.info(f"Softmax                    : False")
+model_log = BuyerSellerNet(n_buyers, n_sellers)
+
+# Log architecture
+logging.info(f"Model architecture:        : {model_log}" )
+logging.info("====================================\n")
 for n in range(N):
     X_n = X_full[n].T  # shape: (T, B)
     Y_n = Y_full[n].T  # shape: (T, K)
@@ -130,7 +145,7 @@ for n in range(N):
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
 
     model = BuyerSellerNet(n_buyers, n_sellers)
-    optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=0.0)
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
     criterion = nn.MSELoss(reduction="sum")
 
     best_loss = float("inf")
