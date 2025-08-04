@@ -68,21 +68,21 @@ class HardSigmoid(nn.Module):
 
 # Define the network
 class BuyerSellerNet(nn.Module):
-    def __init__(self, n_buyers, n_sellers, dropout_p=0.0):
+    def __init__(self, n_buyers, n_sellers,n_hidden=20, dropout_p=0.0):
         super().__init__()
         self.n_buyers = n_buyers
         self.n_sellers = n_sellers
         self.Weights = torch.ones(n_sellers, n_buyers)
         self.fwd = nn.Sequential(
-            nn.Linear(n_buyers+n_sellers, 32, bias=False),
+            nn.Linear(n_buyers+n_sellers, n_hidden, bias=False),
             nn.Tanh(),
-            nn.Linear(32, 32, bias=False),
+            nn.Linear(n_hidden, n_hidden, bias=False),
             nn.Tanh(),
-            #nn.Linear(32, 32, bias=False),
-            #nn.Tanh(),
-            #nn.Linear(32, 32, bias=False),
-            #nn.Tanh(),
-            nn.Linear(32, n_sellers * n_buyers, bias=False),
+            nn.Linear(n_hidden, n_hidden, bias=False),
+            nn.Tanh(),
+            nn.Linear(n_hidden, n_hidden, bias=False),
+            nn.Tanh(),
+            nn.Linear(n_hidden, n_sellers * n_buyers, bias=False),
             nn.Sigmoid()#HardSigmoid()
         )
 
@@ -105,16 +105,16 @@ class BuyerSellerNet(nn.Module):
         return  W
 
 # Training configuration
-lr = 0.002
+lr = 0.001
 epochs = 1000
 batch_size = 1
 log_every = 5000
-weight_decay = 0.0
+weight_decay = 0.00
 W_all = []
 metrics_all = []
 l1_lambda = 0.01
 l2_lambda = 0.1
-threshold = (1/n_buyers)*3
+threshold = (1/n_buyers)*2
 tt =100
 logging.info("===== Simulation Configuration =====")
 logging.info(f"Number of simulations      : {N}")
@@ -232,34 +232,29 @@ logging.info(f"F1 score : mean={f1_mean:.3f}, std={f1_std:.3f} \n\n\n\n")
 
 # %%
 # """
-#
-# # %%
-# W_true
-# # %%
-# W_all
-# # %%
-# from sklearn.calibration import calibration_curve
-# import matplotlib.pyplot as plt
-#
-# #best_W = torch.clamp(best_W/0.6, min=0.0, max =1.0)
-# probs = (best_W).flatten().numpy()
-# truth = (W_true >0.0).int().flatten().numpy()
-#
-# # Compute calibration curve
-# temperatures = [0.1,0.2,1.0]
-#
-# plt.figure(figsize=(7, 6))
-# for T in temperatures:
-#     scaled_W = torch.clamp(best_W / T, 0, 1)
-#     probs = (scaled_W).flatten().numpy()
-#     prob_true, prob_pred = calibration_curve(truth, probs, n_bins=10)
-#     plt.plot(prob_pred, prob_true, marker='o', label=f'T={T:.2f}')
-#
-# plt.plot([0, 1], [0, 1], linestyle='--', label='Perfect Calibration')
-# plt.xlabel("Predicted probability")
-# plt.ylabel("True frequency")
-# plt.title("Calibration Curves for Various T")
-# plt.legend()
-# plt.grid(True)
-# plt.show()
+# %%
+W_true[1]-W_true[2]
+# %%
+W_all
+# %%
+from sklearn.calibration import calibration_curve
+import matplotlib.pyplot as plt
+#best_W = torch.clamp(best_W/0.6, min=0.0, max =1.0)
+probs = (best_W).flatten().numpy()
+truth = (W_true[-1] >0.0).int().flatten().numpy()
+# Compute calibration curve
+temperatures = [1.0]
+plt.figure(figsize=(7, 6))
+for T in temperatures:
+    scaled_W = torch.clamp(best_W / T, 0, 1)
+    probs = (scaled_W>threshold).flatten().numpy()
+    prob_true, prob_pred = calibration_curve(truth, probs, n_bins=100)
+    plt.plot(prob_pred, prob_true, marker='o', label=f'T={T:.2f}')
+plt.plot([0, 1], [0, 1], linestyle='--', label='Perfect Calibration')
+plt.xlabel("Predicted probability")
+plt.ylabel("True frequency")
+plt.title("Calibration Curves for Various T")
+plt.legend()
+plt.grid(True)
+plt.show()
 # """

@@ -18,11 +18,11 @@ def random_nonnegative_sum(N, K, seed=None):
     return parts
 
 
-def buyer_supplier_network(p, B, S):
+def buyer_supplier_network(p, B, S, seed):
 
     aseq = [1 for i in range(B)]
-    bseq = random_nonnegative_sum(S,B, seed=p)
-    G = nx.bipartite.configuration_model(aseq=aseq, bseq=bseq, seed=p)
+    bseq = random_nonnegative_sum(S,B, seed=seed*p)
+    G = nx.bipartite.configuration_model(aseq=aseq, bseq=bseq, seed=seed)
     adjacency = nx.to_numpy_array(G)
 
     return adjacency[-S:,:B]

@@ -252,7 +252,7 @@ class MultiProductNetworkSimulations:
 
         Network = torch.zeros(NP, S, J)
         for j in range(NP):
-            Network[j,:] = torch.tensor(buyer_supplier_network(j, J, S))
+            Network[j,:] = torch.tensor(buyer_supplier_network(j, J, S, self.seed))
 
         omega_0B = torch.normal(mean=0.0, std=self.params["std_w0"], size=(J,))
         omega_0S = torch.normal(mean=0.0, std=self.params["std_w0"], size=(NP, S))
