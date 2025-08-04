@@ -42,15 +42,15 @@ with file_path.open("rb") as f:
 
 # %%
 i = 0
-data[i]["P_S"].shape, len(data)
+data[i]["P_S"].shape, len(data), data[i]["Network"].shape
 # %%
 
-X_full = torch.stack([data[i]["P_M"][:, :, 0] for i in range(len(data))], dim=0)  # (N, B)
+X_full = torch.stack([data[i]["P_M"][:-10, :, 0] for i in range(len(data))], dim=0)  # (N, B)
 
 # Y_full: each P_S is (P, T, K), extract P=0 → (T, K), transpose → (K, T), stack across i → (K, B, T)
-Y_full = torch.stack([data[i]["P_S"][0, :, :].T for i in range(len(data))], dim=0)  # (K, B, T)
+Y_full = torch.stack([data[i]["P_S"][0, :, :-2].T for i in range(len(data))], dim=0)  # (K, B, T)
 #Y_full = Y_full.T
-W_true = torch.stack([data[i]["Network"][0,:,:] for i in range(len(data))], dim=0)
+W_true = torch.stack([data[i]["Network"][0,:-2,:-10] for i in range(len(data))], dim=0)
 N, B, T = X_full.shape
 print(N,B,T)
 N, K,T = Y_full.shape
