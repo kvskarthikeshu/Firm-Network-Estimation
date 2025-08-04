@@ -64,7 +64,23 @@ C_j = C[:, :, buyer_index]  # shape (P, S)
 print(A)
 
 # %%
-print(B)
+print(B[:,:,:])
 
 # %%
 print(np.einsum('ps,ps->p', A, B[:,:,3]))
+# %%
+#
+Spending = np.random.rand(J,2, P)
+print(Spending)
+
+Spending[1,:].shape, B[:,:,1].shape, Spending[:,0,1]*B[1,:,:], Spending[:,1,1]*B[1,:,:]
+# %%
+
+sale = np.zeros((P,S, 2))
+
+for p in range(P):
+    for t in range(2):
+        sale[p,:, t] = np.sum(Spending[:,t,p]*B[p,:,:], axis=1)
+print(sale)
+# %%
+print(np.einsum('itp,psi->pts', Spending, B))

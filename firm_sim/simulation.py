@@ -328,14 +328,16 @@ class MultiProductNetworkSimulations:
         K_np = K.numpy()
         Network_np = Network.numpy()
         print(omega_S_np.shape)
-        P_M_np, M_np, Q_np, L_np = solve_all_bargaining_network(P_t_np, P_L_np, omega_B_np, K_np,omega_S_np,
+        P_M_np, M_np, Q_np, L_np, P_S_np = solve_all_bargaining_network(P_t_np, P_L_np, omega_B_np, K_np,omega_S_np,
                            eta, gamma, Q_t_np, beta_np, delta, Network_np)
+
+
 
         Q = torch.from_numpy(Q_np).float()
         L = torch.from_numpy(L_np).float()
         M = torch.from_numpy(M_np).float()
-        P_M_np = torch.from_numpy(P_M_np).float()
-
+        P_M = torch.from_numpy(P_M_np).float()
+        P_S = torch.from_numpy(P_S_np).float()
 
 
         # Prices P
@@ -350,9 +352,10 @@ class MultiProductNetworkSimulations:
         assert L.shape == (J, T), f"L shape {L.shape}, expected ({J}, {T})"
         assert P.shape == (J, T), f"P shape {P.shape}, expected ({J}, {T})"
         assert R.shape == (J, T), f"R shape {R.shape}, expected ({J}, {T})"
+        assert P_S.shape == (NP, T, S), f"R shape {P_S.shape}, expected ({NP}, {T}, {S})"
 
-        return R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M
+        return R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S
 
     def run(self):
-      R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M =  self.endogenous_data()
-      return R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M
+      R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S =  self.endogenous_data()
+      return R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S

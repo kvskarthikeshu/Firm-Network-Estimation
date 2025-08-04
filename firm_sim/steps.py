@@ -234,7 +234,13 @@ def solve_all_bargaining_network(P_t, P_L, omega_b, K, omega_s, eta,
         Q_star[j] = Q_j
         L_star[j] = L_j
 
-    return Pm_star, mk_star, Q_star, L_star
+    EM_star = Pm_star*mk_star
+
+
+    P_S = np.einsum('jtp,psj->pts', EM_star, network)/(np.einsum('jtp,psj->pts', mk_star, network)+1e-12)
+
+
+    return Pm_star, mk_star, Q_star, L_star, P_S
 
 
 
