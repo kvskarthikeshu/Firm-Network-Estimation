@@ -61,7 +61,7 @@ Multi_Material_Network:
   - std_u: 0.01
   - T: 10
   - J: 100
-  - N: 100
-  - NP: 10
+  - N: 10
+  - NP: 1
   - delta: 0.5
   - S: 10
