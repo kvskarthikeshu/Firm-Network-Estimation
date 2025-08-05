@@ -332,7 +332,7 @@ class Model:
         profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(P_js) ** (self.eta+1) )
 
         outside_P_js = P_js.copy()
-        outside_P_js[j] = mc_k*10.2
+        outside_P_js[j] = mc_k*1.2
 
         outside_profit = (-1/(1+self.eta))*self.scale*(np.exp(-self.omega))*(self.pjinput(outside_P_js) ** (self.eta+1) )
 
@@ -363,7 +363,7 @@ class Model:
         profit = (Pjinput ** (self.eta+1) )
 
         outside_P_js = P_js.copy()
-        outside_P_js[j] = mc_k*10.0
+        outside_P_js[j] = mc_k*1.2
 
         outside_profit = (self.pjinput(outside_P_js) ** (self.eta+1) )
         if self.beta>=1.0:

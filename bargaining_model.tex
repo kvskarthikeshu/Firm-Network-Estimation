@@ -942,5 +942,52 @@ P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\del
 	\max_{p_{jk}} GFT_{js}^{\beta_{js}} GFT_{jk}^{1-\beta_{js}}
 \end{equation}
 
+\textbf{First-Order Condition:}
+
+The optimal price $p_{jk}$ satisfies:
+
+\begin{equation}
+\beta_{js} \frac{1}{GFT_{js}} \frac{\partial GFT_{js}}{\partial p_{jk}} =
+(1 - \beta_{js}) \frac{1}{GFT_{jk}} \frac{\partial GFT_{jk}}{\partial p_{jk}}
+\end{equation}
+
+Define
+
+\begin{equation}
+	\theta_{jk} = \frac{\beta}{1-\beta} \left(1+\eta \right) \frac{\Pi_{js}}{\Pi_{js}-\tilde{\Pi}_{js}} \cdot \underbrace{
+\frac{
+\left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+\end{equation}
+
+With this we can write the solution as
+
+\begin{equation}
+	p_{jk} = \frac{\theta_{jk}+\epsilon_{jk}}{\theta_{jk}+\epsilon_{jk}-1} MC_k
+\end{equation}
+
+This could also be written as
+
+\begin{equation}
+	p_{jk} = \left(\frac{\theta_{jk}}{\theta_{jk}+\epsilon_{jk}-1} + \frac{\epsilon_{jk}}{\epsilon_{jk}-1}\frac{\epsilon_{jk}-1}{\theta_{jk}+\epsilon_{jk}-1} \right)
+	MC_k
+\end{equation}
+
+Define
+\begin{equation}
+	\zeta_{jk} = \frac{\theta_{jk}}{\theta_{jk}+\epsilon_{jk}-1}
+\end{equation}
+\begin{equation}
+	p_{jk} = \zeta_{jk} MC_k + (1-\zeta_{jk})\frac{\epsilon_{jk}}{\epsilon_{jk}-1}MC_k
+\end{equation}
+
+
 
 \end{document}

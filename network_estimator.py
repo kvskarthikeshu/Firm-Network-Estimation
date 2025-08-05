@@ -113,7 +113,7 @@ def train_on_pair(S, J):
 
 
 
-    for n in tqdm(range(N), desc=f"Training sims S={S}, J={J}", ncols=100):
+    for n in range(N):#tqdm(range(N), desc=f"Training sims S={S}, J={J}", ncols=100):
         X_n = X_full[n].T  # shape: (T, B)
         Y_n = Y_full[n].T  # shape: (T, K)
 
@@ -227,17 +227,14 @@ s_j_pairs = [
     (10, 3), (10, 10), (10, 20), (10, 50), (10, 100),
     (100, 3), (100, 10), (100, 100), (100, 200),
 ]
+
 def run_pair(pair):
     S, J = pair
     train_on_pair(S, J)
 
-def main():
+if __name__ == "__main__":
     if USE_DEFAULT:
         S, J = default_pair
         train_on_pair(S, J)
     else:
-        with Pool(processes=os.cpu_count()) as pool:
-            pool.map(run_pair, s_j_pairs)
-if __name__ == "__main__":
-    print("Working")
-    main()
+        process_map(run_pair, s_j_pairs, max_workers=os.cpu_count(), chunksize=1)
