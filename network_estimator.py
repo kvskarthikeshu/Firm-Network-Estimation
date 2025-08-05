@@ -176,7 +176,9 @@ for n in range(N):
                 for i in range(T):
                     input = torch.cat([X_n[i], Y_n[i]]).unsqueeze(0)
                     W_pred, W_sum,_ = model(input)  # (1, K*K)
-                    #for j in range(n_sellers)
+                    for j in range(n_sellers):
+                        if Y_n[i][j] == 0.0:
+                            _[:,j,:] = 0.0
                     W_pred_flat =W_pred_flat+ _/T
                 best_W = W_pred_flat.view(n_sellers, n_buyers)
 
