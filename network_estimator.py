@@ -8,7 +8,7 @@ from torch import nn
 from torch.utils.data import TensorDataset, DataLoader
 import logging
 from datetime import datetime
-
+from tqdm import tqdm
 # %%
 # logging
 for handler in logging.root.handlers[:]:
@@ -24,7 +24,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
         logging.FileHandler(log_file, mode='a'),
-        logging.StreamHandler()
+        #logging.StreamHandler()
     ]
 )
 
@@ -35,35 +35,19 @@ torch.manual_seed(43)
 np.random.seed(43)
 
 # %%
-# Load the data
-S = 10
-J = 100
-file_path = Path(f"outputs/bargaining_network_S{S}_J{J}.pkl")
-with file_path.open("rb") as f:
-    data = pickle.load(f)
+# Define S_J pairs
+USE_DEFAULT = True
+
+default_pair = (10, 100)
+
+s_j_pairs = [
+    (3, 3), (3, 10), (3, 20), (3, 100),
+    (10, 3), (10, 10), (10, 20), (10, 50), (10, 100),
+    (100, 3), (100, 10), (100, 100), (100, 200),
+]
 
 # %%
-i = 0
-data[i]["P_S"].shape, len(data), data[i]["Network"].shape
-# %%
-
-X_full = torch.stack([data[i]["P_M"][:, :, 0] for i in range(len(data))], dim=0)  # (N, B)
-
-# Y_full: each P_S is (P, T, K), extract P=0 → (T, K), transpose → (K, T), stack across i → (K, B, T)
-Y_full = torch.stack([data[i]["P_S"][0, :, :].T for i in range(len(data))], dim=0)  # (K, B, T)
-#Y_full = Y_full.T
-W_true = torch.stack([data[i]["Network"][0,:,:] for i in range(len(data))], dim=0)
-N, B, T = X_full.shape
-print(N,B,T)
-N, K,T = Y_full.shape
-print(N,K,T)
-n_buyers = B
-n_sellers = K
-
-print(W_true.shape, torch.sum(W_true[1]))
-
-print(f"Loaded {N} simulations; each has {K} sellers and {B} buyers, over {T} periods.")
-# %%
+# define the model
 class HardSigmoid(nn.Module):
     def forward(self, x):
             return torch.clamp(x/6  + 0.5, min=0.0, max=1.0)
@@ -101,52 +85,11 @@ class BuyerSellerNet(nn.Module):
         # Row normalization
         W_sum = W.sum(dim=2, keepdim=True) + 1e-16
         W = W / W_sum
-        #W = torch.softmax(W, dim=2)
-        #x = x.unsqueeze(2)  # shape: (batch_size, n_buyers, 1)
-        #y_pred = torch.bmm(W, x).squeeze(2)  # shape: (batch_size, n_sellers)
         return  W, W_sum, W*W_sum
 
-# Training configuration
-lr = 0.001
-epochs = 1000
-batch_size = 1
-log_every = 5000
-weight_decay = 0.00
-W_all = []
-metrics_all = []
-l1_lambda = 0.01
-l2_lambda = 0.1
-threshold = 0.1
-tt =100
-logging.info("===== Simulation Configuration =====")
-logging.info(f"Number of simulations      : {N}")
-logging.info(f"Number of buyers (n_buyers): {n_buyers}")
-logging.info(f"Number of sellers (n_sellers): {n_sellers}")
-logging.info(f"Time periods (T)           : {T}")
-logging.info(f"Total Links                : {tt}          ")
-logging.info(f"Batch size                 : {batch_size}")
-logging.info(f"Learning rate              : {lr}")
-logging.info(f"Epochs                     : {epochs}")
-logging.info(f"Weight decay (L2)          : {weight_decay}")
-logging.info(f"L1 regularization lambda   : {l1_lambda}")
-logging.info(f"L2 regularization lambda   : {l2_lambda}")
-logging.info(f"Dropout                    : included in model (p=0.0)")  # Update if you change p
-logging.info(f"HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)")
-logging.info(f"Prediction threshold       : > {threshold:.3f}")
-logging.info(f"Softmax                    : False")
-model_log = BuyerSellerNet(n_buyers, n_sellers)
 
-# Log architecture
-logging.info(f"Model architecture:        : {model_log}" )
-logging.info("====================================\n")
-for n in range(N):
-    X_n = X_full[n].T  # shape: (T, B)
-    Y_n = Y_full[n].T  # shape: (T, K)
-
-    dataset = TensorDataset(X_n, Y_n)
-    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
-
-    model = BuyerSellerNet(n_buyers, n_sellers)
+def train_single_sim(n, X_n, Y_n, W_true_n, model_config):
+    model = BuyerSellerNet(**model_config)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
     criterion = nn.MSELoss(reduction="sum")
 
@@ -155,17 +98,17 @@ for n in range(N):
 
     for epoch in range(1, epochs + 1):
         running_loss = 0.0
-        pos = min(T-1,epoch % 8)
-
+        pos = min(T - 1, epoch % 8)
         input = torch.cat([X_n[pos], Y_n[pos]]).unsqueeze(0)
 
-        for xb, yb in loader:
-            W,_,_ = model(input)
-            entropy = -(W * W.clamp(min=1e-8).log()).sum()
-            xb = xb.unsqueeze(2)
-            W_expanded = W.expand(xb.shape[0], -1, -1)  # shape: (batch_size, n_sellers, n_buyers)
-            y_pred = torch.bmm(W_expanded, xb).squeeze(2)
-            loss = criterion(y_pred, yb) #+ l1_lambda * entropy
+        for t in range(T):
+            xb = X_n[t].unsqueeze(0).unsqueeze(2)  # (1, B, 1)
+            yb = Y_n[t].unsqueeze(0)               # (1, K)
+            W, _, _ = model(input)
+            W_exp = W.expand(xb.shape[0], -1, -1)
+            y_pred = torch.bmm(W_exp, xb).squeeze(2)
+            loss = criterion(y_pred, yb)
+
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
@@ -177,65 +120,190 @@ for n in range(N):
             with torch.no_grad():
                 for i in range(T):
                     input = torch.cat([X_n[i], Y_n[i]]).unsqueeze(0)
-                    W_pred, W_sum,_ = model(input)  # (1, K*K)
+                    _, _, W_full = model(input)
                     for j in range(n_sellers):
                         if Y_n[i][j] == 0.0:
-                            _[:,j,:] = 0.0
-                    W_pred_flat =W_pred_flat+ _/T
-                best_W = W_pred_flat.view(n_sellers, n_buyers)
+                            W_full[:, j, :] = 0.0
+                    W_pred_flat += W_full / T
+            best_W = W_pred_flat.view(n_sellers, n_buyers)
 
-        #if epoch % log_every == 0 or epoch == 1 or epoch == epochs:
-        #    print(f"[Sim {n:02d}] Epoch {epoch:3d} | Loss: {running_loss:.4e}")
-
-    # Evaluate best_W after training
-    W_all.append(best_W)
-
-    pred_bin = best_W>threshold
-    #cutoff = torch.quantile(best_W.flatten(), 0.5)
-    #pred_bin = best_W > cutoff
-
-    true_bin = W_true[n]>0.0
+    pred_bin = best_W > threshold
+    true_bin = W_true_n > 0.0
 
     tp = torch.sum((pred_bin == 1) & (true_bin == 1)).item()
     tn = torch.sum((pred_bin == 0) & (true_bin == 0)).item()
     fp = torch.sum((pred_bin == 1) & (true_bin == 0)).item()
     fn = torch.sum((pred_bin == 0) & (true_bin == 1)).item()
-    total = K * B
+    total = true_bin.numel()
 
     accuracy = (tp + tn) / total
     precision = tp / (tp + fp) if (tp + fp) > 0 else float("nan")
     recall = tp / (tp + fn) if (tp + fn) > 0 else float("nan")
     f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else float("nan")
 
-    metrics_all.append({"acc": accuracy, "prec": precision, "rec": recall, "f1": f1})
+    return best_W, {"acc": accuracy, "prec": precision, "rec": recall, "f1": f1}
 
-    print(f"[Sim {n:02d}], N = {torch.sum(pred_bin)} Accuracy: {accuracy:.3f}, Precision: {precision:.3f}, Recall: {recall:.3f}, F1: {f1:.3f}")
-    #print(torch.round(best_W, decimals=3))
 
-# Summary across all simulations
-accs = torch.tensor([m["acc"] for m in metrics_all])
-precs = torch.tensor([m["prec"] for m in metrics_all])
-recs = torch.tensor([m["rec"] for m in metrics_all])
-f1s = torch.tensor([m["f1"] for m in metrics_all])
 
-def nanmeanstd(tensor):
-    mask = ~torch.isnan(tensor)
-    valid = tensor[mask]
-    return valid.mean(), valid.std()
+def train_on_pair(S, J):
 
-acc_mean, acc_std = nanmeanstd(accs)
-prec_mean, prec_std = nanmeanstd(precs)
-rec_mean, rec_std = nanmeanstd(recs)
-f1_mean, f1_std = nanmeanstd(f1s)
+    print(f"🔁 Running Estimations for S={S}, J={J}")
+    file_path = Path(f"outputs/bargaining_network_S{S}_J{J}.pkl")
+    if not file_path.exists():
+        print(f"❌ File not found: {file_path}")
+        return
 
-logging.info("\n--- Classification summary over all simulations ---")
-logging.info(f"Accuracy : mean={acc_mean:.3f}, std={acc_std:.3f}")
-logging.info(f"Precision: mean={prec_mean:.3f}, std={prec_std:.3f}")
-logging.info(f"Recall   : mean={rec_mean:.3f}, std={rec_std:.3f}")
-logging.info(f"F1 score : mean={f1_mean:.3f}, std={f1_std:.3f} \n\n\n\n")
+    with file_path.open("rb") as f:
+        data = pickle.load(f)
+
+    i = 0
+    X_full = torch.stack([data[i]["P_M"][:, :, 0] for i in range(len(data))], dim=0)
+    Y_full = torch.stack([data[i]["P_S"][0, :, :].T for i in range(len(data))], dim=0)
+    W_true = torch.stack([data[i]["Network"][0, :, :] for i in range(len(data))], dim=0)
+    N, B, T = X_full.shape
+    N, K, T = Y_full.shape
+    n_buyers = B
+    n_sellers = K
+
+
+    lr = 0.001
+    epochs = 1000
+    batch_size = 1
+    log_every = 5000
+    weight_decay = 0.00
+    W_all = []
+    metrics_all = []
+    threshold = 0.1
+    logging.info("===== Simulation Configuration =====")
+    logging.info(f"Number of simulations      : {N}")
+    logging.info(f"Number of buyers (n_buyers): {n_buyers}")
+    logging.info(f"Number of sellers (n_sellers): {n_sellers}")
+    logging.info(f"Time periods (T)           : {T}")
+    logging.info(f"Total Links                : {n_buyers}          ")
+    logging.info(f"Batch size                 : {batch_size}")
+    logging.info(f"Learning rate              : {lr}")
+    logging.info(f"Epochs                     : {epochs}")
+    logging.info(f"Weight decay (L2)          : {weight_decay}")
+    logging.info(f"HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)")
+    logging.info(f"Prediction threshold       : > {threshold:.3f}")
+    model_log = BuyerSellerNet(n_buyers, n_sellers)
+    logging.info(f"Model architecture:        : {model_log}" )
+    logging.info("====================================\n")
+
+
+
+    for n in tqdm(range(N), desc=f"Training sims S={S}, J={J}", ncols=100):
+        X_n = X_full[n].T  # shape: (T, B)
+        Y_n = Y_full[n].T  # shape: (T, K)
+
+        dataset = TensorDataset(X_n, Y_n)
+        loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
+
+        model = BuyerSellerNet(n_buyers, n_sellers)
+        optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
+        criterion = nn.MSELoss(reduction="sum")
+
+        best_loss = float("inf")
+        best_W = None
+
+        for epoch in range(1, epochs + 1):
+            running_loss = 0.0
+            pos = min(T-1,epoch % 8)
+
+            input = torch.cat([X_n[pos], Y_n[pos]]).unsqueeze(0)
+
+            for xb, yb in loader:
+                W,_,_ = model(input)
+                xb = xb.unsqueeze(2)
+                W_expanded = W.expand(xb.shape[0], -1, -1)  # shape: (batch_size, n_sellers, n_buyers)
+                y_pred = torch.bmm(W_expanded, xb).squeeze(2)
+                loss = criterion(y_pred, yb) #+ l1_lambda * entropy
+                optimizer.zero_grad()
+                loss.backward()
+                optimizer.step()
+                running_loss += loss.item()
+
+            if running_loss < best_loss:
+                best_loss = running_loss
+                W_pred_flat = torch.zeros((n_sellers, n_buyers))
+                with torch.no_grad():
+                    for i in range(T):
+                        input = torch.cat([X_n[i], Y_n[i]]).unsqueeze(0)
+                        W_pred, W_sum,_ = model(input)  # (1, K*K)
+                        for j in range(n_sellers):
+                            if Y_n[i][j] == 0.0:
+                                _[:,j,:] = 0.0
+                        W_pred_flat =W_pred_flat+ _/T
+                    best_W = W_pred_flat.view(n_sellers, n_buyers)
+
+
+        # Evaluate best_W after training
+        W_all.append(best_W)
+
+        pred_bin = best_W>threshold
+
+        true_bin = W_true[n]>0.0
+
+        tp = torch.sum((pred_bin == 1) & (true_bin == 1)).item()
+        tn = torch.sum((pred_bin == 0) & (true_bin == 0)).item()
+        fp = torch.sum((pred_bin == 1) & (true_bin == 0)).item()
+        fn = torch.sum((pred_bin == 0) & (true_bin == 1)).item()
+        total = K * B
+
+        accuracy = (tp + tn) / total
+        precision = tp / (tp + fp) if (tp + fp) > 0 else float("nan")
+        recall = tp / (tp + fn) if (tp + fn) > 0 else float("nan")
+        f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else float("nan")
+
+        metrics_all.append({"acc": accuracy, "prec": precision, "rec": recall, "f1": f1})
+
+        #print(f"[Sim {n:02d}], N = {torch.sum(pred_bin)} Accuracy: {accuracy:.3f}, Precision: {precision:.3f}, Recall: {recall:.3f}, F1: {f1:.3f}")
+        #print(torch.round(best_W, decimals=3))
+
+    # Summary across all simulations
+    accs = torch.tensor([m["acc"] for m in metrics_all])
+    precs = torch.tensor([m["prec"] for m in metrics_all])
+    recs = torch.tensor([m["rec"] for m in metrics_all])
+    f1s = torch.tensor([m["f1"] for m in metrics_all])
+
+    def nanmeanstd(tensor):
+        mask = ~torch.isnan(tensor)
+        valid = tensor[mask]
+        return valid.mean(), valid.std()
+
+    acc_mean, acc_std = nanmeanstd(accs)
+    prec_mean, prec_std = nanmeanstd(precs)
+    rec_mean, rec_std = nanmeanstd(recs)
+    f1_mean, f1_std = nanmeanstd(f1s)
+
+    logging.info("\n--- Classification summary over all simulations ---")
+    logging.info(f"Accuracy : mean={acc_mean:.3f}, std={acc_std:.3f}")
+    logging.info(f"Precision: mean={prec_mean:.3f}, std={prec_std:.3f}")
+    logging.info(f"Recall   : mean={rec_mean:.3f}, std={rec_std:.3f}")
+    logging.info(f"F1 score : mean={f1_mean:.3f}, std={f1_std:.3f} \n\n\n\n")
+
+
+if USE_DEFAULT:
+    S, J = default_pair
+    train_on_pair(S, J)
+else:
+    for S, J in s_j_pairs:
+        train_on_pair(S, J)
+
+
+
+
+
+
+
+
+
+
+
+
 
 # %%
-#
+"""
 W_sum
 # %%
 A = W_true[-1]
@@ -265,4 +333,4 @@ plt.title("Calibration Curves for Various T")
 plt.legend()
 plt.grid(True)
 plt.show()
-# """
+"""

@@ -57,7 +57,7 @@ def run_simulations(params_dict, S_val, J_val):
 params_dict = load_params()
 
 if USE_DEFAULT:
-    print(f"Running Simulations for S={S_val} and J={J_val}")
+
     run_simulations(params_dict, S_val=10, J_val=100)
 else:
     s_j_pairs = [
@@ -66,5 +66,5 @@ else:
         (100, 3), (100, 10), (100, 100), (100, 200),
     ]
     for S_val, J_val in s_j_pairs:
-        print(f"Running Simulations for S={S_val} and J={J_val}")
+
         run_simulations(params_dict.copy(), S_val, J_val)
