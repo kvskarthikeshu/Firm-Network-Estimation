@@ -45,12 +45,12 @@ i = 0
 data[i]["P_S"].shape, len(data), data[i]["Network"].shape
 # %%
 
-X_full = torch.stack([data[i]["P_M"][:-10, :, 0] for i in range(len(data))], dim=0)  # (N, B)
+X_full = torch.stack([data[i]["P_M"][:, :, 0] for i in range(len(data))], dim=0)  # (N, B)
 
 # Y_full: each P_S is (P, T, K), extract P=0 → (T, K), transpose → (K, T), stack across i → (K, B, T)
-Y_full = torch.stack([data[i]["P_S"][0, :, :-2].T for i in range(len(data))], dim=0)  # (K, B, T)
+Y_full = torch.stack([data[i]["P_S"][0, :, :].T for i in range(len(data))], dim=0)  # (K, B, T)
 #Y_full = Y_full.T
-W_true = torch.stack([data[i]["Network"][0,:-2,:-10] for i in range(len(data))], dim=0)
+W_true = torch.stack([data[i]["Network"][0,:,:] for i in range(len(data))], dim=0)
 N, B, T = X_full.shape
 print(N,B,T)
 N, K,T = Y_full.shape
@@ -58,7 +58,7 @@ print(N,K,T)
 n_buyers = B
 n_sellers = K
 
-print(W_true.shape)
+print(W_true.shape, torch.sum(W_true[1]))
 
 print(f"Loaded {N} simulations; each has {K} sellers and {B} buyers, over {T} periods.")
 # %%
@@ -68,7 +68,7 @@ class HardSigmoid(nn.Module):
 
 # Define the network
 class BuyerSellerNet(nn.Module):
-    def __init__(self, n_buyers, n_sellers,n_hidden=20, dropout_p=0.0):
+    def __init__(self, n_buyers, n_sellers,n_hidden=32, dropout_p=0.0):
         super().__init__()
         self.n_buyers = n_buyers
         self.n_sellers = n_sellers
@@ -90,9 +90,9 @@ class BuyerSellerNet(nn.Module):
             if isinstance(m, nn.Linear):
                 nn.init.xavier_uniform_(m.weight)
 
-    def forward(self, x, ):
+    def forward(self, x):
         batch_size = x.shape[0]
-        W_flat = self.fwd(x)  # shape: (batch_size, n_sellers * n_buyers)
+        W_flat = self.fwd(x)  # shape: (batch_size, n_sellers + n_buyers)
         W = W_flat.view(batch_size, self.n_sellers, self.n_buyers)
         Weights = self.Weights.expand(batch_size, -1, -1)
         W = W*Weights
@@ -102,7 +102,7 @@ class BuyerSellerNet(nn.Module):
         #W = torch.softmax(W, dim=2)
         #x = x.unsqueeze(2)  # shape: (batch_size, n_buyers, 1)
         #y_pred = torch.bmm(W, x).squeeze(2)  # shape: (batch_size, n_sellers)
-        return  W
+        return  W, W_sum, W*W_sum
 
 # Training configuration
 lr = 0.001
@@ -114,7 +114,7 @@ W_all = []
 metrics_all = []
 l1_lambda = 0.01
 l2_lambda = 0.1
-threshold = (1/n_buyers)*2
+threshold = 0.1
 tt =100
 logging.info("===== Simulation Configuration =====")
 logging.info(f"Number of simulations      : {N}")
@@ -158,7 +158,7 @@ for n in range(N):
         input = torch.cat([X_n[pos], Y_n[pos]]).unsqueeze(0)
 
         for xb, yb in loader:
-            W = model(input)
+            W,_,_ = model(input)
             entropy = -(W * W.clamp(min=1e-8).log()).sum()
             xb = xb.unsqueeze(2)
             W_expanded = W.expand(xb.shape[0], -1, -1)  # shape: (batch_size, n_sellers, n_buyers)
@@ -166,7 +166,6 @@ for n in range(N):
             loss = criterion(y_pred, yb) #+ l1_lambda * entropy
             optimizer.zero_grad()
             loss.backward()
-            #torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
             running_loss += loss.item()
 
@@ -176,8 +175,9 @@ for n in range(N):
             with torch.no_grad():
                 for i in range(T):
                     input = torch.cat([X_n[i], Y_n[i]]).unsqueeze(0)
-                    W_pred = model(input)  # (1, K*K)
-                    W_pred_flat =W_pred_flat+ W_pred/T
+                    W_pred, W_sum,_ = model(input)  # (1, K*K)
+                    #for j in range(n_sellers)
+                    W_pred_flat =W_pred_flat+ _/T
                 best_W = W_pred_flat.view(n_sellers, n_buyers)
 
         #if epoch % log_every == 0 or epoch == 1 or epoch == epochs:
@@ -231,11 +231,15 @@ logging.info(f"Recall   : mean={rec_mean:.3f}, std={rec_std:.3f}")
 logging.info(f"F1 score : mean={f1_mean:.3f}, std={f1_std:.3f} \n\n\n\n")
 
 # %%
-# """
+#
+W_sum
 # %%
-W_true[1]-W_true[2]
+A = W_true[-1]
+A.sum(dim=1)
 # %%
-W_all
+print(Y_full[-1], X_full[-1])
+# %%
+W_all[-1], W_true[-1]
 # %%
 from sklearn.calibration import calibration_curve
 import matplotlib.pyplot as plt
