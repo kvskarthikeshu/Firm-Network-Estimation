@@ -36,7 +36,9 @@ np.random.seed(43)
 
 # %%
 # Load the data
-file_path = Path("outputs/bargaining_network_outputs_all.pkl")
+S = 10
+J = 100
+file_path = Path(f"outputs/bargaining_network_S{S}_J{J}.pkl")
 with file_path.open("rb") as f:
     data = pickle.load(f)
 

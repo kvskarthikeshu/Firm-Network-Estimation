@@ -327,7 +327,7 @@ class MultiProductNetworkSimulations:
         omega_S_np = omega_S.numpy()
         K_np = K.numpy()
         Network_np = Network.numpy()
-        print(omega_S_np.shape)
+        #print(omega_S_np.shape)
         P_M_np, M_np, Q_np, L_np, P_S_np = solve_all_bargaining_network(P_t_np, P_L_np, omega_B_np, K_np,omega_S_np,
                            eta, gamma, Q_t_np, beta_np, delta, Network_np)
 
