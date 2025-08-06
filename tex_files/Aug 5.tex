@@ -1,0 +1,841 @@
+\documentclass{beamer}
+\usetheme{CambridgeUS}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\title{Network Estimation from Panel Data: Neural Method}
+\author{Karthik}
+\date{Aug 2025}
+
+\begin{document}
+
+\frame{\titlepage}
+
+%----------------------------------------------------------
+\begin{frame}{Overview}
+\begin{itemize}
+    \item Estimate a network from panel data using Feed Forward Neural Network
+    \item Simulated input prices from the model.
+    \item Use simulated prices in network estimation.
+    \begin{itemize}
+        \item Work very well small and large networks.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{Sector Output Aggregation}
+
+{\scriptsize
+
+
+\vspace{0.5em}
+Consider a sector $s$, consisting of a set of firms indexed by $j$. Let $Q_{js}$ denote the output of firm $j$ in sector $s$. The total sector output, $Q_s$, is defined as a CES (Constant Elasticity of Substitution) aggregate:
+
+\begin{equation*}
+Q_s = \left( \sum_{j \in J_s} Q_{js}^{\frac{\eta+1}{\eta}} \right)^{\frac{\eta}{\eta+1}}
+\end{equation*}
+
+\vspace{0.75em}
+\textbf{Definitions:}
+\begin{itemize}
+    \item $Q_{js}$: Output of firm $j$ in sector $s$
+    \item $Q_s$: Aggregate output of sector $s$
+    \item $-\eta$: Elasticity of substitution across firms ($\eta < 0$)
+    \item $J_s$: Set of all firms in sector $s$
+\end{itemize}
+
+
+If $P_s$ denotes the sectoral price index, then the price of output for firm $j$ in sector $s$ is:
+\begin{equation*}
+P_{js} = P_s \left( \frac{Q_{js}}{Q_s} \right)^{1/\eta}
+\end{equation*}
+
+}
+
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{Firm-Level Production Technology}
+
+{\scriptsize
+
+
+\vspace{0.5em}
+Firm $j$ uses labor and a composite input to produce its output. The production function has a CES form with elasticity of substitution $\sigma$. Let $\omega_{js}$ denote the log productivity of firm $j$ in sector $s$:
+
+\begin{equation*}
+Q_{js} = e^{\omega_{js}} \left( L_{js}^{\gamma} + M_{js}^{\gamma} \right)^{1/\gamma}
+\end{equation*}
+
+\vspace{0.75em}
+\textbf{Definitions:}
+\begin{itemize}
+    \item $Q_{js}$: Output of firm $j$ in sector $s$
+    \item $L_{js}$: Labor input
+    \item $M_{js}$: Composite input
+    \item $\omega_{js}$: Log productivity of firm $j$ in sector $s$
+    \item $\gamma = \frac{\sigma - 1}{\sigma}$: CES parameter, with $\sigma > 0 $ being the elasticity of substitution across labor and composite input.
+\end{itemize}
+
+}
+\end{frame}
+%----------------------------------------------------------
+\begin{frame}{Composite Input Formation}
+
+{\scriptsize
+
+
+\vspace{0.5em}
+Each firm $j$ combines a set $I_{js}$ of input goods in a CES fashion with elasticity of substitution $\alpha$ to form a composite input:
+
+\begin{equation*}
+M_{js} = \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{1/\delta}
+\end{equation*}
+
+\vspace{0.75em}
+\textbf{Definitions:}
+\begin{itemize}
+    \item $M_{js}$: Composite input for firm $j$ in sector $s$
+    \item $m_{jk}$: Quantity of input $k$ used by firm $j$
+    \item $I_{js}$: Set of all inputs for firm $j$ in sector $s$
+    \item $\delta = \frac{\alpha - 1}{\alpha}$: CES parameter, with $\alpha > 0$ being the elasticity of substitution across various inputs.
+\end{itemize}
+
+}
+
+\end{frame}
+
+
+%----------------------------------------------------------
+\begin{frame}{Supplier of Inputs}
+
+{\scriptsize
+
+
+\vspace{0.5em}
+Assume each supplier has constant marginal costs and uses only labor for production.
+Let $e^{\omega_k}$ denote the productivity of the supplier of input $k$. The production function is:
+
+\begin{equation*}
+Y_k = e^{\omega_k} L_k
+\end{equation*}
+
+\vspace{0.75em}
+\textbf{Marginal Cost:}
+
+\begin{equation*}
+MC_k = \frac{P_L}{e^{\omega_k}}
+\end{equation*}
+
+Where:
+\begin{itemize}
+    \item $Y_k$: Output of supplier $k$
+    \item $L_k$: Labor used by supplier $k$
+    \item $\omega_k$: Log productivity of supplier $k$
+    \item $P_L$: Wage (price of labor)
+    \item $MC_k$: Marginal cost of producing input $k$
+\end{itemize}
+
+}
+
+\end{frame}
+
+%----------------------------------------------------------
+
+\begin{frame}{Bargaining Framework: Monopolistic Vertical Conduct}
+
+{\scriptsize
+
+\textbf{Two-Stage Bargaining Process}
+
+\vspace{0.5em}
+The input price determination follows a \textit{monopolistic vertical conduct} framework, where the downstream firm (the buyer) controls final output and bargains with upstream suppliers over input prices.
+
+\vspace{1em}
+\textbf{Stage 1: Input Demand from Cost Minimization}
+
+\begin{itemize}
+    \item The buyer $j$ takes input prices as given and solves a cost minimization problem to determine optimal input quantities.
+    \item This decision is made conditional production technology.
+\end{itemize}
+
+\vspace{1em}
+\textbf{Stage 2: Bargaining Over Prices}
+
+\begin{itemize}
+    \item The buyer then enters bilateral negotiations with supplier $k$.
+    \item Input prices $p_{jk}$ are determined via a  bargaining process.
+\end{itemize}
+
+\vspace{1em}
+\textbf{Vertical Conduct and Market Power}
+
+\begin{itemize}
+    \item Upstream markups introduce vertical distortions in input pricing.
+    \item Buyer power can \textit{countervail} this distortion by reducing negotiated input prices.
+\end{itemize}
+
+
+}
+
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{Nash-in-Nash Bargaining}
+
+{\scriptsize
+
+\textbf{Multi-Input Bargaining Structure}
+
+\vspace{0.5em}
+Because each firm uses multiple inputs from different suppliers, the bargaining process is modeled as a \textit{Nash-in-Nash} equilibrium:
+
+\begin{itemize}
+    \item Each buyer-supplier pair bargains bilaterally over the price of a specific input.
+    \item When bargaining over one input price, both buyer and supplier take all other input prices as given i.e., as determined by other simultaneous bilateral bargains.
+\end{itemize}
+
+\vspace{1em}
+\textbf{Key Features of Nash-in-Nash:}
+
+\begin{itemize}
+    \item Captures strategic interdependence: each price is negotiated holding fixed the outcomes of all other negotiations.
+    \item The resulting input price vector is a fixed point of many simultaneous bilateral Nash bargaining problems.
+\end{itemize}
+
+\vspace{1em}
+\textbf{Implication:}
+
+This structure allows for a tractable equilibrium concept that incorporates both upstream market power and downstream substitution possibilities while preserving buyer optimization.
+
+}
+
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{Bargaining Between Supplier and Buyer}
+
+{\scriptsize
+
+\textbf{Bilateral Nash Bargaining Problem}
+
+\vspace{0.5em}
+Each input price $p_{jk}$ is determined through bilateral Nash bargaining between buyer $j$ and supplier $k$.
+The solution maximizes the weighted product of their gains from trade (GFT):
+
+\begin{equation*}
+\max_{p_{jk}} \left( GFT_{js} \right)^{\beta_{js}} \left( GFT_{jk} \right)^{1 - \beta_{js}}
+\end{equation*}
+
+\vspace{1em}
+\textbf{Where:}
+\begin{itemize}
+    \item $GFT_{js}$: Buyer's gain from trade with supplier $k$
+    \item $GFT_{jk}$: Supplier's gain from trade with buyer $j$
+    \item $\beta_{js} \in (0, 1)$: Bargaining weight of the buyer (reflecting buyer power)
+\end{itemize}
+
+\begin{itemize}
+    \item The higher $\beta_{js}$, the more bargaining power the buyer has and the lower the negotiated price.
+    \item If $\beta_{js} \to 1$, the buyer captures nearly all the surplus.
+    \item If $\beta_{js} \to 0$, the supplier dictates the price.
+\end{itemize}
+
+\vspace{1em}
+\textbf{First-Order Condition:}
+
+The optimal price $p_{jk}$ satisfies:
+
+\[
+\beta_{js} \frac{1}{GFT_{js}} \frac{\partial GFT_{js}}{\partial p_{jk}} =
+(1 - \beta_{js}) \frac{1}{GFT_{jk}} \frac{\partial GFT_{jk}}{\partial p_{jk}}
+\]
+
+
+}
+
+\end{frame}
+%----------------------------------------------------------
+
+\begin{frame}{Gains from Trade for the Supplier (1/2)}
+
+{\scriptsize
+
+\textbf{Supplier’s Surplus from a Match}
+
+\vspace{0.5em}
+If the supplier of input $k$ fails to reach an agreement with buyer $j$, they are assumed to have no outside option i.e., zero surplus from that match.
+
+Let:
+\begin{itemize}
+    \item $\Pi_k$: Total profits of supplier $k$ if bargaining with all buyers succeeds
+    \item $\tilde{\Pi}_{kj}$: Profits if bargaining with buyer $j$ fails
+\end{itemize}
+
+Then the \textbf{gains from trade} (GFT) for supplier $k$ from match with buyer $j$ is:
+
+\begin{equation*}
+GFT_{jk} =
+\underbrace{\sum_j p_{jk} m_{jk} - \sum_j MC_k m_{jk}}_{\Pi_k} -
+\underbrace{\left( \sum_{o \neq j} p_{ok} m_{ok} - \sum_{o \neq j} MC_k m_{ok} \right)}_{\tilde{\Pi}_{kj}}
+\end{equation*}
+
+This simplifies to:
+
+\begin{equation*}
+GFT_{jk} = (p_{jk} - MC_k) m_{jk}
+\end{equation*}
+
+}
+
+\end{frame}
+
+
+%----------------------------------------------------------
+\begin{frame}{Gains from Trade for the Supplier (2/2)}
+
+{\scriptsize
+
+
+\vspace{0.5em}
+To compute bargaining outcomes, we differentiate $GFT_{jk}$ with respect to price $p_{jk}$:
+
+\begin{equation*}
+\frac{\partial GFT_{jk}}{\partial p_{jk}} = m_{jk} + p_{jk} \frac{\partial m_{jk}}{\partial p_{jk}} - MC_k \frac{\partial m_{jk}}{\partial p_{jk}}
+\end{equation*}
+
+\vspace{0.5em}
+Define the elasticity of substitution as:
+
+\begin{equation*}
+\epsilon_{jk} = - \frac{p_{jk}}{m_{jk}} \frac{\partial m_{jk}}{\partial p_{jk}}
+\end{equation*}
+
+
+Substitute into the GFT derivative:
+
+\begin{equation*}
+\frac{\partial GFT_{jk}}{\partial p_{jk}} = m_{jk} \left[ 1 - \epsilon_{jk} \left( 1 - \frac{MC_k}{p_{jk}} \right) \right]
+\end{equation*}
+}
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{Buyer's Cost Minimization Problem}
+
+
+
+
+{\scriptsize
+
+
+
+\textbf{Objective:}
+
+Firm $j$ chooses labor and intermediate inputs to minimize total cost of production:
+
+\begin{equation*}
+\min_{L_{js}, \{m_{jk}\}} \; P_L L_{js} + \sum_{k \in I_{js}} p_{jk} m_{jk}
+\end{equation*}
+
+\vspace{0.5em}
+\textbf{Subject to:} CES production function combining labor and a composite input:
+
+\begin{equation*}
+Q_{js} = e^{\omega_{js}} \left( L_{js}^{\gamma} + \left( \sum_{k \in I_{js}} m_{jk}^{\delta} \right)^{\gamma/\delta} \right)^{1/\gamma}
+\end{equation*}
+
+\vspace{1em}
+Solving this yields a closed-form expression for input demand $m_{jk}$:
+\tiny
+\begin{equation*}
+m_{jk} =
+\underbrace{
+\frac{
+Q_s \, e^{-(\eta + 1)\omega_{js}} \left( \frac{\eta}{\eta + 1} \right)^{\eta}
+}{
+P_s^{\eta}
+}
+}_{\text{Aggregate/market-level factors}}
+\cdot
+\underbrace{
+\left(
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right)^{\frac{(\gamma - 1)(\eta - \frac{1}{\gamma-1})}{\gamma}}
+}_{\text{Composite input cost index}}
+\cdot
+\underbrace{
+\frac{
+p_{jk}^{1/(\delta - 1)}
+}{
+\left( \sum_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\frac{\gamma/\delta - 1}{\gamma - 1}}
+}
+}_{\text{Own and relative input price effects}}
+\end{equation*}
+
+
+}
+
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{Price Elasticity of Input Demand}
+
+{\scriptsize
+
+\textbf{Closed-Form Elasticity Expression}
+
+\vspace{0.5em}
+Using the optimal input demand expression, we can derive a closed-form formula for the elasticity of input demand with respect to its own price:
+\begin{equation*}
+\epsilon_{jk} = -
+\left[
+A \cdot S^{\text{int}}_{jk} \cdot S^{\text{share}}_{jk}
++ \left(
+\frac{1}{\delta - 1}
+- B \cdot S^{\text{share}}_{jk}
+\right)
+\right]
+\end{equation*}
+
+\vspace{0.5em}
+Where:
+\begin{itemize}
+    \item $A = \eta - \frac{1}{\gamma - 1}$
+    \item $B = \frac{\gamma - \delta}{(\gamma - 1)(\delta - 1)}$
+    \item $S^{\text{int}}_{jk} = \frac{
+        \left( \sum\limits_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+    }{
+        P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+    }$ (intermediate share)
+    \item $S^{\text{share}}_{jk} = \frac{p_{jk}^{\delta/(\delta - 1)}}{\sum\limits_{o \in I_{js}} p_{jo}^{\delta/(\delta - 1)}}$ (input share in intermediates)
+\end{itemize}
+
+}
+
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{Buyer’s Profit Function}
+
+{\scriptsize
+
+\textbf{Firm $j$'s Profit Expression:}
+
+\vspace{0.5em}
+Profit is defined as revenue minus cost:
+
+\begin{equation*}
+\Pi_{js} = P_{js} Q_{js} - C_{js}
+\end{equation*}
+
+Substitute in the expressions for price, output, and cost:
+
+\begin{align*}
+P_{js} &= e^{-\omega_{js}} \left( \frac{\eta}{\eta + 1} \right) P_{jinput} \\
+Q_{js} &= Q_s \, e^{-\eta\omega_{js}} \left( \frac{\eta}{\eta + 1} \right)^{\eta} \left( \frac{P_{jinput}}{P_s} \right)^{\eta} \\
+C_{js} &= Q_{js} \, e^{-\omega_{js}} P_{jinput}
+\end{align*}
+
+\vspace{0.5em}
+\textbf{Simplified Profit Expression:}
+
+\begin{equation*}
+\Pi_{js} = \frac{Q_s}{P_s^{\eta}} e^{-(\eta+1)\omega_{js}} \left( \frac{\eta}{\eta + 1} \right)^{\eta}
+\left( \frac{-1}{\eta+1} \right) (P_{jinput})^{\eta+1}
+\end{equation*}
+
+}
+
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{Gains from Trade for the Buyer}
+
+{\scriptsize
+
+\textbf{Outside Option and Bargaining Surplus}
+
+\vspace{0.5em}
+If bargaining fails with supplier $k$, firm $j$ can source the input externally (e.g., via imports). Hence the buyer’s outside option is non-zero.
+
+Let $\tilde{\Pi}_{js}$ be the profit under failed bargaining. Then the gains from trade are:
+
+\begin{equation*}
+GFT_{js} = \Pi_{js} - \tilde{\Pi}_{js}
+\end{equation*}
+
+Because only $p_{jk}$ changes when bargaining fails:
+
+\begin{equation*}
+\frac{\partial GFT_{js}}{\partial p_{jk}} = \frac{\partial \Pi_{js}}{\partial p_{jk}}
+\end{equation*}
+
+}
+
+\end{frame}
+
+%----------------------------------------------------------
+\begin{frame}{}
+
+{\scriptsize
+
+\textbf{Derivative of Profit w.r.t. Input Price $p_{jk}$:}
+
+\begin{equation*}
+\frac{\partial \Pi_{js}}{\partial p_{jk}} = \frac{\Pi_{js}}{p_{jk}} \left[
+(1+\eta) \cdot
+\underbrace{
+\frac{
+\left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+\right]
+\end{equation*}
+
+\vspace{0.5em}
+\textbf{Price Index:}
+
+\begin{equation*}
+P_{jinput} = \left[
+P_L^{\frac{\gamma}{\gamma - 1}} +
+\left( \sum_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+\right]^{\frac{\gamma - 1}{\gamma}}
+\end{equation*}
+
+}
+
+\end{frame}
+
+\begin{frame}{Effective Bargaining Weight $\theta_{jk}$}
+
+\scriptsize
+
+Define the following effective bargaining power:
+
+\vspace{0.5em}
+\begin{equation*}
+\theta_{jk} = \frac{\beta}{1-\beta} (1+\eta) \frac{\Pi_{js}}{\Pi_{js}-\tilde{\Pi}_{js}} \cdot
+\underbrace{
+\frac{
+\left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}{
+P_L^{\frac{\gamma}{\gamma - 1}} + \left( \sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)} \right)^{\frac{\gamma(\delta - 1)}{\delta(\gamma - 1)}}
+}
+}_{\text{Intermediate share}}
+\cdot
+\underbrace{
+\frac{p_{jk}^{\delta/(\delta - 1)}}{\sum\limits_{k \in I_{js}} p_{jk}^{\delta/(\delta - 1)}}
+}_{\text{Input share in intermediates}}
+\end{equation*}
+
+\vspace{1em}
+\textbf{Interpretation:}
+\begin{itemize}
+  \item $\theta_{jk}$ captures the buyer’s relative power, attractiveness of outside option, and substitution patterns.
+  \item Higher $\theta_{jk}$ implies stronger buyer leverage in pricing.
+  \item If outside option is not attractive then buyer meaning $\Pi_{js}>>\tilde{\Pi}_{js}$ then buyer has lower relative power.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Closed-Form Price Formula}
+
+\scriptsize
+
+\textbf{Using the elasticity $\epsilon_{jk}$ and weight $\theta_{jk}$, we obtain:}
+
+\vspace{0.5em}
+\begin{equation*}
+p_{jk} = \frac{\theta_{jk} + \epsilon_{jk}}{\theta_{jk} + \epsilon_{jk} - 1} \cdot MC_k
+\end{equation*}
+
+\vspace{0.5em}
+\textbf{Alternative decomposition:}
+
+\begin{equation*}
+p_{jk} =
+\left(
+\frac{\theta_{jk}}{\theta_{jk} + \epsilon_{jk} - 1}
++ \frac{\epsilon_{jk}}{\epsilon_{jk} - 1} \cdot \frac{\epsilon_{jk} - 1}{\theta_{jk} + \epsilon_{jk} - 1}
+\right) \cdot MC_k
+\end{equation*}
+
+\vspace{0.5em}
+Define:
+
+\begin{equation*}
+\zeta_{jk} = \frac{\theta_{jk}}{\theta_{jk} + \epsilon_{jk} - 1}
+\end{equation*}
+
+Then we can write:
+
+\begin{equation*}
+p_{jk} = \zeta_{jk} \cdot MC_k + (1 - \zeta_{jk}) \cdot \frac{\epsilon_{jk}}{\epsilon_{jk} - 1} \cdot MC_k
+\end{equation*}
+
+\vspace{1em}
+\textbf{Interpretation:}
+\begin{itemize}
+  \item $p_{jk}$ is a convex combination of marginal cost and markup pricing.
+  \item $\zeta_{jk}$ reflects the weight on marginal cost determined by bargaining and substitution elasticities.
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Monte Carlo Simulation: MultiProductNetworkSimulations}
+
+\scriptsize
+
+\textbf{Simulation Workflow:}
+\begin{itemize}
+  \item Initialized with model parameters, seed, and logging.
+  \item Runs a full pipeline:
+    \begin{itemize}
+      \item Sample buyer-supplier network
+      \item Generate productivity shocks $\omega_{js}$ and $\omega_k$
+      \item Simulate exogenous variables:  $P_L$
+    \end{itemize}
+  \item Output: revenue $R$, output $Q$, labor $L$, materials $M$, prices $P$, network structure.
+\end{itemize}
+
+\vspace{0.75em}
+\textbf{Key Parameters:}
+\begin{itemize}
+  \item $J$: Number of buyers
+  \item $S$: Number of suppliers per buyer
+  \item $NP$: Number of products
+  \item $T$: Time periods simulated (after burn-in)
+\end{itemize}
+
+\vspace{0.75em}
+\textbf{Stochastic Processes:}
+\begin{itemize}
+  \item AR(1) shocks to buyer and seller productivity:
+  \[
+    \omega_{t} = g_0 + g_1 \omega_{t-1} + \varepsilon_t
+  \]
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Solving the Bargaining Network:}
+
+\scriptsize
+
+\textbf{Inputs:}
+\begin{itemize}
+  \item Firm-level: $P_L$, $\omega_b$, buyer-seller network
+  \item Supplier-level: $\omega_s$
+  \item Global: $P_t$, $Q_t$, $\eta$, $\gamma$, $\delta$, $\beta$
+\end{itemize}
+
+\vspace{0.75em}
+\textbf{Procedure:}
+\begin{itemize}
+  \item Loop over firms $j$ and time periods $t$
+  \item For each $(j,t)$:
+    \begin{itemize}
+      \item Solve for equilibrium prices $p_{jk}$ using root-finding on Nash bargaining FOC
+      \item Recover allocations: $Q_{jt}$, $L_{jt}$, $m_{jk}$
+    \end{itemize}
+\end{itemize}
+
+\vspace{0.75em}
+\textbf{Outputs:}
+\begin{itemize}
+  \item $P_M$: Matrix of input prices
+  \item $M$: Matrix of material demand
+  \item $Q$: Firm output
+  \item $L$: Labor demand
+  \item $P_S$: Implied seller-level prices
+\end{itemize}
+
+\end{frame}
+
+
+%----------------------------------------------------------
+\begin{frame}{Algorithm Overview: Two-Step Estimation}
+\scriptsize
+
+\textbf{Objective:} Estimate a bipartite network and use it to predict $y$ from $x$ via a neural network.
+
+\vspace{1em}
+
+\textbf{Repeat until convergence:}
+\begin{itemize}
+  \item \textbf{Step 1:} \textbf{Network Estimation}
+  \begin{itemize}
+    \item Choose a random time period.
+    \item Use a feedforward neural network to estimate the bipartite network $W$.
+    \item Normalize $W$ row-wise so each row sums to 1.
+  \end{itemize}
+
+  \item \textbf{Step 2:} \textbf{Prediction and Loss}
+  \begin{itemize}
+    \item Use the estimated network to predict outcomes: $\hat{y} = W x$.
+    \item Compute loss: $\mathcal{L} = \text{MSE}(\hat{y}, y)$.
+  \end{itemize}
+\end{itemize}
+
+\textit{Based on ideas from:}
+T. Gaskin, G.A. Pavliotis, and M. Girolami —
+\textit{“Inferring networks from time series: A neural approach,” PNAS Nexus, 2024.}
+\end{frame}
+
+
+%----------------------------------------------------------
+\begin{frame}{Feedforward Network: BuyerSellerNet}
+
+\scriptsize
+
+\textbf{Architecture:}
+\begin{itemize}
+  \item \textbf{Input:} Concatenated buyer and seller features (size = No. Buyers+ No. Sellers)
+  \item \textbf{Hidden Layers:}
+  \begin{itemize}
+    \item Linear (in\_features= No. Buyers+ No. Sellers, out\_features=32, bias=False) → \texttt{Tanh}
+    \item Linear (32 → 32, no bias) → \texttt{Tanh}
+    \item Linear (32 → 32, no bias) → \texttt{Tanh}
+    \item Linear (32 → 32, no bias) → \texttt{Tanh}
+  \end{itemize}
+  \item \textbf{Output Layer:}
+  \begin{itemize}
+    \item Linear (32 →  No. Buyers*No. Sellers, no bias) → \texttt{Sigmoid}
+  \end{itemize}
+  \item \textbf{Weight Initialization:} Xavier uniform for all \texttt{Linear} layers
+\end{itemize}
+
+\vspace{1em}
+
+\textbf{Forward Pass:}
+\begin{itemize}
+  \item Output reshaped to $W \in \mathbb{R}^{n_\text{sellers} \times n_\text{buyers}}$ (e.g., $1000 = 100 \times 10$)
+  \item Row-normalized so each seller’s weights sum to 1
+\end{itemize}
+
+\vspace{1em}
+
+\textbf{Output:}
+Row-normalized bipartite network $W$
+
+\end{frame}
+
+
+
+%----------------------------------------------------------
+\begin{frame}{Evaluation Metrics}
+\scriptsize
+
+\textbf{Accuracy:}
+\[
+\text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}
+\]
+Measures the overall correctness of the model.
+
+\vspace{1em}
+
+\textbf{Precision:}
+\[
+\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}
+\]
+How many of the predicted positives are actually correct.
+
+\vspace{1em}
+
+\textbf{Recall:}
+\[
+\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}
+\]
+How many of the actual positives were correctly identified.
+
+\end{frame}
+
+
+%----------------------------------------------------------
+
+\begin{frame}{Estimation Results with 3 Sellers}
+
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Buyers & Links & Accuracy & Precision & Recall & F1 Score \\
+\midrule
+3   & 3  & 0.997 ± 0.033 & 1.000 ± 0.000 & 0.990 ± 0.100 & 1.000 ± 0.000 \\
+10  & 10 & 0.981 ± 0.029 & 0.978 ± 0.043 & 0.966 ± 0.068 & 0.971 ± 0.046 \\
+20  & 20 & 0.968 ± 0.025 & 0.976 ± 0.039 & 0.929 ± 0.062 & 0.950 ± 0.039 \\
+100 & 100 & 0.970 ± 0.018 & 0.963 ± 0.044 & 0.950 ± 0.020 & 0.956 ± 0.026 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\textit{All runs: 100 simulations, 3 sellers, 10 time periods.}
+\end{frame}
+
+\begin{frame}{Estimation Results with 10 Sellers}
+
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Buyers & Links & Accuracy & Precision & Recall & F1 Score \\
+\midrule
+3   & 3   & 1.000 ± 0.000 & 1.000 ± 0.000 & 1.000 ± 0.000 & 1.000 ± 0.000 \\
+10  & 10  & 0.996 ± 0.007 & 0.978 ± 0.042 & 0.980 ± 0.045 & 0.978 ± 0.035 \\
+20  & 20  & 0.990 ± 0.008 & 0.967 ± 0.046 & 0.931 ± 0.054 & 0.948 ± 0.041 \\
+50  & 50  & 0.986 ± 0.006 & 0.927 ± 0.044 & 0.934 ± 0.033 & 0.930 ± 0.031 \\
+100 & 100 & 0.981 ± 0.007 & 0.908 ± 0.051 & 0.904 ± 0.027 & 0.905 ± 0.033 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\textit{All runs: 100 simulations, 10 sellers, 10 time periods.}
+\end{frame}
+
+
+
+
+
+%----------------------------------------------------------
+\begin{frame}{Estimation Results with 100 Sellers}
+
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Buyers & Links & Accuracy & Precision & Recall & F1 Score \\
+\midrule
+3    & 3   & 1.000 ± 0.000 & 1.000 ± 0.000 & 1.000 ± 0.000 & 1.000 ± 0.000 \\
+10   & 10  & 1.000 ± 0.000 & 1.000 ± 0.000 & 1.000 ± 0.000 & 1.000 ± 0.000 \\
+100  & 100 & 0.995 ± 0.002 & 0.664 ± 0.091 & 0.974 ± 0.014 & 0.786 ± 0.067 \\
+200  & 200 & 0.989 ± 0.002 & 0.482 ± 0.056 & 0.928 ± 0.017 & 0.633 ± 0.050 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\textit{All runs: 100 simulations, 100 sellers, 10 time periods.}
+\end{frame}
+
+
+
+\end{document}

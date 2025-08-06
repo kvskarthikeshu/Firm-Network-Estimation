@@ -12,3 +12,6 @@ __pycache__/
 *.gz
 **/*.pdf
 **/*.prof
+**/*.nav
+**/*.toc
+**/*.snm
