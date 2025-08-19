@@ -1,0 +1,1842 @@
+2025-08-04 05:14:48,175 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:14:48,176 [INFO] Number of simulations      : 10
+2025-08-04 05:14:48,176 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:14:48,176 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:14:48,177 [INFO] Time periods (T)           : 10
+2025-08-04 05:14:48,177 [INFO] Total Links                : 100          
+2025-08-04 05:14:48,177 [INFO] Batch size                 : 1
+2025-08-04 05:14:48,177 [INFO] Learning rate              : 0.001
+2025-08-04 05:14:48,177 [INFO] Epochs                     : 2000
+2025-08-04 05:14:48,178 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:14:48,178 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:14:48,178 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:14:48,178 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:14:48,179 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:14:48,179 [INFO] Prediction threshold       : > 0.030
+2025-08-04 05:14:48,179 [INFO] Softmax                    : False
+2025-08-04 05:14:48,180 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=2000, bias=False)
+    (5): HardSigmoid()
+  )
+)
+2025-08-04 05:14:48,180 [INFO] ====================================
+
+2025-08-04 05:16:44,034 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:16:44,034 [INFO] Accuracy : mean=0.919, std=0.003
+2025-08-04 05:16:44,035 [INFO] Precision: mean=0.373, std=0.009
+2025-08-04 05:16:44,035 [INFO] Recall   : mean=0.924, std=0.018
+2025-08-04 05:16:44,035 [INFO] F1 score : mean=0.532, std=0.011 
+
+
+
+
+2025-08-04 05:16:54,580 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:16:54,580 [INFO] Number of simulations      : 10
+2025-08-04 05:16:54,581 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:16:54,581 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:16:54,581 [INFO] Time periods (T)           : 10
+2025-08-04 05:16:54,581 [INFO] Total Links                : 100          
+2025-08-04 05:16:54,581 [INFO] Batch size                 : 1
+2025-08-04 05:16:54,582 [INFO] Learning rate              : 0.001
+2025-08-04 05:16:54,582 [INFO] Epochs                     : 2000
+2025-08-04 05:16:54,582 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:16:54,582 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:16:54,582 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:16:54,583 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:16:54,583 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:16:54,583 [INFO] Prediction threshold       : > 0.040
+2025-08-04 05:16:54,583 [INFO] Softmax                    : False
+2025-08-04 05:16:54,584 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=2000, bias=False)
+    (5): HardSigmoid()
+  )
+)
+2025-08-04 05:16:54,584 [INFO] ====================================
+
+2025-08-04 05:18:50,499 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:18:50,499 [INFO] Accuracy : mean=0.922, std=0.003
+2025-08-04 05:18:50,500 [INFO] Precision: mean=0.383, std=0.011
+2025-08-04 05:18:50,500 [INFO] Recall   : mean=0.915, std=0.018
+2025-08-04 05:18:50,500 [INFO] F1 score : mean=0.540, std=0.013 
+
+
+
+
+2025-08-04 05:19:14,784 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:19:14,784 [INFO] Number of simulations      : 10
+2025-08-04 05:19:14,784 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:19:14,784 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:19:14,784 [INFO] Time periods (T)           : 10
+2025-08-04 05:19:14,785 [INFO] Total Links                : 100          
+2025-08-04 05:19:14,785 [INFO] Batch size                 : 1
+2025-08-04 05:19:14,785 [INFO] Learning rate              : 0.001
+2025-08-04 05:19:14,785 [INFO] Epochs                     : 2000
+2025-08-04 05:19:14,785 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:19:14,786 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:19:14,786 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:19:14,786 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:19:14,786 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:19:14,786 [INFO] Prediction threshold       : > 0.050
+2025-08-04 05:19:14,786 [INFO] Softmax                    : False
+2025-08-04 05:19:14,787 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=2000, bias=False)
+    (5): HardSigmoid()
+  )
+)
+2025-08-04 05:19:14,787 [INFO] ====================================
+
+2025-08-04 05:21:10,579 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:21:10,579 [INFO] Accuracy : mean=0.924, std=0.004
+2025-08-04 05:21:10,579 [INFO] Precision: mean=0.385, std=0.018
+2025-08-04 05:21:10,580 [INFO] Recall   : mean=0.886, std=0.048
+2025-08-04 05:21:10,580 [INFO] F1 score : mean=0.537, std=0.025 
+
+
+
+
+2025-08-04 05:21:52,170 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:21:52,170 [INFO] Number of simulations      : 10
+2025-08-04 05:21:52,171 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:21:52,171 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:21:52,171 [INFO] Time periods (T)           : 10
+2025-08-04 05:21:52,171 [INFO] Total Links                : 100          
+2025-08-04 05:21:52,172 [INFO] Batch size                 : 1
+2025-08-04 05:21:52,172 [INFO] Learning rate              : 0.001
+2025-08-04 05:21:52,172 [INFO] Epochs                     : 1000
+2025-08-04 05:21:52,172 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:21:52,173 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:21:52,173 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:21:52,173 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:21:52,173 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:21:52,174 [INFO] Prediction threshold       : > 0.050
+2025-08-04 05:21:52,174 [INFO] Softmax                    : False
+2025-08-04 05:21:52,175 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=2000, bias=False)
+    (7): HardSigmoid()
+  )
+)
+2025-08-04 05:21:52,175 [INFO] ====================================
+
+2025-08-04 05:22:53,944 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:22:53,944 [INFO] Accuracy : mean=0.923, std=0.003
+2025-08-04 05:22:53,945 [INFO] Precision: mean=0.384, std=0.010
+2025-08-04 05:22:53,945 [INFO] Recall   : mean=0.896, std=0.027
+2025-08-04 05:22:53,945 [INFO] F1 score : mean=0.538, std=0.012 
+
+
+
+
+2025-08-04 05:23:14,191 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:23:14,192 [INFO] Number of simulations      : 10
+2025-08-04 05:23:14,192 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:23:14,192 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:23:14,193 [INFO] Time periods (T)           : 10
+2025-08-04 05:23:14,193 [INFO] Total Links                : 100          
+2025-08-04 05:23:14,193 [INFO] Batch size                 : 1
+2025-08-04 05:23:14,193 [INFO] Learning rate              : 0.001
+2025-08-04 05:23:14,194 [INFO] Epochs                     : 1000
+2025-08-04 05:23:14,194 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:23:14,194 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:23:14,194 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:23:14,195 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:23:14,195 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:23:14,195 [INFO] Prediction threshold       : > 0.050
+2025-08-04 05:23:14,195 [INFO] Softmax                    : False
+2025-08-04 05:23:14,196 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=2000, bias=False)
+    (7): HardSigmoid()
+  )
+)
+2025-08-04 05:23:14,197 [INFO] ====================================
+
+2025-08-04 05:24:15,233 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:24:15,234 [INFO] Accuracy : mean=0.913, std=0.003
+2025-08-04 05:24:15,234 [INFO] Precision: mean=0.355, std=0.008
+2025-08-04 05:24:15,234 [INFO] Recall   : mean=0.901, std=0.028
+2025-08-04 05:24:15,235 [INFO] F1 score : mean=0.509, std=0.010 
+
+
+
+
+2025-08-04 05:24:36,460 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:24:36,460 [INFO] Number of simulations      : 10
+2025-08-04 05:24:36,461 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:24:36,461 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:24:36,461 [INFO] Time periods (T)           : 10
+2025-08-04 05:24:36,461 [INFO] Total Links                : 100          
+2025-08-04 05:24:36,461 [INFO] Batch size                 : 1
+2025-08-04 05:24:36,462 [INFO] Learning rate              : 0.001
+2025-08-04 05:24:36,462 [INFO] Epochs                     : 1000
+2025-08-04 05:24:36,462 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:24:36,462 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:24:36,462 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:24:36,463 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:24:36,463 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:24:36,463 [INFO] Prediction threshold       : > 0.050
+2025-08-04 05:24:36,463 [INFO] Softmax                    : False
+2025-08-04 05:24:36,464 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=2000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 05:24:36,464 [INFO] ====================================
+
+2025-08-04 05:25:37,229 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:25:37,229 [INFO] Accuracy : mean=0.987, std=0.003
+2025-08-04 05:25:37,230 [INFO] Precision: mean=0.925, std=0.051
+2025-08-04 05:25:37,230 [INFO] Recall   : mean=0.800, std=0.018
+2025-08-04 05:25:37,230 [INFO] F1 score : mean=0.857, std=0.023 
+
+
+
+
+2025-08-04 05:25:52,259 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:25:52,259 [INFO] Number of simulations      : 10
+2025-08-04 05:25:52,259 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:25:52,259 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:25:52,260 [INFO] Time periods (T)           : 10
+2025-08-04 05:25:52,260 [INFO] Total Links                : 100          
+2025-08-04 05:25:52,260 [INFO] Batch size                 : 1
+2025-08-04 05:25:52,260 [INFO] Learning rate              : 0.001
+2025-08-04 05:25:52,261 [INFO] Epochs                     : 1000
+2025-08-04 05:25:52,261 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:25:52,261 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:25:52,261 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:25:52,261 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:25:52,262 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:25:52,262 [INFO] Prediction threshold       : > 0.040
+2025-08-04 05:25:52,262 [INFO] Softmax                    : False
+2025-08-04 05:25:52,263 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=2000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 05:25:52,264 [INFO] ====================================
+
+2025-08-04 05:26:53,338 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:26:53,339 [INFO] Accuracy : mean=0.988, std=0.004
+2025-08-04 05:26:53,339 [INFO] Precision: mean=0.908, std=0.066
+2025-08-04 05:26:53,339 [INFO] Recall   : mean=0.839, std=0.023
+2025-08-04 05:26:53,340 [INFO] F1 score : mean=0.871, std=0.037 
+
+
+
+
+2025-08-04 05:27:10,727 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:27:10,727 [INFO] Number of simulations      : 10
+2025-08-04 05:27:10,727 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:27:10,728 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:27:10,728 [INFO] Time periods (T)           : 10
+2025-08-04 05:27:10,728 [INFO] Total Links                : 100          
+2025-08-04 05:27:10,728 [INFO] Batch size                 : 1
+2025-08-04 05:27:10,728 [INFO] Learning rate              : 0.002
+2025-08-04 05:27:10,729 [INFO] Epochs                     : 1000
+2025-08-04 05:27:10,729 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:27:10,729 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:27:10,729 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:27:10,729 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:27:10,730 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:27:10,730 [INFO] Prediction threshold       : > 0.040
+2025-08-04 05:27:10,730 [INFO] Softmax                    : False
+2025-08-04 05:27:10,731 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=2000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 05:27:10,731 [INFO] ====================================
+
+2025-08-04 05:28:11,266 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:28:11,266 [INFO] Accuracy : mean=0.988, std=0.003
+2025-08-04 05:28:11,266 [INFO] Precision: mean=0.931, std=0.046
+2025-08-04 05:28:11,267 [INFO] Recall   : mean=0.831, std=0.019
+2025-08-04 05:28:11,267 [INFO] F1 score : mean=0.877, std=0.025 
+
+
+
+
+2025-08-04 05:28:31,565 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:28:31,565 [INFO] Number of simulations      : 10
+2025-08-04 05:28:31,566 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:28:31,566 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:28:31,566 [INFO] Time periods (T)           : 10
+2025-08-04 05:28:31,566 [INFO] Total Links                : 100          
+2025-08-04 05:28:31,567 [INFO] Batch size                 : 1
+2025-08-04 05:28:31,567 [INFO] Learning rate              : 0.002
+2025-08-04 05:28:31,567 [INFO] Epochs                     : 1000
+2025-08-04 05:28:31,567 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:28:31,568 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:28:31,568 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:28:31,568 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:28:31,568 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:28:31,569 [INFO] Prediction threshold       : > 0.030
+2025-08-04 05:28:31,569 [INFO] Softmax                    : False
+2025-08-04 05:28:31,570 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=2000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 05:28:31,570 [INFO] ====================================
+
+2025-08-04 05:29:32,091 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:29:32,092 [INFO] Accuracy : mean=0.988, std=0.003
+2025-08-04 05:29:32,092 [INFO] Precision: mean=0.906, std=0.055
+2025-08-04 05:29:32,092 [INFO] Recall   : mean=0.860, std=0.021
+2025-08-04 05:29:32,093 [INFO] F1 score : mean=0.881, std=0.028 
+
+
+
+
+2025-08-04 05:30:17,070 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:30:17,070 [INFO] Number of simulations      : 10
+2025-08-04 05:30:17,071 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:30:17,071 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:30:17,071 [INFO] Time periods (T)           : 10
+2025-08-04 05:30:17,072 [INFO] Total Links                : 100          
+2025-08-04 05:30:17,072 [INFO] Batch size                 : 1
+2025-08-04 05:30:17,072 [INFO] Learning rate              : 0.002
+2025-08-04 05:30:17,072 [INFO] Epochs                     : 1000
+2025-08-04 05:30:17,072 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:30:17,073 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:30:17,073 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:30:17,073 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:30:17,073 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:30:17,074 [INFO] Prediction threshold       : > 0.030
+2025-08-04 05:30:17,074 [INFO] Softmax                    : False
+2025-08-04 05:30:17,075 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=2000, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 05:30:17,075 [INFO] ====================================
+
+2025-08-04 05:31:15,152 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:31:15,152 [INFO] Accuracy : mean=0.989, std=0.003
+2025-08-04 05:31:15,152 [INFO] Precision: mean=0.907, std=0.056
+2025-08-04 05:31:15,152 [INFO] Recall   : mean=0.864, std=0.021
+2025-08-04 05:31:15,153 [INFO] F1 score : mean=0.884, std=0.029 
+
+
+
+
+2025-08-04 05:35:14,705 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:35:14,705 [INFO] Number of simulations      : 10
+2025-08-04 05:35:14,705 [INFO] Number of buyers (n_buyers): 10
+2025-08-04 05:35:14,706 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:35:14,706 [INFO] Time periods (T)           : 10
+2025-08-04 05:35:14,706 [INFO] Total Links                : 100          
+2025-08-04 05:35:14,706 [INFO] Batch size                 : 1
+2025-08-04 05:35:14,707 [INFO] Learning rate              : 0.002
+2025-08-04 05:35:14,707 [INFO] Epochs                     : 1000
+2025-08-04 05:35:14,707 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:35:14,707 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:35:14,708 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:35:14,708 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:35:14,708 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:35:14,708 [INFO] Prediction threshold       : > 0.300
+2025-08-04 05:35:14,709 [INFO] Softmax                    : False
+2025-08-04 05:35:14,709 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=30, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=200, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 05:35:14,710 [INFO] ====================================
+
+2025-08-04 05:35:43,254 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:35:43,254 [INFO] Accuracy : mean=0.935, std=0.002
+2025-08-04 05:35:43,254 [INFO] Precision: mean=0.431, std=0.008
+2025-08-04 05:35:43,254 [INFO] Recall   : mean=0.910, std=0.032
+2025-08-04 05:35:43,255 [INFO] F1 score : mean=0.585, std=0.014 
+
+
+
+
+2025-08-04 05:36:13,881 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:36:13,882 [INFO] Number of simulations      : 10
+2025-08-04 05:36:13,882 [INFO] Number of buyers (n_buyers): 10
+2025-08-04 05:36:13,883 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:36:13,883 [INFO] Time periods (T)           : 1.0
+2025-08-04 05:36:13,883 [INFO] Total Links                : 100          
+2025-08-04 05:36:13,884 [INFO] Batch size                 : 1
+2025-08-04 05:36:13,884 [INFO] Learning rate              : 0.002
+2025-08-04 05:36:13,885 [INFO] Epochs                     : 1000
+2025-08-04 05:36:13,885 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:36:13,885 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:36:13,886 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:36:13,886 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:36:13,886 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:36:13,886 [INFO] Prediction threshold       : > 1.000
+2025-08-04 05:36:13,887 [INFO] Softmax                    : False
+2025-08-04 05:36:13,888 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=30, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=200, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 05:36:13,888 [INFO] ====================================
+
+2025-08-04 05:36:22,538 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:36:22,539 [INFO] Number of simulations      : 10
+2025-08-04 05:36:22,539 [INFO] Number of buyers (n_buyers): 10
+2025-08-04 05:36:22,539 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:36:22,539 [INFO] Time periods (T)           : 10
+2025-08-04 05:36:22,540 [INFO] Total Links                : 100          
+2025-08-04 05:36:22,540 [INFO] Batch size                 : 1
+2025-08-04 05:36:22,540 [INFO] Learning rate              : 0.002
+2025-08-04 05:36:22,540 [INFO] Epochs                     : 1000
+2025-08-04 05:36:22,541 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:36:22,541 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:36:22,541 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:36:22,541 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:36:22,542 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:36:22,542 [INFO] Prediction threshold       : > 1.000
+2025-08-04 05:36:22,542 [INFO] Softmax                    : False
+2025-08-04 05:36:22,543 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=30, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=200, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 05:36:22,543 [INFO] ====================================
+
+2025-08-04 05:36:51,083 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:36:51,083 [INFO] Accuracy : mean=0.950, std=0.000
+2025-08-04 05:36:51,083 [INFO] Precision: mean=nan, std=nan
+2025-08-04 05:36:51,083 [INFO] Recall   : mean=0.000, std=0.000
+2025-08-04 05:36:51,084 [INFO] F1 score : mean=nan, std=nan 
+
+
+
+
+2025-08-04 05:37:01,461 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:37:01,462 [INFO] Number of simulations      : 10
+2025-08-04 05:37:01,462 [INFO] Number of buyers (n_buyers): 10
+2025-08-04 05:37:01,462 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:37:01,463 [INFO] Time periods (T)           : 10
+2025-08-04 05:37:01,463 [INFO] Total Links                : 100          
+2025-08-04 05:37:01,463 [INFO] Batch size                 : 1
+2025-08-04 05:37:01,463 [INFO] Learning rate              : 0.002
+2025-08-04 05:37:01,464 [INFO] Epochs                     : 1000
+2025-08-04 05:37:01,464 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:37:01,464 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:37:01,464 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:37:01,464 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:37:01,465 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:37:01,465 [INFO] Prediction threshold       : > 0.500
+2025-08-04 05:37:01,465 [INFO] Softmax                    : False
+2025-08-04 05:37:01,466 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=30, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=200, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 05:37:01,466 [INFO] ====================================
+
+2025-08-04 05:38:00,842 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:38:00,843 [INFO] Accuracy : mean=0.925, std=0.000
+2025-08-04 05:38:00,843 [INFO] Precision: mean=0.368, std=0.000
+2025-08-04 05:38:00,843 [INFO] Recall   : mean=0.700, std=0.000
+2025-08-04 05:38:00,844 [INFO] F1 score : mean=0.483, std=0.000 
+
+
+
+
+2025-08-04 05:40:04,600 [INFO] ===== Simulation Configuration =====
+2025-08-04 05:40:04,601 [INFO] Number of simulations      : 100
+2025-08-04 05:40:04,601 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 05:40:04,601 [INFO] Number of sellers (n_sellers): 20
+2025-08-04 05:40:04,601 [INFO] Time periods (T)           : 10
+2025-08-04 05:40:04,602 [INFO] Total Links                : 100          
+2025-08-04 05:40:04,602 [INFO] Batch size                 : 1
+2025-08-04 05:40:04,602 [INFO] Learning rate              : 0.002
+2025-08-04 05:40:04,602 [INFO] Epochs                     : 1000
+2025-08-04 05:40:04,602 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 05:40:04,603 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 05:40:04,603 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 05:40:04,603 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 05:40:04,603 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 05:40:04,603 [INFO] Prediction threshold       : > 0.050
+2025-08-04 05:40:04,603 [INFO] Softmax                    : False
+2025-08-04 05:40:04,604 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=120, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=2000, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 05:40:04,604 [INFO] ====================================
+
+2025-08-04 05:49:14,020 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 05:49:14,021 [INFO] Accuracy : mean=0.987, std=0.003
+2025-08-04 05:49:14,021 [INFO] Precision: mean=0.924, std=0.040
+2025-08-04 05:49:14,021 [INFO] Recall   : mean=0.801, std=0.035
+2025-08-04 05:49:14,022 [INFO] F1 score : mean=0.857, std=0.031 
+
+
+
+
+2025-08-04 06:18:24,848 [INFO] ===== Simulation Configuration =====
+2025-08-04 06:18:24,848 [INFO] Number of simulations      : 100
+2025-08-04 06:18:24,848 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 06:18:24,849 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 06:18:24,849 [INFO] Time periods (T)           : 10
+2025-08-04 06:18:24,849 [INFO] Total Links                : 100          
+2025-08-04 06:18:24,849 [INFO] Batch size                 : 1
+2025-08-04 06:18:24,849 [INFO] Learning rate              : 0.002
+2025-08-04 06:18:24,850 [INFO] Epochs                     : 1000
+2025-08-04 06:18:24,850 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 06:18:24,850 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 06:18:24,850 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 06:18:24,850 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 06:18:24,851 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 06:18:24,851 [INFO] Prediction threshold       : > 0.050
+2025-08-04 06:18:24,851 [INFO] Softmax                    : False
+2025-08-04 06:18:24,852 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=1000, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 06:18:24,852 [INFO] ====================================
+
+2025-08-04 06:19:25,578 [INFO] ===== Simulation Configuration =====
+2025-08-04 06:19:25,579 [INFO] Number of simulations      : 100
+2025-08-04 06:19:25,579 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 06:19:25,579 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 06:19:25,580 [INFO] Time periods (T)           : 1.0
+2025-08-04 06:19:25,580 [INFO] Total Links                : 100          
+2025-08-04 06:19:25,580 [INFO] Batch size                 : 1
+2025-08-04 06:19:25,581 [INFO] Learning rate              : 0.002
+2025-08-04 06:19:25,581 [INFO] Epochs                     : 1000
+2025-08-04 06:19:25,581 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 06:19:25,581 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 06:19:25,582 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 06:19:25,582 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 06:19:25,582 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 06:19:25,582 [INFO] Prediction threshold       : > 0.020
+2025-08-04 06:19:25,583 [INFO] Softmax                    : False
+2025-08-04 06:19:25,584 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=1000, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 06:19:25,584 [INFO] ====================================
+
+2025-08-04 06:19:30,910 [INFO] ===== Simulation Configuration =====
+2025-08-04 06:19:30,911 [INFO] Number of simulations      : 100
+2025-08-04 06:19:30,911 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 06:19:30,911 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 06:19:30,911 [INFO] Time periods (T)           : 10
+2025-08-04 06:19:30,912 [INFO] Total Links                : 100          
+2025-08-04 06:19:30,912 [INFO] Batch size                 : 1
+2025-08-04 06:19:30,912 [INFO] Learning rate              : 0.002
+2025-08-04 06:19:30,912 [INFO] Epochs                     : 1000
+2025-08-04 06:19:30,912 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 06:19:30,913 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 06:19:30,913 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 06:19:30,913 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 06:19:30,913 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 06:19:30,913 [INFO] Prediction threshold       : > 0.020
+2025-08-04 06:19:30,913 [INFO] Softmax                    : False
+2025-08-04 06:19:30,914 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=1000, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 06:19:30,914 [INFO] ====================================
+
+2025-08-04 06:25:36,308 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 06:25:36,308 [INFO] Accuracy : mean=0.976, std=0.006
+2025-08-04 06:25:36,308 [INFO] Precision: mean=0.933, std=0.045
+2025-08-04 06:25:36,309 [INFO] Recall   : mean=0.818, std=0.028
+2025-08-04 06:25:36,309 [INFO] F1 score : mean=0.871, std=0.029 
+
+
+
+
+2025-08-04 06:26:26,471 [INFO] ===== Simulation Configuration =====
+2025-08-04 06:26:26,471 [INFO] Number of simulations      : 100
+2025-08-04 06:26:26,471 [INFO] Number of buyers (n_buyers): 200
+2025-08-04 06:26:26,471 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 06:26:26,472 [INFO] Time periods (T)           : 10
+2025-08-04 06:26:26,472 [INFO] Total Links                : 100          
+2025-08-04 06:26:26,472 [INFO] Batch size                 : 1
+2025-08-04 06:26:26,472 [INFO] Learning rate              : 0.002
+2025-08-04 06:26:26,472 [INFO] Epochs                     : 1000
+2025-08-04 06:26:26,473 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 06:26:26,473 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 06:26:26,473 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 06:26:26,473 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 06:26:26,473 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 06:26:26,474 [INFO] Prediction threshold       : > 0.010
+2025-08-04 06:26:26,474 [INFO] Softmax                    : False
+2025-08-04 06:26:26,474 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=210, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=2000, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 06:26:26,475 [INFO] ====================================
+
+2025-08-04 06:35:33,805 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 06:35:33,805 [INFO] Accuracy : mean=0.974, std=0.005
+2025-08-04 06:35:33,805 [INFO] Precision: mean=0.915, std=0.037
+2025-08-04 06:35:33,805 [INFO] Recall   : mean=0.815, std=0.021
+2025-08-04 06:35:33,806 [INFO] F1 score : mean=0.862, std=0.024 
+
+
+
+
+2025-08-04 07:33:19,408 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:33:19,408 [INFO] Number of simulations      : 10
+2025-08-04 07:33:19,409 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:33:19,409 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:33:19,409 [INFO] Time periods (T)           : 10
+2025-08-04 07:33:19,409 [INFO] Total Links                : 100          
+2025-08-04 07:33:19,410 [INFO] Batch size                 : 1
+2025-08-04 07:33:19,410 [INFO] Learning rate              : 0.002
+2025-08-04 07:33:19,410 [INFO] Epochs                     : 1000
+2025-08-04 07:33:19,410 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:33:19,411 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:33:19,411 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:33:19,411 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:33:19,411 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:33:19,412 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:33:19,412 [INFO] Softmax                    : False
+2025-08-04 07:33:19,413 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=1000, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 07:33:19,413 [INFO] ====================================
+
+2025-08-04 07:33:56,327 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:33:56,328 [INFO] Accuracy : mean=0.973, std=0.009
+2025-08-04 07:33:56,328 [INFO] Precision: mean=0.914, std=0.069
+2025-08-04 07:33:56,328 [INFO] Recall   : mean=0.812, std=0.032
+2025-08-04 07:33:56,329 [INFO] F1 score : mean=0.859, std=0.044 
+
+
+
+
+2025-08-04 07:34:10,864 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:34:10,864 [INFO] Number of simulations      : 10
+2025-08-04 07:34:10,864 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:34:10,865 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:34:10,865 [INFO] Time periods (T)           : 10
+2025-08-04 07:34:10,865 [INFO] Total Links                : 100          
+2025-08-04 07:34:10,866 [INFO] Batch size                 : 1
+2025-08-04 07:34:10,866 [INFO] Learning rate              : 0.002
+2025-08-04 07:34:10,866 [INFO] Epochs                     : 1000
+2025-08-04 07:34:10,866 [INFO] Weight decay (L2)          : 0.001
+2025-08-04 07:34:10,867 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:34:10,867 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:34:10,867 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:34:10,867 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:34:10,868 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:34:10,868 [INFO] Softmax                    : False
+2025-08-04 07:34:10,869 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=1000, bias=False)
+    (5): Sigmoid()
+  )
+)
+2025-08-04 07:34:10,869 [INFO] ====================================
+
+2025-08-04 07:34:48,644 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:34:48,645 [INFO] Number of simulations      : 10
+2025-08-04 07:34:48,645 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:34:48,646 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:34:48,646 [INFO] Time periods (T)           : 10
+2025-08-04 07:34:48,646 [INFO] Total Links                : 100          
+2025-08-04 07:34:48,646 [INFO] Batch size                 : 1
+2025-08-04 07:34:48,647 [INFO] Learning rate              : 0.002
+2025-08-04 07:34:48,647 [INFO] Epochs                     : 1000
+2025-08-04 07:34:48,647 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:34:48,647 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:34:48,648 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:34:48,648 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:34:48,648 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:34:48,648 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:34:48,649 [INFO] Softmax                    : False
+2025-08-04 07:34:48,650 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=1000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 07:34:48,650 [INFO] ====================================
+
+2025-08-04 07:35:27,839 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:35:27,840 [INFO] Accuracy : mean=0.974, std=0.009
+2025-08-04 07:35:27,840 [INFO] Precision: mean=0.917, std=0.071
+2025-08-04 07:35:27,840 [INFO] Recall   : mean=0.814, std=0.028
+2025-08-04 07:35:27,841 [INFO] F1 score : mean=0.861, std=0.042 
+
+
+
+
+2025-08-04 07:35:40,621 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:35:40,622 [INFO] Number of simulations      : 10
+2025-08-04 07:35:40,622 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:35:40,622 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:35:40,623 [INFO] Time periods (T)           : 10
+2025-08-04 07:35:40,623 [INFO] Total Links                : 100          
+2025-08-04 07:35:40,623 [INFO] Batch size                 : 1
+2025-08-04 07:35:40,623 [INFO] Learning rate              : 0.001
+2025-08-04 07:35:40,623 [INFO] Epochs                     : 1000
+2025-08-04 07:35:40,623 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:35:40,624 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:35:40,624 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:35:40,624 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:35:40,624 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:35:40,625 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:35:40,625 [INFO] Softmax                    : False
+2025-08-04 07:35:40,626 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=1000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 07:35:40,626 [INFO] ====================================
+
+2025-08-04 07:36:20,859 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:36:20,860 [INFO] Accuracy : mean=0.977, std=0.006
+2025-08-04 07:36:20,860 [INFO] Precision: mean=0.928, std=0.050
+2025-08-04 07:36:20,860 [INFO] Recall   : mean=0.838, std=0.024
+2025-08-04 07:36:20,861 [INFO] F1 score : mean=0.880, std=0.031 
+
+
+
+
+2025-08-04 07:36:32,526 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:36:32,526 [INFO] Number of simulations      : 10
+2025-08-04 07:36:32,527 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:36:32,527 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:36:32,527 [INFO] Time periods (T)           : 10
+2025-08-04 07:36:32,527 [INFO] Total Links                : 100          
+2025-08-04 07:36:32,528 [INFO] Batch size                 : 1
+2025-08-04 07:36:32,528 [INFO] Learning rate              : 0.001
+2025-08-04 07:36:32,528 [INFO] Epochs                     : 2000
+2025-08-04 07:36:32,529 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:36:32,529 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:36:32,529 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:36:32,529 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:36:32,530 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:36:32,530 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:36:32,530 [INFO] Softmax                    : False
+2025-08-04 07:36:32,531 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=1000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 07:36:32,531 [INFO] ====================================
+
+2025-08-04 07:37:50,619 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:37:50,619 [INFO] Accuracy : mean=0.974, std=0.009
+2025-08-04 07:37:50,619 [INFO] Precision: mean=0.914, std=0.068
+2025-08-04 07:37:50,620 [INFO] Recall   : mean=0.818, std=0.032
+2025-08-04 07:37:50,620 [INFO] F1 score : mean=0.863, std=0.044 
+
+
+
+
+2025-08-04 07:38:55,359 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:38:55,360 [INFO] Number of simulations      : 10
+2025-08-04 07:38:55,360 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:38:55,360 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:38:55,361 [INFO] Time periods (T)           : 10
+2025-08-04 07:38:55,361 [INFO] Total Links                : 100          
+2025-08-04 07:38:55,361 [INFO] Batch size                 : 1
+2025-08-04 07:38:55,362 [INFO] Learning rate              : 0.001
+2025-08-04 07:38:55,362 [INFO] Epochs                     : 1000
+2025-08-04 07:38:55,362 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:38:55,363 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:38:55,363 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:38:55,363 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:38:55,363 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:38:55,363 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:38:55,364 [INFO] Softmax                    : False
+2025-08-04 07:38:55,364 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=1000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 07:38:55,365 [INFO] ====================================
+
+2025-08-04 07:39:34,597 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:39:34,598 [INFO] Accuracy : mean=0.978, std=0.006
+2025-08-04 07:39:34,598 [INFO] Precision: mean=0.923, std=0.043
+2025-08-04 07:39:34,598 [INFO] Recall   : mean=0.852, std=0.026
+2025-08-04 07:39:34,598 [INFO] F1 score : mean=0.886, std=0.030 
+
+
+
+
+2025-08-04 07:39:43,103 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:39:43,104 [INFO] Number of simulations      : 10
+2025-08-04 07:39:43,104 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:39:43,104 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:39:43,105 [INFO] Time periods (T)           : 10
+2025-08-04 07:39:43,105 [INFO] Total Links                : 100          
+2025-08-04 07:39:43,105 [INFO] Batch size                 : 1
+2025-08-04 07:39:43,105 [INFO] Learning rate              : 0.001
+2025-08-04 07:39:43,106 [INFO] Epochs                     : 1000
+2025-08-04 07:39:43,106 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:39:43,106 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:39:43,107 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:39:43,107 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:39:43,107 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:39:43,107 [INFO] Prediction threshold       : > 0.050
+2025-08-04 07:39:43,108 [INFO] Softmax                    : False
+2025-08-04 07:39:43,108 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=1000, bias=False)
+    (7): Sigmoid()
+  )
+)
+2025-08-04 07:39:43,109 [INFO] ====================================
+
+2025-08-04 07:40:22,285 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:40:22,285 [INFO] Accuracy : mean=0.962, std=0.005
+2025-08-04 07:40:22,285 [INFO] Precision: mean=0.973, std=0.020
+2025-08-04 07:40:22,286 [INFO] Recall   : mean=0.640, std=0.052
+2025-08-04 07:40:22,286 [INFO] F1 score : mean=0.771, std=0.041 
+
+
+
+
+2025-08-04 07:40:47,567 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:40:47,567 [INFO] Number of simulations      : 10
+2025-08-04 07:40:47,567 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:40:47,568 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:40:47,568 [INFO] Time periods (T)           : 10
+2025-08-04 07:40:47,568 [INFO] Total Links                : 100          
+2025-08-04 07:40:47,568 [INFO] Batch size                 : 1
+2025-08-04 07:40:47,569 [INFO] Learning rate              : 0.001
+2025-08-04 07:40:47,569 [INFO] Epochs                     : 1000
+2025-08-04 07:40:47,569 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:40:47,569 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:40:47,570 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:40:47,570 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:40:47,570 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:40:47,570 [INFO] Prediction threshold       : > 0.050
+2025-08-04 07:40:47,570 [INFO] Softmax                    : False
+2025-08-04 07:40:47,571 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=1000, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 07:40:47,572 [INFO] ====================================
+
+2025-08-04 07:41:28,960 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:41:28,960 [INFO] Accuracy : mean=0.962, std=0.006
+2025-08-04 07:41:28,961 [INFO] Precision: mean=0.974, std=0.020
+2025-08-04 07:41:28,961 [INFO] Recall   : mean=0.641, std=0.052
+2025-08-04 07:41:28,961 [INFO] F1 score : mean=0.772, std=0.042 
+
+
+
+
+2025-08-04 07:41:43,640 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:41:43,641 [INFO] Number of simulations      : 10
+2025-08-04 07:41:43,641 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:41:43,641 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:41:43,641 [INFO] Time periods (T)           : 10
+2025-08-04 07:41:43,642 [INFO] Total Links                : 100          
+2025-08-04 07:41:43,642 [INFO] Batch size                 : 1
+2025-08-04 07:41:43,642 [INFO] Learning rate              : 0.001
+2025-08-04 07:41:43,642 [INFO] Epochs                     : 1000
+2025-08-04 07:41:43,643 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:41:43,643 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:41:43,643 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:41:43,643 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:41:43,644 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:41:43,644 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:41:43,644 [INFO] Softmax                    : False
+2025-08-04 07:41:43,645 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=64, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=64, out_features=64, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=64, out_features=64, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=64, out_features=64, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=64, out_features=1000, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 07:41:43,646 [INFO] ====================================
+
+2025-08-04 07:43:00,371 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:43:00,371 [INFO] Accuracy : mean=0.974, std=0.008
+2025-08-04 07:43:00,371 [INFO] Precision: mean=0.917, std=0.063
+2025-08-04 07:43:00,371 [INFO] Recall   : mean=0.814, std=0.030
+2025-08-04 07:43:00,372 [INFO] F1 score : mean=0.862, std=0.040 
+
+
+
+
+2025-08-04 07:43:19,735 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:43:19,736 [INFO] Number of simulations      : 10
+2025-08-04 07:43:19,736 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:43:19,736 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:43:19,737 [INFO] Time periods (T)           : 10
+2025-08-04 07:43:19,737 [INFO] Total Links                : 100          
+2025-08-04 07:43:19,737 [INFO] Batch size                 : 1
+2025-08-04 07:43:19,737 [INFO] Learning rate              : 0.001
+2025-08-04 07:43:19,738 [INFO] Epochs                     : 1000
+2025-08-04 07:43:19,738 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:43:19,738 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:43:19,739 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:43:19,739 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:43:19,739 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:43:19,739 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:43:19,740 [INFO] Softmax                    : False
+2025-08-04 07:43:19,740 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=16, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=16, out_features=16, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=16, out_features=16, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=16, out_features=16, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=16, out_features=1000, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 07:43:19,740 [INFO] ====================================
+
+2025-08-04 07:43:55,584 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:43:55,584 [INFO] Accuracy : mean=0.975, std=0.005
+2025-08-04 07:43:55,585 [INFO] Precision: mean=0.895, std=0.038
+2025-08-04 07:43:55,585 [INFO] Recall   : mean=0.857, std=0.025
+2025-08-04 07:43:55,585 [INFO] F1 score : mean=0.875, std=0.025 
+
+
+
+
+2025-08-04 07:44:48,052 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:44:48,053 [INFO] Number of simulations      : 10
+2025-08-04 07:44:48,053 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:44:48,053 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:44:48,054 [INFO] Time periods (T)           : 10
+2025-08-04 07:44:48,054 [INFO] Total Links                : 100          
+2025-08-04 07:44:48,054 [INFO] Batch size                 : 1
+2025-08-04 07:44:48,054 [INFO] Learning rate              : 0.001
+2025-08-04 07:44:48,055 [INFO] Epochs                     : 1000
+2025-08-04 07:44:48,055 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:44:48,055 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:44:48,056 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:44:48,056 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:44:48,056 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:44:48,056 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:44:48,057 [INFO] Softmax                    : False
+2025-08-04 07:44:48,057 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=2, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=2, out_features=2, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=2, out_features=2, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=2, out_features=2, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=2, out_features=1000, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 07:44:48,058 [INFO] ====================================
+
+2025-08-04 07:45:11,062 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:45:11,062 [INFO] Accuracy : mean=0.896, std=0.012
+2025-08-04 07:45:11,063 [INFO] Precision: mean=0.490, std=0.031
+2025-08-04 07:45:11,063 [INFO] Recall   : mean=0.947, std=0.037
+2025-08-04 07:45:11,063 [INFO] F1 score : mean=0.645, std=0.033 
+
+
+
+
+2025-08-04 07:45:21,626 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:45:21,627 [INFO] Number of simulations      : 10
+2025-08-04 07:45:21,627 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:45:21,627 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:45:21,627 [INFO] Time periods (T)           : 10
+2025-08-04 07:45:21,627 [INFO] Total Links                : 100          
+2025-08-04 07:45:21,628 [INFO] Batch size                 : 1
+2025-08-04 07:45:21,628 [INFO] Learning rate              : 0.001
+2025-08-04 07:45:21,628 [INFO] Epochs                     : 1000
+2025-08-04 07:45:21,628 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:45:21,628 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:45:21,629 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:45:21,629 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:45:21,629 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:45:21,629 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:45:21,630 [INFO] Softmax                    : False
+2025-08-04 07:45:21,630 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=4, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=4, out_features=4, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=4, out_features=4, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=4, out_features=4, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=4, out_features=1000, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 07:45:21,630 [INFO] ====================================
+
+2025-08-04 07:45:52,143 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:45:52,145 [INFO] Accuracy : mean=0.936, std=0.011
+2025-08-04 07:45:52,145 [INFO] Precision: mean=0.622, std=0.045
+2025-08-04 07:45:52,146 [INFO] Recall   : mean=0.925, std=0.024
+2025-08-04 07:45:52,146 [INFO] F1 score : mean=0.743, std=0.036 
+
+
+
+
+2025-08-04 07:48:15,776 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:48:15,776 [INFO] Number of simulations      : 10
+2025-08-04 07:48:15,777 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:48:15,777 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:48:15,777 [INFO] Time periods (T)           : 10
+2025-08-04 07:48:15,778 [INFO] Total Links                : 100          
+2025-08-04 07:48:15,778 [INFO] Batch size                 : 1
+2025-08-04 07:48:15,778 [INFO] Learning rate              : 0.001
+2025-08-04 07:48:15,778 [INFO] Epochs                     : 1000
+2025-08-04 07:48:15,778 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:48:15,779 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:48:15,779 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:48:15,779 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:48:15,779 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:48:15,780 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:48:15,780 [INFO] Softmax                    : False
+2025-08-04 07:48:15,781 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=1000, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 07:48:15,781 [INFO] ====================================
+
+2025-08-04 07:48:56,924 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:48:56,925 [INFO] Accuracy : mean=0.978, std=0.006
+2025-08-04 07:48:56,925 [INFO] Precision: mean=0.921, std=0.041
+2025-08-04 07:48:56,925 [INFO] Recall   : mean=0.850, std=0.023
+2025-08-04 07:48:56,926 [INFO] F1 score : mean=0.884, std=0.028 
+
+
+
+
+2025-08-04 07:55:23,258 [INFO] ===== Simulation Configuration =====
+2025-08-04 07:55:23,258 [INFO] Number of simulations      : 10
+2025-08-04 07:55:23,258 [INFO] Number of buyers (n_buyers): 100
+2025-08-04 07:55:23,259 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 07:55:23,259 [INFO] Time periods (T)           : 10
+2025-08-04 07:55:23,259 [INFO] Total Links                : 100          
+2025-08-04 07:55:23,259 [INFO] Batch size                 : 1
+2025-08-04 07:55:23,260 [INFO] Learning rate              : 0.001
+2025-08-04 07:55:23,260 [INFO] Epochs                     : 1000
+2025-08-04 07:55:23,260 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 07:55:23,260 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 07:55:23,260 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 07:55:23,261 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 07:55:23,261 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 07:55:23,261 [INFO] Prediction threshold       : > 0.020
+2025-08-04 07:55:23,261 [INFO] Softmax                    : False
+2025-08-04 07:55:23,262 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=110, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=1000, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 07:55:23,262 [INFO] ====================================
+
+2025-08-04 07:56:04,441 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 07:56:04,441 [INFO] Accuracy : mean=0.976, std=0.005
+2025-08-04 07:56:04,441 [INFO] Precision: mean=0.930, std=0.017
+2025-08-04 07:56:04,441 [INFO] Recall   : mean=0.824, std=0.053
+2025-08-04 07:56:04,442 [INFO] F1 score : mean=0.873, std=0.029 
+
+
+
+
+2025-08-04 11:54:51,706 [INFO] ===== Simulation Configuration =====
+2025-08-04 11:54:51,707 [INFO] Number of simulations      : 10
+2025-08-04 11:54:51,708 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 11:54:51,708 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 11:54:51,708 [INFO] Time periods (T)           : 12
+2025-08-04 11:54:51,709 [INFO] Total Links                : 100          
+2025-08-04 11:54:51,709 [INFO] Batch size                 : 1
+2025-08-04 11:54:51,709 [INFO] Learning rate              : 0.001
+2025-08-04 11:54:51,710 [INFO] Epochs                     : 1000
+2025-08-04 11:54:51,710 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 11:54:51,710 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 11:54:51,711 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 11:54:51,711 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 11:54:51,711 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 11:54:51,711 [INFO] Prediction threshold       : > 0.022
+2025-08-04 11:54:51,712 [INFO] Softmax                    : False
+2025-08-04 11:54:51,713 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=100, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=900, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 11:54:51,714 [INFO] ====================================
+
+2025-08-04 11:55:38,755 [INFO] ===== Simulation Configuration =====
+2025-08-04 11:55:38,755 [INFO] Number of simulations      : 10
+2025-08-04 11:55:38,756 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 11:55:38,756 [INFO] Number of sellers (n_sellers): 10
+2025-08-04 11:55:38,756 [INFO] Time periods (T)           : 12
+2025-08-04 11:55:38,756 [INFO] Total Links                : 100          
+2025-08-04 11:55:38,756 [INFO] Batch size                 : 1
+2025-08-04 11:55:38,757 [INFO] Learning rate              : 0.001
+2025-08-04 11:55:38,757 [INFO] Epochs                     : 1000
+2025-08-04 11:55:38,757 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 11:55:38,757 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 11:55:38,757 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 11:55:38,758 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 11:55:38,758 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 11:55:38,758 [INFO] Prediction threshold       : > 0.022
+2025-08-04 11:55:38,758 [INFO] Softmax                    : False
+2025-08-04 11:55:38,759 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=100, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=900, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 11:55:38,759 [INFO] ====================================
+
+2025-08-04 11:56:19,456 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 11:56:19,456 [INFO] Accuracy : mean=0.973, std=0.003
+2025-08-04 11:56:19,457 [INFO] Precision: mean=0.903, std=0.029
+2025-08-04 11:56:19,457 [INFO] Recall   : mean=0.823, std=0.027
+2025-08-04 11:56:19,457 [INFO] F1 score : mean=0.861, std=0.018 
+
+
+
+
+2025-08-04 11:57:28,167 [INFO] ===== Simulation Configuration =====
+2025-08-04 11:57:28,167 [INFO] Number of simulations      : 10
+2025-08-04 11:57:28,168 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 11:57:28,168 [INFO] Number of sellers (n_sellers): 8
+2025-08-04 11:57:28,168 [INFO] Time periods (T)           : 12
+2025-08-04 11:57:28,168 [INFO] Total Links                : 100          
+2025-08-04 11:57:28,169 [INFO] Batch size                 : 1
+2025-08-04 11:57:28,169 [INFO] Learning rate              : 0.001
+2025-08-04 11:57:28,169 [INFO] Epochs                     : 1000
+2025-08-04 11:57:28,169 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 11:57:28,170 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 11:57:28,170 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 11:57:28,170 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 11:57:28,170 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 11:57:28,171 [INFO] Prediction threshold       : > 0.022
+2025-08-04 11:57:28,171 [INFO] Softmax                    : False
+2025-08-04 11:57:28,172 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=98, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=720, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 11:57:28,172 [INFO] ====================================
+
+2025-08-04 11:58:08,405 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 11:58:08,405 [INFO] Accuracy : mean=0.981, std=0.004
+2025-08-04 11:58:08,405 [INFO] Precision: mean=0.861, std=0.039
+2025-08-04 11:58:08,405 [INFO] Recall   : mean=0.876, std=0.042
+2025-08-04 11:58:08,406 [INFO] F1 score : mean=0.867, std=0.025 
+
+
+
+
+2025-08-04 18:32:36,761 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:32:36,762 [INFO] Number of simulations      : 10
+2025-08-04 18:32:36,762 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:32:36,762 [INFO] Number of sellers (n_sellers): 8
+2025-08-04 18:32:36,763 [INFO] Time periods (T)           : 12
+2025-08-04 18:32:36,763 [INFO] Total Links                : 100          
+2025-08-04 18:32:36,763 [INFO] Batch size                 : 1
+2025-08-04 18:32:36,763 [INFO] Learning rate              : 0.001
+2025-08-04 18:32:36,764 [INFO] Epochs                     : 1000
+2025-08-04 18:32:36,764 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:32:36,764 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:32:36,764 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:32:36,764 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:32:36,765 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:32:36,765 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:32:36,765 [INFO] Softmax                    : False
+2025-08-04 18:32:36,766 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=98, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=720, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:32:36,766 [INFO] ====================================
+
+2025-08-04 18:33:15,875 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:33:15,876 [INFO] Accuracy : mean=0.929, std=0.002
+2025-08-04 18:33:15,876 [INFO] Precision: mean=1.000, std=nan
+2025-08-04 18:33:15,876 [INFO] Recall   : mean=0.002, std=0.006
+2025-08-04 18:33:15,876 [INFO] F1 score : mean=0.038, std=nan 
+
+
+
+
+2025-08-04 18:34:02,275 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:34:02,276 [INFO] Number of simulations      : 10
+2025-08-04 18:34:02,276 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:34:02,276 [INFO] Number of sellers (n_sellers): 8
+2025-08-04 18:34:02,276 [INFO] Time periods (T)           : 12
+2025-08-04 18:34:02,277 [INFO] Total Links                : 100          
+2025-08-04 18:34:02,277 [INFO] Batch size                 : 1
+2025-08-04 18:34:02,277 [INFO] Learning rate              : 0.001
+2025-08-04 18:34:02,277 [INFO] Epochs                     : 1000
+2025-08-04 18:34:02,278 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:34:02,278 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:34:02,278 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:34:02,278 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:34:02,278 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:34:02,279 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:34:02,279 [INFO] Softmax                    : False
+2025-08-04 18:34:02,279 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=98, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=720, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:34:02,279 [INFO] ====================================
+
+2025-08-04 18:34:42,856 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:34:42,857 [INFO] Accuracy : mean=0.981, std=0.004
+2025-08-04 18:34:42,857 [INFO] Precision: mean=0.861, std=0.039
+2025-08-04 18:34:42,858 [INFO] Recall   : mean=0.876, std=0.042
+2025-08-04 18:34:42,858 [INFO] F1 score : mean=0.867, std=0.025 
+
+
+
+
+2025-08-04 18:35:09,383 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:35:09,383 [INFO] Number of simulations      : 10
+2025-08-04 18:35:09,384 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:35:09,384 [INFO] Number of sellers (n_sellers): 8
+2025-08-04 18:35:09,384 [INFO] Time periods (T)           : 12
+2025-08-04 18:35:09,384 [INFO] Total Links                : 100          
+2025-08-04 18:35:09,384 [INFO] Batch size                 : 1
+2025-08-04 18:35:09,385 [INFO] Learning rate              : 0.001
+2025-08-04 18:35:09,385 [INFO] Epochs                     : 1000
+2025-08-04 18:35:09,385 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:35:09,385 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:35:09,385 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:35:09,386 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:35:09,386 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:35:09,386 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:35:09,386 [INFO] Softmax                    : False
+2025-08-04 18:35:09,387 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=98, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=720, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:35:09,387 [INFO] ====================================
+
+2025-08-04 18:35:50,462 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:35:50,464 [INFO] Accuracy : mean=0.981, std=0.004
+2025-08-04 18:35:50,464 [INFO] Precision: mean=0.861, std=0.039
+2025-08-04 18:35:50,464 [INFO] Recall   : mean=0.876, std=0.042
+2025-08-04 18:35:50,464 [INFO] F1 score : mean=0.867, std=0.025 
+
+
+
+
+2025-08-04 18:42:33,474 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:42:33,474 [INFO] Number of simulations      : 10
+2025-08-04 18:42:33,475 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:42:33,475 [INFO] Number of sellers (n_sellers): 8
+2025-08-04 18:42:33,475 [INFO] Time periods (T)           : 12
+2025-08-04 18:42:33,476 [INFO] Total Links                : 100          
+2025-08-04 18:42:33,476 [INFO] Batch size                 : 1
+2025-08-04 18:42:33,476 [INFO] Learning rate              : 0.001
+2025-08-04 18:42:33,476 [INFO] Epochs                     : 1000
+2025-08-04 18:42:33,476 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:42:33,477 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:42:33,477 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:42:33,477 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:42:33,477 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:42:33,477 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:42:33,478 [INFO] Softmax                    : False
+2025-08-04 18:42:33,478 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=98, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=720, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:42:33,479 [INFO] ====================================
+
+2025-08-04 18:43:15,824 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:43:15,825 [INFO] Accuracy : mean=0.985, std=0.003
+2025-08-04 18:43:15,825 [INFO] Precision: mean=0.978, std=0.030
+2025-08-04 18:43:15,825 [INFO] Recall   : mean=0.812, std=0.040
+2025-08-04 18:43:15,826 [INFO] F1 score : mean=0.887, std=0.026 
+
+
+
+
+2025-08-04 18:44:48,810 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:44:48,810 [INFO] Number of simulations      : 10
+2025-08-04 18:44:48,811 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:44:48,811 [INFO] Number of sellers (n_sellers): 8
+2025-08-04 18:44:48,811 [INFO] Time periods (T)           : 12
+2025-08-04 18:44:48,811 [INFO] Total Links                : 100          
+2025-08-04 18:44:48,812 [INFO] Batch size                 : 1
+2025-08-04 18:44:48,812 [INFO] Learning rate              : 0.001
+2025-08-04 18:44:48,812 [INFO] Epochs                     : 1000
+2025-08-04 18:44:48,812 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:44:48,813 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:44:48,813 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:44:48,813 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:44:48,813 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:44:48,813 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:44:48,814 [INFO] Softmax                    : False
+2025-08-04 18:44:48,815 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=98, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=720, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:44:48,815 [INFO] ====================================
+
+2025-08-04 18:45:29,510 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:45:29,510 [INFO] Accuracy : mean=0.987, std=0.005
+2025-08-04 18:45:29,511 [INFO] Precision: mean=0.897, std=0.044
+2025-08-04 18:45:29,511 [INFO] Recall   : mean=0.917, std=0.046
+2025-08-04 18:45:29,511 [INFO] F1 score : mean=0.906, std=0.031 
+
+
+
+
+2025-08-04 18:46:26,598 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:46:26,599 [INFO] Number of simulations      : 10
+2025-08-04 18:46:26,599 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:46:26,599 [INFO] Number of sellers (n_sellers): 18
+2025-08-04 18:46:26,599 [INFO] Time periods (T)           : 10
+2025-08-04 18:46:26,600 [INFO] Total Links                : 100          
+2025-08-04 18:46:26,600 [INFO] Batch size                 : 1
+2025-08-04 18:46:26,600 [INFO] Learning rate              : 0.001
+2025-08-04 18:46:26,600 [INFO] Epochs                     : 1000
+2025-08-04 18:46:26,601 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:46:26,601 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:46:26,601 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:46:26,601 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:46:26,602 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:46:26,602 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:46:26,602 [INFO] Softmax                    : False
+2025-08-04 18:46:26,603 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=108, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=1620, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:46:26,603 [INFO] ====================================
+
+2025-08-04 18:47:08,479 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:47:08,479 [INFO] Accuracy : mean=0.978, std=0.004
+2025-08-04 18:47:08,480 [INFO] Precision: mean=0.740, std=0.045
+2025-08-04 18:47:08,480 [INFO] Recall   : mean=0.904, std=0.017
+2025-08-04 18:47:08,480 [INFO] F1 score : mean=0.813, std=0.032 
+
+
+
+
+2025-08-04 18:47:16,325 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:47:16,326 [INFO] Number of simulations      : 10
+2025-08-04 18:47:16,326 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:47:16,326 [INFO] Number of sellers (n_sellers): 18
+2025-08-04 18:47:16,326 [INFO] Time periods (T)           : 10
+2025-08-04 18:47:16,327 [INFO] Total Links                : 100          
+2025-08-04 18:47:16,327 [INFO] Batch size                 : 1
+2025-08-04 18:47:16,327 [INFO] Learning rate              : 0.001
+2025-08-04 18:47:16,327 [INFO] Epochs                     : 1000
+2025-08-04 18:47:16,328 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:47:16,328 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:47:16,328 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:47:16,328 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:47:16,329 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:47:16,329 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:47:16,329 [INFO] Softmax                    : False
+2025-08-04 18:47:16,330 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=108, out_features=20, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=20, out_features=20, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=20, out_features=20, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=20, out_features=20, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=20, out_features=1620, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:47:16,330 [INFO] ====================================
+
+2025-08-04 18:47:58,200 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:47:58,200 [INFO] Accuracy : mean=0.983, std=0.003
+2025-08-04 18:47:58,201 [INFO] Precision: mean=0.818, std=0.039
+2025-08-04 18:47:58,201 [INFO] Recall   : mean=0.866, std=0.024
+2025-08-04 18:47:58,201 [INFO] F1 score : mean=0.841, std=0.025 
+
+
+
+
+2025-08-04 18:49:03,778 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:49:03,778 [INFO] Number of simulations      : 10
+2025-08-04 18:49:03,779 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:49:03,779 [INFO] Number of sellers (n_sellers): 18
+2025-08-04 18:49:03,779 [INFO] Time periods (T)           : 10
+2025-08-04 18:49:03,780 [INFO] Total Links                : 100          
+2025-08-04 18:49:03,780 [INFO] Batch size                 : 1
+2025-08-04 18:49:03,780 [INFO] Learning rate              : 0.001
+2025-08-04 18:49:03,780 [INFO] Epochs                     : 1000
+2025-08-04 18:49:03,780 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:49:03,781 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:49:03,781 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:49:03,781 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:49:03,781 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:49:03,782 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:49:03,782 [INFO] Softmax                    : False
+2025-08-04 18:49:03,783 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=108, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=32, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=32, out_features=1620, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:49:03,783 [INFO] ====================================
+
+2025-08-04 18:50:06,060 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:50:06,060 [INFO] Accuracy : mean=0.983, std=0.003
+2025-08-04 18:50:06,061 [INFO] Precision: mean=0.841, std=0.045
+2025-08-04 18:50:06,061 [INFO] Recall   : mean=0.830, std=0.030
+2025-08-04 18:50:06,061 [INFO] F1 score : mean=0.834, std=0.027 
+
+
+
+
+2025-08-04 18:51:17,736 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:51:17,736 [INFO] Number of simulations      : 10
+2025-08-04 18:51:17,737 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:51:17,737 [INFO] Number of sellers (n_sellers): 18
+2025-08-04 18:51:17,737 [INFO] Time periods (T)           : 10
+2025-08-04 18:51:17,737 [INFO] Total Links                : 100          
+2025-08-04 18:51:17,738 [INFO] Batch size                 : 1
+2025-08-04 18:51:17,738 [INFO] Learning rate              : 0.001
+2025-08-04 18:51:17,738 [INFO] Epochs                     : 1000
+2025-08-04 18:51:17,738 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:51:17,738 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:51:17,739 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:51:17,739 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:51:17,739 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:51:17,739 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:51:17,740 [INFO] Softmax                    : False
+2025-08-04 18:51:17,741 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=108, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=32, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=32, out_features=1620, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:51:17,741 [INFO] ====================================
+
+2025-08-04 18:52:20,104 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:52:20,104 [INFO] Accuracy : mean=0.977, std=0.004
+2025-08-04 18:52:20,105 [INFO] Precision: mean=0.743, std=0.049
+2025-08-04 18:52:20,105 [INFO] Recall   : mean=0.850, std=0.029
+2025-08-04 18:52:20,105 [INFO] F1 score : mean=0.792, std=0.035 
+
+
+
+
+2025-08-04 18:55:45,131 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:55:45,132 [INFO] Number of simulations      : 10
+2025-08-04 18:55:45,132 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:55:45,132 [INFO] Number of sellers (n_sellers): 18
+2025-08-04 18:55:45,132 [INFO] Time periods (T)           : 10
+2025-08-04 18:55:45,133 [INFO] Total Links                : 100          
+2025-08-04 18:55:45,133 [INFO] Batch size                 : 1
+2025-08-04 18:55:45,133 [INFO] Learning rate              : 0.001
+2025-08-04 18:55:45,133 [INFO] Epochs                     : 1000
+2025-08-04 18:55:45,133 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:55:45,134 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:55:45,134 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:55:45,134 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:55:45,134 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:55:45,134 [INFO] Prediction threshold       : > 0.022
+2025-08-04 18:55:45,134 [INFO] Softmax                    : False
+2025-08-04 18:55:45,135 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=108, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=32, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=32, out_features=1620, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:55:45,136 [INFO] ====================================
+
+2025-08-04 18:56:47,479 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:56:47,480 [INFO] Accuracy : mean=0.963, std=0.008
+2025-08-04 18:56:47,480 [INFO] Precision: mean=0.596, std=0.053
+2025-08-04 18:56:47,480 [INFO] Recall   : mean=0.942, std=0.028
+2025-08-04 18:56:47,481 [INFO] F1 score : mean=0.729, std=0.042 
+
+
+
+
+2025-08-04 18:56:52,045 [INFO] ===== Simulation Configuration =====
+2025-08-04 18:56:52,045 [INFO] Number of simulations      : 10
+2025-08-04 18:56:52,046 [INFO] Number of buyers (n_buyers): 90
+2025-08-04 18:56:52,046 [INFO] Number of sellers (n_sellers): 18
+2025-08-04 18:56:52,046 [INFO] Time periods (T)           : 10
+2025-08-04 18:56:52,046 [INFO] Total Links                : 100          
+2025-08-04 18:56:52,047 [INFO] Batch size                 : 1
+2025-08-04 18:56:52,047 [INFO] Learning rate              : 0.001
+2025-08-04 18:56:52,047 [INFO] Epochs                     : 1000
+2025-08-04 18:56:52,047 [INFO] Weight decay (L2)          : 0.0
+2025-08-04 18:56:52,048 [INFO] L1 regularization lambda   : 0.01
+2025-08-04 18:56:52,048 [INFO] L2 regularization lambda   : 0.1
+2025-08-04 18:56:52,048 [INFO] Dropout                    : included in model (p=0.0)
+2025-08-04 18:56:52,048 [INFO] HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)
+2025-08-04 18:56:52,049 [INFO] Prediction threshold       : > 0.222
+2025-08-04 18:56:52,049 [INFO] Softmax                    : False
+2025-08-04 18:56:52,050 [INFO] Model architecture:        : BuyerSellerNet(
+  (fwd): Sequential(
+    (0): Linear(in_features=108, out_features=32, bias=False)
+    (1): Tanh()
+    (2): Linear(in_features=32, out_features=32, bias=False)
+    (3): Tanh()
+    (4): Linear(in_features=32, out_features=32, bias=False)
+    (5): Tanh()
+    (6): Linear(in_features=32, out_features=32, bias=False)
+    (7): Tanh()
+    (8): Linear(in_features=32, out_features=1620, bias=False)
+    (9): Sigmoid()
+  )
+)
+2025-08-04 18:56:52,050 [INFO] ====================================
+
+2025-08-04 18:57:54,057 [INFO] 
+--- Classification summary over all simulations ---
+2025-08-04 18:57:54,058 [INFO] Accuracy : mean=0.983, std=0.003
+2025-08-04 18:57:54,058 [INFO] Precision: mean=0.850, std=0.047
+2025-08-04 18:57:54,058 [INFO] Recall   : mean=0.819, std=0.027
+2025-08-04 18:57:54,058 [INFO] F1 score : mean=0.834, std=0.026 
+
+
+
+

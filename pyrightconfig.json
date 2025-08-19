@@ -1,5 +1,5 @@
 {
-  "include": ["**/*.py"],
+  "include": ["**/*.py", "logs/"],
   "exclude": ["**/*.csv", "data/**"],
   "venvPath": "/Users/kvskarthikeshu/anaconda3/envs",
   "venv": "JMP"

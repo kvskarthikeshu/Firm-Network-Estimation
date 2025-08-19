@@ -22,7 +22,8 @@ pip-wheel-metadata/
 .ipynb_checkpoints/
 
 # Project artifacts
-logs/
+!logs/
+!logs/*.log
 outputs/
 models/
 reports/figures/*

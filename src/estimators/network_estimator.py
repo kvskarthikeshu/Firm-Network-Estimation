@@ -82,7 +82,7 @@ class BuyerSellerNet(nn.Module):
 def train_on_pair(S, J):
 
     print(f"🔁 Running Estimations for S={S}, J={J}")
-    file_path = Path(f"../outputs/bargaining_network_S{S}_J{J}.pkl")
+    file_path = Path(f"outputs/bargaining_network_S{S}_J{J}.pkl")
     if not file_path.exists():
         print(f"❌ File not found: {file_path}")
         return
@@ -216,7 +216,7 @@ def train_on_pair(S, J):
     logging.info(f"Recall   : mean={rec_mean:.3f}, std={rec_std:.3f}")
     logging.info(f"F1 score : mean={f1_mean:.3f}, std={f1_std:.3f} \n\n\n\n")
 
-USE_DEFAULT = False
+USE_DEFAULT = True
 
 default_pair = (10, 100)
 
