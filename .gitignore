@@ -1,18 +1,59 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.code-workspace
+
+# Python
 __pycache__/
-**/*.pkl
-**/*.png
-**/*.lprof
-**/*.DS_Store
-.zed/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+.env
+.env.*
+dist/
+build/
+*.egg-info/
+pip-wheel-metadata/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Project artifacts
+logs/
+outputs/
+models/
+reports/figures/*
+reports/tables/*
+!reports/figures/.gitkeep
+!reports/tables/.gitkeep
+
+# Data (keep structure, track with DVC if needed)
+data/*
+!data/**/.gitkeep
+
+# Profiling
+profiles/
+
+# Type checking / test caches
+.pyright/
+.mypy_cache/
+.pytest_cache/
+coverage.xml
+htmlcov/
+
+# LaTeX (we keep only curated sources under docs/latex)
 *.aux
+*.bbl
+*.blg
+*.brf
 *.fdb_latexmk
 *.fls
-*.out
 *.log
-*.gz
-**/*.pdf
-**/*.prof
-**/*.nav
-**/*.toc
-**/*.snm
-.ropeproject
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+tex_files/
