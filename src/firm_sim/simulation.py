@@ -1,7 +1,7 @@
 # %%
 import torch
-from firm_sim.steps import single_product_q, solve_all_bargaining, solve_all_bargaining_network
-from firm_sim.network import buyer_supplier_network
+from src.firm_sim.steps import single_product_q, solve_all_bargaining, solve_all_bargaining_network
+from src.firm_sim.network import buyer_supplier_network
 # %%
 class SingleProductSimulations:
     def __init__(self, params_dict, seed, logger=None):

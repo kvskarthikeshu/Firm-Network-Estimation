@@ -1,12 +1,12 @@
 import yaml
 import pickle
 import os
-from firm_sim.simulation import MultiProductNetworkSimulations
+from src.firm_sim.simulation import MultiProductNetworkSimulations
 
 # Toggle this to True to run just the default setup
 USE_DEFAULT = False  # ⇦ set this to False to run all combinations
 
-def load_params(path="params.yaml", config_name="Multi_Material_Network"):
+def load_params(path="configs/params.yaml", config_name="Multi_Material_Network"):
     with open(path, "r") as f:
         full_config = yaml.safe_load(f)
     raw = full_config[config_name]

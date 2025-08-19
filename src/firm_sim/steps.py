@@ -1,7 +1,7 @@
 # In steps.py
 
-from firm_sim.model import Model
-from scipy.optimize import root_scalar, root
+from src.firm_sim.model import Model
+from scipy.optimize import root_scalar
 import numpy as np
 from joblib import Parallel, delayed
 

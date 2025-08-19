@@ -2,8 +2,9 @@
 .DS_Store
 .idea/
 .vscode/
-*.code-workspace
-
+*.code-workspac
+.zed/
+.ropeproject
 # Python
 __pycache__/
 *.py[cod]
@@ -57,3 +58,4 @@ htmlcov/
 *.synctex.gz
 *.toc
 tex_files/
+**/*.pdf

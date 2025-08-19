@@ -2,10 +2,10 @@
 import yaml
 import pickle
 import os
-from firm_sim.simulation import MultiProductSimulations
+from src.firm_sim.simulation import MultiProductSimulations
 
 # %%
-def load_params(path="params.yaml", config_name="Multi_Material"):
+def load_params(path="configs/params.yaml", config_name="Multi_Material"):
     with open(path, "r") as f:
         full_config = yaml.safe_load(f)
 
