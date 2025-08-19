@@ -354,8 +354,8 @@ class MultiProductNetworkSimulations:
         assert R.shape == (J, T), f"R shape {R.shape}, expected ({J}, {T})"
         assert P_S.shape == (NP, T, S), f"R shape {P_S.shape}, expected ({NP}, {T}, {S})"
 
-        return R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S
+        return R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S, beta
 
     def run(self):
-      R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S =  self.endogenous_data()
-      return R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S
+      R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S, beta =  self.endogenous_data()
+      return R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, Network, P_S, beta

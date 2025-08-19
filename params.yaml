@@ -59,7 +59,7 @@ Multi_Material_Network:
   - std_PL: 0.02
   - std_PM: 0.02
   - std_u: 0.01
-  - T: 20
+  - T: 10
   - J: 100
   - N: 10
   - NP: 10

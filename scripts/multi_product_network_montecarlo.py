@@ -24,7 +24,7 @@ def run_simulations(params_dict, S_val, J_val):
 
     for i in range(N):
         sim = MultiProductNetworkSimulations(params_dict=params_dict, seed=42 + i)
-        R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, network, P_S = sim.run()
+        R, Q, M, L, P, omega_B, omega_S, I, K, P_L, P_M, network, P_S, beta = sim.run()
 
         output = {
             "R": R,
@@ -39,7 +39,8 @@ def run_simulations(params_dict, S_val, J_val):
             "P_L": P_L,
             "P_M": P_M,
             "Network": network,
-            "P_S": P_S
+            "P_S": P_S,
+            "beta": beta
         }
         all_outputs.append(output)
 

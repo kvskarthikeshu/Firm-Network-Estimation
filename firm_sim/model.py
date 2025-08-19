@@ -121,12 +121,12 @@ class Model:
         profit = (Pjinput ** (self.eta+1) )
 
         outside_P_js = P_js.copy()
-        outside_P_js[j] = mc_k*1.2
+        outside_P_js[j] = 10
 
         outside_profit = (self.pjinput(outside_P_js) ** (self.eta+1) )
         if self.beta>=1.0:
             self.beta = self.beta-1e-6
-        return ( (self.beta/(self.beta-1)) * (1+ self.eta) * profit*
+        return ( (self.beta/(1-self.beta)) * (1+ self.eta) * profit*
                 share_inter*share_input/(profit-outside_profit)
         )
 
@@ -147,8 +147,8 @@ class Model:
                     theta_j = self.theta_js(P,j, mc_k[j], Share_inter, Share_input, Pjinput)
                     if abs(eps_j - 1) < 1e-4:
                         return np.ones_like(P) * 1e6
-                    num = theta_j+eps_j
-                    denom = num-1
+                    num = theta_j-eps_j
+                    denom = num+1
                     price_rhs = (num/denom) * mc_k[j]
                     F_vals.append(price_rhs - P[j].item())
                 except Exception:
