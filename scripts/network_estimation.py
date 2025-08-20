@@ -2,16 +2,14 @@
 # imports
 import pickle
 from pathlib import Path
-import numpy as np
 import torch
 from torch import nn
 from torch.utils.data import TensorDataset, DataLoader
 import logging
 from datetime import datetime
-from tqdm import tqdm
-from multiprocessing import Pool
 import os
 from tqdm.contrib.concurrent import process_map
+from src.estimators.network_estimator import BuyerSellerNet
 # %%
 # logging
 for handler in logging.root.handlers[:]:
@@ -30,54 +28,6 @@ logging.basicConfig(
         #logging.StreamHandler()
     ]
 )
-
-
-
-# Reproducibility
-torch.manual_seed(43)
-np.random.seed(43)
-
-
-# %%
-# define the model
-class HardSigmoid(nn.Module):
-    def forward(self, x):
-            return torch.clamp(x/6  + 0.5, min=0.0, max=1.0)
-
-# Define the network
-class BuyerSellerNet(nn.Module):
-    def __init__(self, n_buyers, n_sellers,n_hidden=32, dropout_p=0.0):
-        super().__init__()
-        self.n_buyers = n_buyers
-        self.n_sellers = n_sellers
-        self.Weights = torch.ones(n_sellers, n_buyers)
-        self.fwd = nn.Sequential(
-            nn.Linear(n_buyers+n_sellers, n_hidden, bias=False),
-            nn.Tanh(),
-            nn.Linear(n_hidden, n_hidden, bias=False),
-            nn.Tanh(),
-            nn.Linear(n_hidden, n_hidden, bias=False),
-            nn.Tanh(),
-            nn.Linear(n_hidden, n_hidden, bias=False),
-            nn.Tanh(),
-            nn.Linear(n_hidden, n_sellers * n_buyers, bias=False),
-            nn.Sigmoid()#HardSigmoid()
-        )
-
-        for m in self.modules():
-            if isinstance(m, nn.Linear):
-                nn.init.xavier_uniform_(m.weight)
-
-    def forward(self, x):
-        batch_size = x.shape[0]
-        W_flat = self.fwd(x)  # shape: (batch_size, n_sellers + n_buyers)
-        W = W_flat.view(batch_size, self.n_sellers, self.n_buyers)
-        Weights = self.Weights.expand(batch_size, -1, -1)
-        W = W*Weights
-        # Row normalization
-        W_sum = W.sum(dim=2, keepdim=True) + 1e-16
-        W = W / W_sum
-        return  W, W_sum, W*W_sum
 
 
 
@@ -138,7 +88,7 @@ def train_on_pair(S, J):
                 xb = xb.unsqueeze(2)
                 W_expanded = W.expand(xb.shape[0], -1, -1)  # shape: (batch_size, n_sellers, n_buyers)
                 y_pred = torch.bmm(W_expanded, xb).squeeze(2)
-                loss = criterion(y_pred, yb) #+ l1_lambda * entropy
+                loss = criterion(y_pred, yb)
                 optimizer.zero_grad()
                 loss.backward()
                 optimizer.step()
@@ -178,8 +128,6 @@ def train_on_pair(S, J):
 
         metrics_all.append({"acc": accuracy, "prec": precision, "rec": recall, "f1": f1})
 
-        #print(f"[Sim {n:02d}], N = {torch.sum(pred_bin)} Accuracy: {accuracy:.3f}, Precision: {precision:.3f}, Recall: {recall:.3f}, F1: {f1:.3f}")
-        #print(torch.round(best_W, decimals=3))
 
     # Summary across all simulations
     accs = torch.tensor([m["acc"] for m in metrics_all])
@@ -207,7 +155,6 @@ def train_on_pair(S, J):
     logging.info(f"Learning rate              : {lr}")
     logging.info(f"Epochs                     : {epochs}")
     logging.info(f"Weight decay (L2)          : {weight_decay}")
-    logging.info(f"HardSigmoid formula        : clamp(x / 6 + 0.5, 0, 1)")
     logging.info(f"Prediction threshold       : > {threshold:.3f}")
     model_log = BuyerSellerNet(n_buyers, n_sellers)
     logging.info(f"Model architecture:        : {model_log}" )
@@ -218,7 +165,7 @@ def train_on_pair(S, J):
     logging.info(f"Recall   : mean={rec_mean:.3f}, std={rec_std:.3f}")
     logging.info(f"F1 score : mean={f1_mean:.3f}, std={f1_std:.3f} \n\n\n\n")
 
-USE_DEFAULT = False
+USE_DEFAULT = True
 
 default_pair = (10, 100)
 
